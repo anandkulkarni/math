@@ -22,10 +22,16 @@ For two circles, the only index gap that survives the same test is 2. At step $\
 
 Run `python3 verify_A401498.py` in this directory with Python 3.9 or later. The script uses only the standard library. It checks the two determinant identities by exact polynomial interpolation, then recomputes the first 100 terms using interval arithmetic and compares them with the included b-file. The general proof is independent of the calculation.
 
+A successful run prints
+
+~~~text
+Verified both polynomial identities and 100 terms of A401498.
+~~~
+
 To rebuild the paper, run `tectonic A401498.tex` or `pdflatex A401498.tex`.
 
 ## Related result
 
 The [companion note on A401600](../A401600/) certifies a twelve-sided face and examples with more than two digons.
 
-*Contributed by Anand Kulkarni, December 16, 2026. OpenAI Codex developed the proof and wrote the note and verifier. This note has not been peer reviewed.*
+*Contributed by Anand Kulkarni, December 16, 2026. OpenAI Codex developed the proof and wrote the note and verifier. The proof has not been formalized in a proof assistant or peer reviewed.*
