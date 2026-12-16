@@ -1,0 +1,104 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.97in,bottom=0.95in,headheight=15pt,headsep=0.24in]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\definecolor{ink}{HTML}{16273B}
+\definecolor{sea}{HTML}{00675F}
+\definecolor{gray}{HTML}{526376}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={The fifth term of OEIS A373348},pdfauthor={Anand Kulkarni (contributor)}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\sect}[1]{\par\vspace{5pt}{\large\bfseries\color{sea}#1}\par\nopagebreak}
+\newcommand{\markit}[1]{\textbf{\color{ink}#1}}
+\newcommand{\logt}{\log_{10}}
+\newcommand{\headrow}{\vbox{\hbox to \textwidth{\footnotesize\bfseries\color{gray}NUMBER THEORY\quad /\quad OEIS A373348\hfil 16 DECEMBER 2026}\vskip5pt\hrule height .5pt}}
+\makeatletter
+\def\ps@note{\def\@oddhead{\color{gray}\headrow}
+\def\@oddfoot{\footnotesize\color{gray}The fifth term of OEIS A373348\hfil\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\begin{document}
+\color{ink}
+{\bfseries\fontsize{24}{29}\selectfont The fifth term of OEIS A373348\par}
+{\small\color{gray}Contributed by Anand Kulkarni \quad $\cdot$ \quad Computational note, 16 December 2026\par}\vspace{2pt}
+Jon E. Schoenfield's sequence [1] consists of the squarefree positive integers $k$ for which some multiple $M$ of $k$ has both $k$ decimal digits and exactly $k$ positive divisors. The entry listed four terms on 16 December 2026.
+
+\markit{Theorem.} The first five terms are
+\[
+  {1,\qquad 11,\qquad 206,\qquad 500015,\qquad
+  \color{sea}{442(10^{442}+961)}.}
+\]
+The fifth is the smallest term with at least three distinct prime factors. It has four, so it leaves the separate conjecture about semiprimes open.
+
+\sect{The witness}
+Put $T=10^{442}$, $P=T+961$ and $k=442P$. The last section explains the primality certificate for $P$. Since $442=2\cdot13\cdot17$, take
+\[
+    B=2^{12}\cdot13\cdot17^{16},\qquad M=B P^{P-1}.
+\]
+Then $k\mid M$ and $\tau(M)=13\cdot 2\cdot 17\cdot P=k$. For the digit count, cancel the large powers before comparing. The bounds below give
+\[
+   0.58949 < \frac{M}{10^k} = \frac{B}{T}\left(1+\frac{961}{T}\right)^{T+960}
+            <0.58950.
+\]
+The verifier checks both endpoints using rational arithmetic. In particular $10^{k-1}\le M<10^k$.
+
+\sect{Why the search is finite}
+For a squarefree term $k>1$, write $k=rP$ with $P$ its largest prime factor and set $t=\logt P$. Each prime of $k$ divides $M$. In $\tau(M)=\prod_{p\mid M}(v_p(M)+1)=k$, each factor uses at least one prime of $k$. There are already as many required factors as available primes. Thus $M$ has exactly the primes of $k$, and their exponents plus one permute those primes.
+
+\markit{The exponent on $P$ must be $P-1$.} Otherwise $P-1$ occurs on a prime at most $r$. The remaining exponents sum to at most $r-1$, since $\sum_i (u_i-1)\le\prod_i u_i-1$ for integers $u_i\ge1$. Using $\logt x\le (x-1)/2$ for $x\ge1$ gives
+\[
+  \logt M\le (P-1)\logt r+(r-1)t\le(P-1)(r-1)<rP-1.
+\]
+This contradicts the digit count. Hence $M=BP^{P-1}$, with $B=\prod_{p\mid r}p^{\sigma(p)-1}$ for a permutation $\sigma$ of the prime divisors of $r$. This extends the two-prime reduction in [2].
+
+\markit{Bound the cofactor.} We have $rP-1\le(P+r-2)t$, so $t\ge1$ and
+\[
+ r\le t+\frac{(t-1)^2}{P-t}<t+\frac1{20}.
+\]
+Indeed $u=t-1\ge0$ gives $P=10e^{u\ln 10}\ge10(1+2u+2u^2)$. Thus $P>10^r/2$. If $r\ge443$ then $rP>443\cdot10^{443}/2$, already beyond the claimed fifth term.
+\newpage
+\setlength{\parskip}{4pt}
+\sect{An exact test for the digit count}
+For each squarefree $1\le r\le442$ and permutation $\sigma$, put $T=10^r$ and let $P$ vary. With $d=P-T$, the ratio to test is
+\[
+   F(P)=\frac{B}{T}(P/T)^{P-1},\qquad \frac1{10}\le F(P)<1.
+\]
+For $P>T/2$ it is strictly increasing, since $(\ln F)'=\ln(P/T)+1-1/P>0$ there for $T\ge10$. Also $F(2T)>1$ because $2^{2T-1}>T$. For $r\le3$ the verifier evaluates integer powers directly over $T/2<P<2T$.
+
+For larger $r$, the inequalities $1-1/x\le\ln x\le x-1$ at $x=P/T$ give
+\[
+ d-\frac{d}{P}\le(P-1)\ln(P/T)\le d+\frac{d(d-1)}{T}.
+\]
+Using $e^z\ge1+z$ and $e^z\le 1/(1-z)$ for $z<1$ now yields
+\[
+ \boxed{\displaystyle
+ \frac{Be^d}{P}\le F(P)\le\frac{Be^d}{T-d(d-1)}}\qquad\text{when }d(d-1)<T.
+\]
+The verifier encloses $e$ between $\sum_{j=0}^{20}1/j!$ and this sum plus $1/20!$ by a geometric bound on the tail. It raises the rational endpoints to $d$, reversing them for $d<0$. It checks two offsets bracketing the interval, bisects to the first possible integer and tests consecutive integers through the upper cutoff. An inconclusive comparison stops the proof.
+
+\sect{Exhaustion and primality}
+There are 270 squarefree cofactors and 736 assignments. The digit test admits 1,698 pairs $(\sigma,d)$ across all cofactors. In 1,545 pairs, $P$ has a proper divisor below 1,000. Another 149 pairs satisfy $2^{P-1}\not\equiv1\pmod P$. The four survivors are
+\[
+  (r,d)=(1,1),\ (2,3),\ (5,3),\ (442,961).
+\]
+Trial division proves the first three primes. The last uses 52 elliptic-curve steps. For each modulus $n$ a row $(q,a,x,y)$ defines $b=y^2-x^3-ax\pmod n$ and the point $A=(x,y)$ on $Y^2=X^3+aX+b$. The verifier checks
+\[
+ \gcd(6(4a^3+27b^2),n)=1,\qquad 2\lfloor\sqrt n\rfloor+1<q<n,\qquad (q-1)A=-A.
+\]
+The verifier checks that all group-law denominators are units modulo $n$. If $q$ is prime, $A$ therefore has order $q$ modulo every prime $p\mid n$. A composite $n$ would have such a $p\le\sqrt n$, yet there are at most $2p+1<q$ points including infinity. Thus $n$ is prime. Trial division proves the last $q=240807013$, establishing the chain backwards. The remaining term $k=1$ has $M=1$. \hfill$\square$
+
+\vspace{4pt}\hrule\vspace{3pt}
+{\small
+\markit{Verification.} Run \href{https://github.com/anandkulkarni/math/tree/main/A373348}{python3 verify\_A373348.py} with Python 3.9 or later (standard library only).\par
+\markit{AI disclosure.} At Anand Kulkarni's request, OpenAI Codex found the term, developed the proof, wrote the note and code, and checked the certificate with a second implementation. This is a computer-assisted proof without formal proof-assistant verification.\par
+[1] J. E. Schoenfield, \href{https://oeis.org/A373348}{OEIS A373348}, 1 June 2024.\par
+
+[2] \href{https://lefttosolve.com/p/oeis-a373348/agent.txt}{Left to Solve, A373348}, notes by
+\textnormal{@smacarth} and \textnormal{@mkieffer1107}, 29 Nov 2026 (semiprimes).\par}
+\end{document}
