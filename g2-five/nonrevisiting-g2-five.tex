@@ -1,0 +1,384 @@
+% A single-file LaTeX manuscript. Build twice with pdflatex, or use tectonic.
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.01in,headheight=14pt,headsep=19pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,enumitem,xcolor}
+\definecolor{ink}{RGB}{21,67,100}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Nonrevisiting paths in homology spheres with second g-number at most five},pdfauthor={Research draft for Anand Kulkarni}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\lk}{\operatorname{lk}}
+\newcommand{\st}{\operatorname{st}}
+\newcommand{\di}{\operatorname{diam}}
+\newcommand{\bd}{\partial}
+\newcommand{\NR}{\mathrm{NR}}
+\newcommand{\FA}{\mathrm{FA}}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cl}{\mathcal K}
+\newcommand{\Sp}{\mathcal S}
+\newcommand{\sm}{\setminus}
+\newcommand{\Sym}{\operatorname{Sym}}
+\setlist[enumerate]{leftmargin=2em,itemsep=2pt,topsep=4pt}
+\raggedbottom
+\title[Nonrevisiting paths for $g_2\le5$]{Nonrevisiting paths in homology spheres\\ with second $g$-number at most five}
+\author{Research draft for Anand Kulkarni}
+\date{December 16, 2026 \quad$\cdot$\quad AI-assisted draft for review}
+\begin{document}
+\begin{abstract}
+Let $K$ be a simplicial homology $(d-1)$-sphere on $n$ vertices, $d\ge4$.
+We give an argument that $g_2(K)\le5$ implies that any two facets are joined by a path which visits the star of each vertex in a single interval. Consequently the dual diameter is at most $n-d$. Equality occurs at $g_2=5$. The proof combines a path construction for edge expansions with a restriction on generic stresses at two nonadjacent vertices. The classification input stops at $g_2=2$.
+\end{abstract}
+\maketitle
+
+\section{The result}
+
+Fix a field $\FF$. A \emph{rank $d$ sphere} here means a finite pure simplicial complex $K$ with $d$ vertices per facet such that for every face $T$, including the empty face, $\lk_K T$ has the reduced $\FF$-homology of $S^{d-1-|T|}$. Its dual graph has facets as nodes and joins two when they share a ridge, a face of size $d-1$. We write
+\[
+ n=f_0(K),\qquad H=n-d,\qquad
+ g_2(K)=f_1(K)-dn+\binom{d+1}{2}.
+\]
+We use the same formula in rank three, where it is zero. Degrees, neighbors and cliques always refer to the vertex-edge graph of the complex.
+
+A \emph{gallery} is a sequence of facets adjacent across ridges. It is \emph{nonrevisiting} if, for every vertex, the indices of the facets containing it form an interval, possibly empty. Write $\NR$ for existence of such a gallery between every pair of facets.
+
+\begin{theorem}\label{main}
+Every rank $d\ge4$ sphere with $g_2\le5$ has $\NR$. In particular,
+\[
+                         \di G^*(K)\le n-d .
+\]
+\end{theorem}
+
+Each step of a nonrevisiting gallery introduces a label absent from all earlier facets, proving the diameter assertion. The boundary of the five-dimensional cross-polytope has $n=10$, $f_1=40$ and $g_2=5$. Its dual graph is the five-cube, of diameter $5=10-5$. By polarity the theorem gives the nonrevisiting path property for simple polytopes whose polar boundaries have $g_2\le5$. The spherical statement includes nonpolytopal examples, such as Barnette's eight-vertex sphere \cite[Remark 5.7]{Z}.
+
+\smallskip
+\noindent\textbf{Proof strategy.}
+An edge contraction is particularly useful when any two facets in its edge link can be joined by exchanging just the labels on which they differ. In that case a path in the contraction lifts without revisiting. Our task is to force a suitable edge or reduce the complex another way. If a vertex has no incident edge that can be contracted, missing faces of its link must cover all its neighbors. We show this costs at least three independent stresses in its closed neighborhood. Two nonadjacent vertices then account for at least five stresses. At equality the two neighborhoods contain cliques that exhaust the vertex set.
+
+\section{Small links and elementary reductions}
+
+Write $A$ for the simplex on a set $A$ when it denotes a complex, $\bd A$ for its boundary, and $*$ for join. A \emph{missing face} is a minimal nonface. A sphere is \emph{prime} if it has no missing face of size equal to its rank. Write $X[A]$ for the subcomplex induced by $A$ and $X-A$ for the subcomplex induced by its complement. We identify a label with its singleton in unions and joins. Write $N(v)$ for the neighbors of $v$ and $N[v]=N(v)\cup\{v\}$.
+
+\subsection{Inputs}
+We use the following results with rank $r$ equal to the number of vertices per facet.
+\begin{enumerate}
+\item A homology sphere splits along a missing facet as a connected sum of two smaller homology spheres. The two sides are capped by the missing facet. The number $g_2$ is additive for $r\ge4$. These facts follow from separation and Mayer--Vietoris, or the decomposition in \cite{NN}. We use induced-complement Alexander duality in a homology $m$-sphere $X$ in the form
+$\widetilde H_i(X[A])\cong\widetilde H^{m-i-1}(X-A)$ over $\FF$. In particular deletion of the vertices of a nonempty face is acyclic.
+\item For $r\ge4$, $g_2\ge0$, with equality precisely for stacked spheres, built by successive facet subdivisions of a simplex boundary \cite{Kalai,Z}. A nonsimplex stacked sphere has at least two degree-$r$ vertices. Indeed the first stacking creates two nonadjacent such vertices, and each later stacking affects at most one of a nonadjacent pair while introducing a new one.
+\item By Nevo and Novinsky \cite[Theorem 1.3 and Corollary 1.4]{NN}, also \cite[Theorem 1.2]{Z}, a sphere with $g_2=1$ in rank $r\ge4$ is obtained by stackings from
+\[
+ \bd P*\bd Q\quad (|P|,|Q|\ge3,\ |P|+|Q|=r+2)
+ \quad\text{or}\quad
+ C_m*\bd Q\quad(m\ge4,\ |Q|=r-1).
+\]
+Here $C_m$ is an $m$-cycle. The triangle case is included in the first form.
+\item We use Zheng's description at $g_2=2$ only to obtain the low-degree conclusion below. Generic rigidity and the cone lemma are recalled in Section~\ref{stress}. For rank three, every homology two-sphere is a triangulated two-sphere by surface classification. It has $\NR$ by Steinitz's theorem and Barnette's theorem on three-polytopes \cite{B}.
+\end{enumerate}
+
+\begin{lemma}\label{low}
+Let $X$ be a sphere of rank $r\ge4$.
+\begin{enumerate}[label=(\alph*)]
+\item If $g_2(X)=1$, outside any specified facet lies a vertex of degree at most $r+1$.
+\item If $g_2(X)\le2$, then $X$ has a vertex of degree at most $r+1$, with the sole possible exception of the boundary of the four-dimensional cross-polytope.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (a), in the two initial forms use an omitted vertex of the complete graph or an omitted cycle vertex, respectively. After a stacking at $F$, the new vertex works for any surviving old facet. For a new facet use the old conclusion outside $F$.
+
+For (b), only $g_2=2$ needs discussion. In a nontrivial decomposition split once and use a side of weight at most one. For weight one apply (a) outside the gluing facet. For weight zero use the omitted vertex of a simplex boundary, or one of the two nonadjacent degree-$r$ vertices of a nonsimplex stacked sphere. The chosen vertex keeps its degree.
+
+In the prime case use \cite[proofs of Theorems 5.3 and 5.4]{Z}. In rank four the alternatives are the stated exception and a ridge subdivision, which creates a vertex of degree five. In higher ranks a suspension of a join of two simplex boundaries has a pole of degree $r+1$. Retriangulating two adjacent facets by a cone over their boundary creates a vertex of degree $r+1$. The last case cones off the boundary of a stacked ball of three facets in a stacked sphere. An old vertex of degree $r$ gains at most the one new neighbor. These exhaust the cases.
+\end{proof}
+
+\subsection{Removing a low-degree vertex}
+Suppose $z$ has degree $r$ in a rank $r$ sphere other than a simplex boundary. Its link is the boundary of its neighbor simplex, and the neighbor simplex is absent. Otherwise we would have a closed full-dimensional simplex boundary, hence the whole sphere by dual connectivity. Replace the star by that simplex.
+
+If $z$ has degree $r+1$, its link is $\bd A*\bd B$ on disjoint sets $A,B$ of size at least two. Indeed, choose a missing face $A$ in the link. Induced-complement duality forces nonzero reduced homology in degree $|B|-2$ on the remaining $|B|$ vertices, which forces the entire boundary $\bd B$ and excludes $B$. The link is then a full-dimensional closed subcomplex of $\bd A*\bd B$, hence equals it.
+
+At least one of $A,B$ is absent from $X$. If both were present, $X-A$ would be acyclic but would contain the cycle $\bd(\{z\}*B)$. No simplex of dimension $|B|$ in $X-A$ contains $z$, so the cycle cannot bound. Choosing $A$ absent, replace
+\[
+             z*\bd A*\bd B \quad\text{by}\quad A*\bd B .
+\]
+All interior faces of the new ball contain $A$, so the replacement intersects the rest exactly along its boundary. It preserves the homology-sphere conditions and is reversed by stellar subdivision at $A$. The operation removes $r+1$ edges and adds just one if $|A|=2$, none otherwise. Thus it never increases $g_2$, and decreases it by one when $|A|\ge3$. The degree-$r$ operation preserves $g_2$.
+
+\section{Paths under subdivision, gluing and expansion}
+
+A sphere has \emph{facet avoidance} ($\FA$) if for every forbidden facet any two other facets have a nonrevisiting gallery avoiding it.
+
+\begin{lemma}\label{stellar}
+Stellar subdivision at any nonempty face preserves $\NR$ and preserves $\FA$.
+\end{lemma}
+\begin{proof}
+Subdivide at $\sigma$ with new label $p$. A facet $F$ containing $\sigma$ is replaced by the clique of facets
+$F(a)=(F\sm\{a\})\cup\{p\}$ for $a\in\sigma$.
+Project new facets to their old facets. In a nonrevisiting gallery between the projections the facets containing $\sigma$ form one interval. Enter it omitting the label $a$ missing at the preceding facet, and leave it omitting the label $b$ missing at the next facet. A prescribed endpoint in the interval fixes the corresponding omission. Use omission $a$ up to one chosen facet in the interval, switch there to $b$ if necessary, and continue with $b$. If the interval is empty nothing changes. This only delays the first appearance of $a$ and advances the last appearance of $b$, or omits their common label throughout the interval. The new label occurs in one interval. This also handles two endpoints projecting to one facet.
+
+For avoidance, a forbidden surviving facet can be avoided before lifting. Suppose the forbidden facet is $F(c)$. If neither endpoint projects to $F$, avoid $F$ before lifting. Two endpoints over $F$ are joined in its clique. In the remaining case start at $F(s)$, $s\ne c$, and let $H\ne F$ be the other projection. Write $N_c$ for the old neighbor across $F\sm\{c\}$. It survives. If $H\ne N_c$, take an old avoidance gallery from $F$ to $H$ avoiding $N_c$. Make the switch of omissions in the last facet of the initial interval. If the interval consists only of $F$, its exit cannot omit $c$. Otherwise the switch takes place after $F$.
+
+If $H=N_c$, take the link of $F\sm\{s,c\}$ in the subdivision. This cycle has edges corresponding to $F(s),F(c),N_c$. Delete the edge for $F(c)$ and follow the remaining path between the two specified edges. Its vertex occurrences are intervals, as required.
+\end{proof}
+
+\begin{corollary}\label{fa}
+Every sphere of rank at least four with $g_2\le2$ has $\NR$ and $\FA$.
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{low} and the low-degree removals until reaching a simplex boundary or the rank-four cross-polytope boundary. A complete dual graph has both properties. In the four-cube change the differing coordinates in either of two opposite orders. The paths are nonrevisiting and have disjoint interiors, so one avoids any prescribed third node. Reverse the removals using Lemma~\ref{stellar}.
+\end{proof}
+
+\begin{lemma}\label{glue}
+If $X$ has $\NR$ and $Y$ has $\FA$, then $X\#Y$ has $\NR$.
+\end{lemma}
+\begin{proof}
+Identify the two gluing facets as $T$. Let $X_a,Y_a$ denote their neighbors across $T\sm\{a\}$. In the sum $X_a,Y_a$ are adjacent. Two endpoints in $Y$ use avoidance of $T$. To go from $X$ to $Y$, follow a nonrevisiting gallery toward $T$ until its predecessor $X_a$, cross to $Y_a$, and use avoidance in $Y$. The label $a$ was absent throughout the first part. All other shared labels occur at the crossing.
+
+For two endpoints in $X$, only a passage $X_a,T,X_b$ needs replacing. Cross to $Y_a$, follow the arc from $Y_a$ to $Y_b$ in the cycle $\lk_Y(T\sm\{a,b\})$ with the edge $ab$ deleted, then cross back to $X_b$. A nonrevisiting passage has $a\ne b$. The arc keeps the common labels, drops $b$ at its start and acquires $a$ at its end. Its remaining labels are private to $Y$ and have single intervals.
+\end{proof}
+
+\subsection{Contracting an edge}
+An edge $ab$ is \emph{admissible} when
+\[
+ S=\lk_K(ab)=\lk_K(a)\cap\lk_K(b).
+\]
+Identifying $a,b$ to $w$ then produces a sphere $R$ of the same rank by \cite[Proposition 2.3]{NN}. The Mayer--Vietoris proof works over $\FF$. In detail, one replaces $a*\lk_K a$ by $b*(\lk_K a-\{b\})$. The latter ball meets the surviving antistar exactly in $\lk_K a$ by the link condition. Both pieces are homology balls with that boundary. If $s=f_0(S)$, the edges lost are $ab$ and one duplicate per common neighbor. Thus
+\begin{equation}\label{count}
+                  g_2(R)=g_2(K)-(s-d+1).
+\end{equation}
+The facets of $K$ not containing both $a,b$ correspond bijectively to the facets of $R$. In $\lk_R w$ they give two sides
+$D_a=\lk_K a-\{b\}$ and $D_b=\lk_K b-\{a\}$ meeting in $S$. The other facets of $K$ are $ab\cup E$ for facets $E$ of $S$.
+
+\begin{lemma}\label{lift}
+Suppose $R$ has $\NR$ and for every two facets $E,F$ of $S$ there is a gallery in $S$ of length $|E\sm F|$. Then $K$ has $\NR$. The hypothesis on $S$ holds if $s\le d+1$.
+\end{lemma}
+\begin{proof}
+First take two corresponding facets and an old nonrevisiting gallery between their images in $R$. The label $w$ occurs in one interval. Within that interval lift each facet using the label of its side. A change of sides crosses a ridge of $\lk_R w$ which is a facet $E$ of $S$. The two lifted facets are both adjacent to $ab\cup E$.
+
+If there is a change, retain the prefix through the facet immediately before the first change and the suffix from the facet immediately after the last change. Join them through the facets $ab\cup E$ and $ab\cup F$ indexed by those two changes, using the prescribed gallery in $S$. If there is no change the direct lift works. In a gallery of length $|E\sm F|$ each step drops one label of $E\sm F$ and adds one of $F\sm E$. In particular every common label stays and there are no extraneous labels. Any old label other than $w$ occurring in both retained parts belonged to both crossing ridges by nonrevisiting. Each label in $E$ is present at the end of the prefix and each in $F$ at the start of the suffix. Thus the inserted portion cannot split a label interval. Each of $a,b$ also occurs in at most one interval, since the retained parts have no further changes of sides.
+
+For a prescribed initial facet $ab\cup E$, project to either incident old facet containing $w\cup E$ (writing $w$ for its singleton). Treat $E$ as a first change just before that facet, with empty prefix. Use the same construction through the last change, or attach the prescribed facet directly if there is no real change. A terminal endpoint is symmetric. With both endpoints over $S$ use the gallery in $S$ itself.
+
+Finally $S$ has rank $k=d-2$. Take the link of $E\cap F$ in $S$ and put $j=|E\sm F|$. For $j>0$ this is a rank $j$ sphere with two disjoint facets, on at most $j+3$ vertices. Thus $j\le3$. Rank one is immediate, and in rank two a cycle of length at most five has disjoint edges at distance two. Rank three has exactly six vertices, so Barnette's theorem gives length at most three, and disjointness forces equality.
+\end{proof}
+
+\section{Two neighborhoods and their stresses}\label{stress}
+
+Throughout this section $K$ is a sphere of rank $d\ge4$. For a vertex $v$ put $L_v=\lk_K v$, let $t_v$ count the edges of $K$ between its neighbors absent from $L_v$, and set
+\[
+                       \lambda_v=g_2(L_v)+t_v.
+\]
+For generic real coordinates a stress is an assignment of edge weights $\omega_{ij}$ satisfying $\sum_j\omega_{ij}(p_i-p_j)=0$ at each vertex. In matrix form it is a symmetric matrix with off-diagonal entries $-\omega_{ij}$ (zero on nonedges), row sums zero, and the coordinate columns in its kernel. We use generic rigidity for sphere graphs of rank at least three, and the cone lemma \cite{Kalai,NN,Z}. In particular the ambient stress space in $\RR^d$ has dimension $g_2(K)$.
+
+The graph induced on $N[v]$ is the cone over the graph of $L_v$ with its $t_v$ extra edges. The base is generically $(d-1)$-rigid. Its stress dimension in $\RR^{d-1}$ is $\lambda_v$, also the stress dimension of the cone in $\RR^d$. These stresses extend by zero to $K$. In particular
+\begin{equation}\label{lambda}
+                    0\le g_2(L_v)\le\lambda_v\le g_2(K).
+\end{equation}
+We need to count independent restrictions to the edges incident to the apex.
+
+\begin{lemma}\label{matrix}
+Let $\Sp$ be a space of real symmetric matrices. If $\dim\Sp\ge2$, then $\dim\Sp x\ge2$ for generic $x$. If $\dim\Sp=3$ and $\dim\Sp x=2$ generically, there is a plane $U$ such that $\Sp=\Sym^2(U)$, the span of the matrices $uu^{\top}$ for $u\in U$.
+\end{lemma}
+\begin{proof}
+For the first assertion take independent $A,B$. If $Ax,Bx$ were dependent for every $x$ and $A$ had rank at least two, take $x,y$ with $Ax,Ay$ independent. Comparing $x,y,x+y$ shows that the two proportionality constants coincide. Every vector outside $\ker A$ can be compared with one of $x,y$. On $\ker A$, adding each of $x,y$ shows that $B$ vanishes. Thus $B$ is proportional to $A$. The argument is symmetric. If both have rank one, generic dependence forces the images to coincide and symmetry again gives proportionality.
+
+For the second assertion all $3$-minors of the evaluation map vanish identically. Choose $x$ with $\dim\Sp x=2$ and $x^{\top}Ax\ne0$ for some $A$. After a congruence change of coordinates and a basis change in $\Sp$ we have
+\[
+ x=e_1,\qquad Ae_1=e_1,\qquad Be_1=e_2,\qquad Ce_1=0 .
+\]
+Indeed normalize $x^{\top}Ax=1$, choose $Bx$ independent of $Ax$ with $x^{\top}Bx=0$, and use $x$ followed by a vector pairing to $0,1$ with $Ax,Bx$, then a basis of their common annihilator. The matrix $C$ spans the evaluation kernel.
+
+The linear coefficient in $t$ of
+$A(x+ty)\wedge B(x+ty)\wedge C(x+ty)=0$
+gives $Cy\in\langle e_1,e_2\rangle$ for every $y$. Symmetry and $Ce_1=0$ give $C=c e_2 e_2^{\top}$ with $c\ne0$. Project modulo $e_2$ by $\pi$. For $y_2\ne0$ the vectors $\pi Ay,\pi By$ are dependent, hence so for all $y$. Substitution of $y+e_1$ shows $\pi By$ always lies on the line of $\pi e_1$. Since $B_{12}=1$, the same holds for $\pi Ay$ by density. All three matrices are supported on the first two coordinates. Dimension gives equality, and reversing congruence gives the asserted plane.
+\end{proof}
+
+\begin{lemma}\label{spokes}
+If $\lambda_v\ge2$, the local stresses on $N[v]$ have restriction rank at least two on the edges at $v$. If $\lambda_v=3$ and that rank is two, $v$ belongs to a clique of size $d+3$.
+\end{lemma}
+\begin{proof}
+Write $\Sp$ for the stress matrices of the base graph in generic coordinates $p_i\in\RR^{d-1}$. The kernel of restriction to the apex edges consists of stresses of the base graph in dimension $d$, extended by zero. Their dimension is the generic one, so it may be computed by using coordinates $(p_i,x_i)$ with independent generic heights. It equals $\dim\{\Omega\in\Sp:\Omega x=0\}$. Since the whole cone has stress dimension $\dim\Sp$, the restriction rank is exactly $\dim\Sp x$. A basis of $\Sp$ can be chosen over the field generated by the $p_i$, so a generic choice of heights over that field suffices.
+
+Apply Lemma~\ref{matrix}. In the equality case let $J$ be the union of the coordinate supports of vectors of $U$. Some $u\in U$ has support $J$. As $uu^{\top}$ is a stress matrix, $J$ is a clique. Every vector of $U$ is an affine dependence on these points. Two independent dependences in generic dimension $d-1$ require $|J|\ge d+2$. Adding the apex proves the claim.
+\end{proof}
+
+\begin{lemma}\label{overlap}
+Let $K$ be prime, of minimum degree at least $d+2$, with $g_2(K)\le5$. If two nonadjacent vertices each belong to a clique of size $d+3$, then $g_2(K)=5$ and $n=d+4$.
+\end{lemma}
+\begin{proof}
+In one generic realization, each clique supports a three-dimensional stress space. The two spaces intersect nontrivially, and any common stress is supported on the intersection of the cliques. A nonzero stress on a complete graph in generic dimension $d$ needs at least $d+2$ vertices. The cliques are distinct, so the intersection has exactly $d+2$ vertices and its stress space has dimension one. The two spaces therefore span five dimensions, supported on $d+4$ vertices.
+
+Every vertex of this prime sphere participates in a stress by \cite[Proposition 2.10]{NN}, also \cite[Lemma 2.4]{Z}. For clarity, the argument in our range works also for two-dimensional links. A vertex $x$ with $\lambda_x>0$ participates by the evaluation argument of Lemma~\ref{spokes} applied to one nonzero matrix. If $\lambda_x=0$, the link is stacked in rank at least four, or is a triangulated two-sphere in rank three. In either case its only possible missing faces are pairs and sets of size $d-1$ (a simplex boundary is excluded by degree). No pair is filled in $K$, and a filled set of size $d-1$ would give a missing facet together with $x$. Hence the link is induced on its vertices.
+
+Every facet of the antistar $K-\{x\}$ thus has a nonneighbor of $x$, as does every interior ridge. Following facet adjacencies in this homology ball shows that the graph of the nonneighbors is connected. Their closed stars cover the antistar, and along each edge the stars share a facet. By generic rigidity of the stars and gluing along $d$ affinely independent vertices, the antistar is generically $d$-rigid. Adding $x$ increases the rigidity rank by at most $d$ while adding more than $d$ edges. Some stress therefore uses $x$. This proves participation in all cases, so no vertex lies outside the two cliques.
+\end{proof}
+
+\section{When every incident edge fails the link condition}
+
+Here is the local part of the argument. A missing face of $L=\lk_K v$ is called \emph{filled} if it is a face of $K$. For $a\in L$, the edge $va$ fails the link condition precisely when some filled missing face of $L$ contains $a$. Indeed, a face in $\lk_K v\cap\lk_K a$ outside $\lk_K(va)$ gives, on adjoining $a$, a nonface of $L$ in $K$ whose minimal nonface must contain $a$. The reverse implication follows by deleting $a$ from a filled missing face.
+
+We use one consequence of duality repeatedly. If a nonempty set $P$ of link vertices is a face of $K$, the inclusion
+\begin{equation}\label{inj}
+          L-P \ \longrightarrow\ K-(P\cup\{v\})
+\end{equation}
+induces an injection on reduced homology. Indeed $K-P$ is acyclic and is the union of the right-hand complex and $v*(L-P)$ with intersection $L-P$. Apply Mayer--Vietoris.
+
+\begin{lemma}\label{cover}
+Suppose $K$ is prime of rank $d\ge4$, $\deg v\ge d+2$, and no edge at $v$ is admissible. Then $\lambda_v\ge3$.
+\end{lemma}
+\begin{proof}
+Put $r=d-1$, $h=g_2(L)$ and $t=t_v$. Filled missing faces cover the vertices of $L$. Each has size at most $r-1$. Size $r$ would give a missing facet of $K$ together with $v$, and a missing face of size $r+1$ in $L$ forces $L$ itself to be the simplex boundary by dual connectivity. We derive a contradiction from $h+t\le2$.
+
+\smallskip
+\noindent\emph{Case $h=0$.}
+In rank three only pairs are allowed. In higher rank $L$ is stacked. Stacking creates only missing pairs and missing facets, so again only pairs can be used. Two pairs cannot cover $\deg v\ge6$ vertices.
+
+\smallskip
+\noindent\emph{Case $h=1$.}
+Here $r\ge4$. Write $L$ as a stacked extension of one of the two initial complexes in Section~2. In the cycle case $C_m*\bd Q$ no cycle label lies in a missing face of size between three and $r-1$. At most one filled pair cannot cover the cycle.
+
+In the other case the only candidates of these sizes are $P,Q$ from $\bd P*\bd Q$. Both cannot be filled. The cycle $\bd Q$ is nonzero in the reduced homology of $L-P$. Each stacking induces a simplicial map back to the preceding deletion, fixing $\bd Q$, by sending its new vertex to a label of the subdivided facet outside $P$. Such a label exists since $|P|\le r-1$. Composing gives a map to the initial deletion $\bd Q$ that fixes this cycle. If $P$ is filled, \eqref{inj} prevents $Q$ from being filled. At least three labels of a factor are therefore left for at most one pair.
+
+\smallskip
+\noindent\emph{Case $h=2$.}
+Now $t=0$. The exceptional cross-polytope boundary in Lemma~\ref{low} has only missing pairs. Otherwise choose $z$ in $L$ of degree at most $r+1$ in $L$. At degree $r$ its link is a simplex boundary, so no allowed higher missing face contains $z$. At degree $r+1$ write
+\[
+                        \lk_L z=\bd A*\bd B .
+\]
+A missing face of $L$ of size at least three containing $z$ must be $z\cup A$ or $z\cup B$, with the corresponding factor a face of $L$. The two factors cannot both be faces, by the low-degree argument in Section~2. Rename so the covering face is $z\cup B$. Thus $B\in L$, $A\notin L$ and $|B|\le r-2$, so $|A|\ge3$.
+
+The set $A$ cannot be filled in $K$. Indeed $\bd(z*B)$ is a nonbounding cycle in $L-A$ since there is no simplex there of dimension $|B|$ containing $z$. Filling $A$ would contradict \eqref{inj}, as $z\cup B$ is filled. Now remove $z$ by inserting $A*\bd B$, obtaining a rank $r$ sphere $T$ with $g_2(T)=1$. Every filled missing face under consideration other than $z\cup B$ is a missing face of $T$. It avoids $z$ and cannot contain $A$, and the only added faces contain $A$.
+
+If $T$ is built on $C_m*\bd Q$, all cycle vertices must therefore lie in $B$. This is impossible since $B$ is a face of $T$. For the other initial complex, suppose $P,Q$ both remain missing in $L$ and both are filled in $K$. Since $A$ is a face of $T$ and a nonface of $L$, minimality gives $A\not\subseteq P$. Mapping $z$ to a vertex in $A\sm P$ and fixing the other vertices defines a simplicial map $L-P\to T-P$, by the formula for $\lk_L z$. It fixes $\bd Q$, which is nonbounding in $T-P$ by the stacking argument. Thus $\bd Q$ is nonbounding in $L-P$, again contradicting \eqref{inj}. Consequently one whole factor must be covered by $B$. No face of $T$ contains a whole factor. This exhausts the cases.
+\end{proof}
+
+\section{Proof of the theorem}
+
+We record the small complementary case we need, following the edge-link argument in \cite[Theorem 2.3]{CS}.
+
+\begin{lemma}\label{eight}
+Two disjoint facets of a rank-four sphere on eight vertices have a nonrevisiting gallery of length four.
+\end{lemma}
+\begin{proof}
+Color the vertices of the facets $F,G$ red and blue respectively. A neighbor $F'$ of $F$ drops $x$ and acquires blue $b$. Some neighbor $G'$ of $G$ retaining $b$ acquires red $a\ne x$. Otherwise the link of $b$ contains the entire tetrahedral boundary on $(G\sm\{b\})\cup\{x\}$, which would exhaust that link despite $F'$. In the cycle $\lk(ab)$ the two neighbors exhibit a red edge and a blue edge. There are at most three labels of each color. A red run and a blue run of length at least two must be adjacent. Indeed each color has at most one such run, and separating them on both arcs would need at least four additional labels. Four consecutive labels of colors red, red, blue, blue give a two-step gallery in the link between monochromatic edges. Adjoin $a,b$ and append $F,G$ at the ends. All four steps introduce a new blue label.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take a counterexample $K$ with as few vertices as possible over all ranks $d\ge4$. By \eqref{lambda}, any two facets sharing a vertex are joined nonrevisitingly in its star, using minimality on the link or the rank-three result. A bad pair is disjoint. Hence $n\ge2d$, and in fact
+\begin{equation}\label{large}
+                           n>d+4
+\end{equation}
+by Lemma~\ref{eight}. The low-degree removals and Lemma~\ref{stellar} give minimum degree at least $d+2$. If there is a missing facet, split there. At least one summand has $g_2\le2$ and hence $\FA$ by Corollary~\ref{fa}. The other has $\NR$ by minimality, contradicting Lemma~\ref{glue}. Thus $K$ is prime. Its graph is incomplete, since a complete graph gives $g_2=\binom{n-d}{2}>5$.
+
+For every admissible edge the sphere $R$ obtained by contraction has $g_2(R)\le g_2(K)$ by \eqref{count}, since its edge link has at least $d-1$ vertices. Thus $R$ has $\NR$. Lemma~\ref{lift} forces every admissible edge to have at least $d+2$ vertices in its link. Two consequences will be used.
+\begin{enumerate}[label=(\roman*)]
+\item\label{clique} If $\deg z=d+2$, then $N[z]$ is a clique. Indeed no admissible edge can touch $z$, since it would have at most $d+1$ common neighbors. Lemma~\ref{cover} gives $\lambda_z\ge3$. On $d+3$ vertices the complete graph has stress dimension three in dimension $d$. The induced neighborhood is rigid, so equality forces every edge.
+\item\label{incompat} Two nonadjacent vertices cannot each lie in a clique of size $d+3$, by Lemma~\ref{overlap} and \eqref{large}.
+\end{enumerate}
+
+\smallskip
+\noindent\emph{An admissible edge must exist.}
+Otherwise all $\lambda_v\ge3$ by Lemma~\ref{cover}. Take nonadjacent $v,w$. Every local stress on $N[w]$ vanishes on the edges incident to $v$. If $\rho_v$ is the restriction rank from Lemma~\ref{spokes}, then
+\[
+              5\ \ge\ g_2(K)\ \ge\ \lambda_w+\rho_v\ \ge\ 3+2.
+\]
+Interchanging the vertices forces $\lambda_v=\lambda_w=3$ and $\rho_v=\rho_w=2$. Lemma~\ref{spokes} now places both vertices in cliques forbidden by \emph{(ii)}.
+
+\smallskip
+\noindent\emph{No admissible contraction is possible.}
+Choose such an edge $ab$ and retain the notation $R,w,S,s$ from Section~3. Since $s\ge d+2$, \eqref{count} gives
+\[
+                   h=g_2(R)\le 5-(d+2-d+1)=2 .
+\]
+The degree of $w$ in $R$ is at least $s$. Every other vertex loses at most one neighbor on contraction, so the minimum degree of $R$ is at least $d+1$. Any vertex $z$ of degree $d+1$ in $R$ had degree $d+2$ in $K$ and was adjacent to both $a,b$. By \emph{(i)} its closed neighborhood was a clique and hence is still a clique in $R$. By \emph{(ii)} no two such vertices of $R$ are nonadjacent, since their mutual adjacency is unchanged.
+
+If $h=0$, stackedness contradicts the minimum degree of $R$. If $h=1$, there can be no stacking. The join of two simplex boundaries has all degrees $d+1$, impossible at $w$. In the cycle case a cycle vertex has degree $d+1$ but its two cycle neighbors are nonadjacent.
+
+Suppose $h=2$. If $R$ is the rank-four cross-polytope boundary, the antipode of $w$ keeps degree six and its noncomplete neighborhood in $K$, contradicting \emph{(i)}. Otherwise Lemma~\ref{low} supplies a degree-$(d+1)$ vertex $z$ of $R$. Write $M=N_R(z)$ for its open neighborhood, a clique of size $d+1$. Remove $z$ by the operation in Section~2. The absent filling face cannot have size two, since $M$ is a clique. Thus we obtain a sphere $T$ with $g_2(T)=1$ and precisely the graph of $R$ with $z$ deleted.
+
+We claim there is a vertex $y$ outside $M$ of degree at most $d+1$ in $T$. If $T$ is an initial join of two simplex boundaries, use its $d+2$ vertices. For an initial cycle join, a clique cannot contain the whole cycle. Otherwise let $t$ be the last stacked vertex, of degree $d$ in $T$. It must lie in $M$ by the minimum degree in $R$, so $N_T[t]=M$. Before this last stacking, Lemma~\ref{low}(a) gives a vertex of degree at most $d+1$ outside the stacking facet $M\sm\{t\}$. It remains unchanged, proving the claim.
+
+Now $y$ retains its degree on restoring $z$, so $y,z$ are nonadjacent vertices of degree $d+1$ in $R$. This is the final contradiction.
+\end{proof}
+
+\begin{corollary}
+Suppose a connected sum of rank $d\ge4$ spheres is assembled along a tree. If one summand has $g_2\le5$ and each other summand has $g_2\le2$, then the result and all its iterated stellar subdivisions have $\NR$.
+\end{corollary}
+\begin{proof}
+Start with the distinguished summand, attach the others in rooted tree order by Corollary~\ref{fa} and Lemma~\ref{glue}, then use Lemma~\ref{stellar}.
+\end{proof}
+
+\clearpage
+\section{Relation to prior work}
+
+The proposed contribution is a uniform nonrevisiting theorem in the range $3\le g_2\le5$, over all ranks $d\ge4$. We have found no prior proof of that statement. We explain the scope of this comparison, since several related bounds use the same small integers.
+
+\smallskip
+\noindent\textbf{Two different restrictions on the sphere.}
+Adiprasito and Benedetti \cite{AB} prove the nonrevisiting property for normal flag complexes. Criado and Santos \cite[Theorem 2.3]{CS} prove the Hirsch bound for simplicial spheres with $n-d\le5$. Neither hypothesis follows from $g_2\le5$. For instance, take $C_m*\bd Q$ with $m\ge5$ and $|Q|=3$. It has rank four, $g_2=1$ and $n-d=m-1$. The missing triangle $Q$ prevents flagness. Subdividing a ridge adds a vertex of degree five without deleting any edges and raises $g_2$ by one. Four such steps give $g_2=5$ with $n-d=m+3$ and with $Q$ still a missing triangle. These examples separate the hypotheses. Their paths can also be obtained by elementary constructions.
+
+Benedetti and Menara \cite{BM} bound diameter in terms of defects of flagness or normality. For example, the parameter in their Main Theorem C measures the set needed to contain pairwise intersections of distinct missing faces. In the cycle join above every cycle vertex belongs to two distinct missing edges, so that parameter is at least $m$ even before subdivision. Novik's earlier paper on diameters and small $g$-numbers \cite{Novik} was withdrawn. We do not rely on it.
+
+\smallskip
+\noindent\textbf{Earlier small cases.}
+At $g_2\le2$ there is another route to $\NR$. Lemma~\ref{low} and the removals in Section~2 express the sphere by stellar subdivisions of a simplex boundary or a cross-polytope boundary. Both starting complexes are vertex decomposable, the latter by taking joins of zero-spheres. Stellar subdivisions preserve vertex decomposability by Provan and Billera \cite[Theorem 2.7]{PB}. To see $\NR$ directly, induct on a shedding vertex. For two facets containing it use the link, and for two omitting it use the deletion. If just the initial facet contains it, first cross the opposite ridge into the pure deletion and continue there. The dropped vertex never reappears. Our argument in Section~3 additionally supplies the avoidance property needed for gluing. For related path constructions on simple polytopes see Holt \cite{Holt}.
+
+Basak and Sarkar give structural results at $g_2=3$ and for homology four-manifolds with $g_2\le5$ \cite{BS3,BS5}. Such descriptions include operations for which a path in the original sphere need not lift by a direct substitution. Lemma~\ref{lift} specifies a sufficient condition on the edge link, and Sections~4--6 show that a minimal obstruction cannot evade that reduction.
+
+\smallskip
+\noindent\textbf{Stress methods.}
+Counting stresses at independent vertices has precedent in the work of Novik and Zheng \cite[Section 5]{NZ} and the references there. Here we count restrictions to the incident edges inside induced closed neighborhoods. One vertex contributes its full local space while a nonneighbor contributes the rank of its restriction. The equality case forces a clique. The matrix statement in Lemma~\ref{matrix} is also related to de Bondt's classification \cite[Theorems 2.1 and 2.3]{Bondt}, applied to the quadratic map with components $x^\top A_i x/2$ for a basis $(A_i)$ of $\Sp$. We included a direct real symmetric proof.
+
+\smallskip
+\noindent\textbf{Provenance and review.}
+Anand Kulkarni directed the project. In OpenAI Codex, GPT-5.6 Sol developed the July--August 2026 proof through $g_2=2$ and GPT-6 Astra obtained $2(n-d)$ at $g_2=3$ in September. The \href{https://github.com/anandkulkarni/math/tree/main/g2-small}{earlier note} records those arguments. OpenAI Codex developed this extension in December, wrote the manuscript and code, and ran separate AI proof checks. Human review is pending. Neither the proof nor its priority has been formally certified.
+
+\clearpage
+\section{Scope and checks}
+
+The corollary allows unbounded $g_2$. At $g_2=6$, the inequality $\lambda_w+\rho_v\le6$ permits two local dimensions of three with full restriction ranks. The equality argument of Lemma~\ref{spokes} then gives no clique. A large edge link can also leave $g_2(R)=3$ on contraction. Finally a connected sum may split as $3+3$, for which the gluing argument would need an additional avoidance result.
+
+\smallskip
+\noindent\textbf{Computational check.}
+The proof uses no enumeration. Run \textup{python3 check\_expansions.py} with the standard library to reproduce the following test. In $C_m*\bd Q$, $|Q|=d-1$, it splits a vertex of $Q$ by partitioning the facets of its link into two sides, up to interchanging them. For target $g_2=g$ it keeps spherical interfaces on $d+g-2$ labels containing all cycle vertices and checks that the minimum degree is at least $d+2$. A breadth-first search records both the current facet and all previously dropped labels. Counts are for labeled expansions, without identifying isomorphic copies.
+\[
+\begin{array}{c|c|r|r|c}
+ g_2&(d,m)&\text{Expansions}&\text{Ordered distinct facet pairs}&\text{Dual diameter}\\ \hline
+ 4&(4,4)&16&4{,}896&4\\
+ 4&(4,5)&10&4{,}200&4\\
+ 4&(4,6)&1&552&5\\
+ 4&(5,5)&18&15{,}660&4\\ \hline
+ 5&(4,5)&30&13{,}860&4\\
+ 5&(4,6)&12&7{,}200&5\\
+ 5&(4,7)&1&756&5\\
+ 5&(5,5)&885&877{,}920&4\\
+ 5&(5,6)&21&26{,}460&5\\ \hline
+ &\text{Total}&994&951{,}504&\\
+\end{array}
+\]
+Every ordered pair admitted a nonrevisiting gallery. In each example the maximum of the shortest nonrevisiting distances equals the dual diameter. The script also checks all $992$ ordered pairs of distinct facets of the rank-five cross-polytope boundary. In the first eight-vertex expansion printed by the script, the gallery
+\[
+               0145,\quad0345,\quad0346,\quad2346,\quad2367
+\]
+attains the bound between disjoint facets. A string denotes its set of digits.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AB} K. Adiprasito and B. Benedetti, The Hirsch conjecture holds for normal flag complexes, \href{https://arxiv.org/abs/1303.3598}{arXiv:1303.3598}.
+\bibitem{B} D. W. Barnette, $W_v$ paths on 3-polytopes, \emph{J. Combin. Theory} \textbf{7} (1969), 62--70.
+\bibitem{BS3} B. Basak and S. Sarkar, On a construction of some homology $d$-manifolds, \href{https://arxiv.org/abs/2206.01117}{arXiv:2206.01117}.
+\bibitem{BS5} B. Basak and S. Sarkar, A structure theorem for homology $4$-manifolds with $g_2\le5$, \href{https://arxiv.org/abs/2302.02355}{arXiv:2302.02355}.
+\bibitem{BM} B. Benedetti and G. Menara, Diameter bounds for complexes that are close to flag or close to normal, \href{https://arxiv.org/abs/2611.08071}{arXiv:2611.08071}.
+\bibitem{Bondt} M. de Bondt, Quadratic polynomial maps with Jacobian rank two, \href{https://arxiv.org/abs/1601.00579}{arXiv:1601.00579}.
+\bibitem{CS} F. Criado and F. Santos, Topological prismatoids and small simplicial spheres of large diameter, \href{https://arxiv.org/abs/1807.03030}{arXiv:1807.03030}.
+\bibitem{Holt} F. B. Holt, Maximal nonrevisiting paths in simple polytopes, \emph{Discrete Math.} \textbf{263} (2003), 105--128.
+\bibitem{Kalai} G. Kalai, Rigidity and the lower bound theorem I, \emph{Invent. Math.} \textbf{88} (1987), 125--151. \href{https://doi.org/10.1007/BF01405094}{doi:10.1007/BF01405094}.
+\bibitem{NN} E. Nevo and E. Novinsky, A characterization of simplicial polytopes with $g_2=1$, \emph{J. Combin. Theory Ser. A} \textbf{118} (2011), 387--395. \href{https://arxiv.org/abs/0804.1813}{arXiv:0804.1813}.
+\bibitem{Novik} I. Novik, Bounds on the diameters of $r$-stacked and $k$-neighborly polytopes, \href{https://arxiv.org/abs/1303.5885}{arXiv:1303.5885}, withdrawn.
+\bibitem{NZ} I. Novik and H. Zheng, Lower bounds on the $g$-numbers of spheres without large missing faces, \href{https://arxiv.org/abs/2604.16905}{arXiv:2604.16905}.
+\bibitem{PB} J. S. Provan and L. J. Billera, Decompositions of simplicial complexes related to diameters of convex polyhedra, \emph{Math. Oper. Res.} \textbf{5} (1980), 576--594.
+\bibitem{Z} H. Zheng, A characterization of homology manifolds with $g_2\le 2$, \emph{J. Combin. Theory Ser. A} \textbf{153} (2018), 31--45. \href{https://arxiv.org/abs/1607.05757}{arXiv:1607.05757}.
+\end{thebibliography}
+\end{document}
+
+
