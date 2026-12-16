@@ -26,6 +26,7 @@ The proof reduces the search to 736 exponent assignments. The [verifier](https:/
 | [Faces of spiral circles](https://github.com/anandkulkarni/math/tree/main/A401600) | [PDF](A401600/A401600.pdf) | [TeX](A401600/A401600.tex) · [Figure](A401600/face349.pdf) | [Python](A401600/verify_A401600.py) | [Certificates](A401600/faces.csv) |
 | [Nonrevisiting paths and diameter bounds for small g₂](https://github.com/anandkulkarni/math/tree/main/g2-small) | [PDF](g2-small/earlier.pdf) | [TeX](g2-small/earlier.tex) | [Python](g2-small/check_small.py) | Generated in script |
 | [Nonrevisiting paths in homology spheres with g₂ ≤ 5](https://github.com/anandkulkarni/math/tree/main/g2-five) | [PDF](g2-five/nonrevisiting-g2-five.pdf) | [TeX](g2-five/nonrevisiting-g2-five.tex) | [Python](g2-five/check_expansions.py) | Generated in script |
+| [An additive Hirsch bound in terms of the second g-number](https://github.com/anandkulkarni/math/tree/main/additive-hirsch) | [PDF](additive-hirsch/additive-hirsch-revised.pdf) | [TeX](additive-hirsch/additive-hirsch-revised.tex) | [Lean (partial)](additive-hirsch/AdditiveHirsch.lean) · [Python](additive-hirsch/check_hirsch.py) | [Checks](additive-hirsch/Verification.md) · [ZIP](additive-hirsch/additive-hirsch-verification.zip) |
 
 **[OEIS A401498](https://oeis.org/A401498).** Every intersection in Scott R. Shannon’s spiral construction is a transverse crossing of exactly two circles. Lean 4.37.0 verified the theorem for every nonzero real algebraic angular step. A separate exact check verifies the determinant identities and reproduces the first 100 terms.
 
@@ -38,3 +39,7 @@ The proof reduces the search to 736 exponent assignments. The [verifier](https:/
 **[The extension through five](https://github.com/anandkulkarni/math/tree/main/g2-five).** The proposed theorem gives nonrevisiting paths and the sharp diameter bound $n-d$ for $g_2\le5$. The proof uses edge contractions and stresses at nonadjacent vertices. The checker found nonrevisiting paths for all 951,504 ordered pairs of distinct facets in 994 labeled expansions.
 
 *December 16, 2026. Anand Kulkarni directed the project. OpenAI Codex prepared the archival edition, developed the extension and wrote the checkers. Both checkers passed. The general proofs are analytic and await human review. Neither has been formally verified.*
+
+**[An additive Hirsch bound](https://github.com/anandkulkarni/math/tree/main/additive-hirsch).** For simplicial homology $(d-1)$-spheres with $d\ge4$, the paper bounds the dual diameter by $n-d$ plus a quasipolynomial in $g_2$ alone, even after forbidding one facet. If the stronger Hirsch inequality with one forbidden facet fails for $g_2\le7$, a counterexample exists in rank at most 15 on at most 65 vertices. The exact case at seven remains open here.
+
+*December 16, 2026. Anand Kulkarni directed the research. OpenAI Codex developed the proof and checks. Lean 4.19.0 verified the combinatorial and numerical arguments under explicit hypotheses. The geometric inputs remain in the written proof. Python checked 35 examples. The draft has not been peer reviewed.*
