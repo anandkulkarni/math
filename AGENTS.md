@@ -15,6 +15,13 @@ Use these conventions for [anandkulkarni/math](https://github.com/anandkulkarni/
 - For computational work, include runnable verification code, certificates, and necessary data. Document the environment, command, expected output, and exactly what the verifier establishes. For OEIS extensions, include the indexed decimal terms as `bNNNNNN.txt`.
 - Credit prior work and identify human and AI contributions accurately in the note and README. Distinguish numerical evidence, exact computation, formal verification, and peer review. Claim only checks that actually ran.
 
+## Lean verification
+
+- Verify AI-generated mathematical proofs in Lean whenever tractable. Formalize the stated theorem, including its definitions, hypotheses and quantifiers. Compare the formal statement with the paper.
+- Run Lean on the exact source being published. Check `#print axioms` for the main theorems. Do not claim verification for proofs that rely on `sorry`, `admit` or unproved extra axioms.
+- Include the Lean source in the result folder and link it from the index. Record the Lean and mathlib versions, reproduction steps, verified statements and remaining gaps in the result README.
+- When full formalization is impractical, explain the limitation and provide the strongest feasible checks. Label partial proofs, computational certificates and human review separately.
+
 ## Before and after publication
 
 - Compile and inspect the PDF. Run the verifier from the result folder and check its output against the theorem and data. Check links and remove private information, local paths, and build artifacts.
