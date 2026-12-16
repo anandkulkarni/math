@@ -1,0 +1,64 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.97in,bottom=0.95in,headheight=15pt,headsep=0.24in]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\definecolor{ink}{HTML}{16273B}
+\definecolor{sea}{HTML}{00675F}
+\definecolor{gray}{HTML}{526376}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={Simple crossings on the Archimedean spiral},pdfauthor={Anand Kulkarni (contributor)}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\sect}[1]{\par\vspace{5pt}{\large\bfseries\color{sea}#1}\par\nopagebreak}
+\newcommand{\markit}[1]{\textbf{\color{ink}#1}}
+
+\newcommand{\headrow}{\vbox{\hbox to \textwidth{\footnotesize\bfseries\color{gray}DISCRETE GEOMETRY\quad /\quad OEIS A401498\hfil 16 DECEMBER 2026}\vskip5pt\hrule height .5pt}}
+\makeatletter
+\def\ps@note{\def\@oddhead{\color{gray}\headrow}
+\def\@oddfoot{\footnotesize\color{gray}Simple crossings on the Archimedean spiral\hfil\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\begin{document}
+\color{ink}
+{\bfseries\fontsize{22}{26}\selectfont Simple crossings on the Archimedean spiral\par}
+{\small\color{gray}Contributed by Anand Kulkarni \quad $\cdot$ \quad Mathematical note, 16 December 2026\par}
+
+For $k=0,1,2,\ldots$, let $p_k=k(\cos k,\sin k)$ and draw the circle centered at $p_k$ through $p_{k+1}$. In the comments to OEIS A401498 [1], Scott R. Shannon writes, ``It is likely all vertices are simple.'' This holds for the entire infinite family.
+
+\markit{Theorem.} No two circles are tangent and no three have a common point. The same holds with the unit angular step replaced by any nonzero real algebraic number.
+
+\sect{Proof}
+Vary the angular step $\theta$, taking $p_k=k(\cos k\theta,\sin k\theta)$ and $r_k=\lVert p_{k+1}-p_k\rVert$. For two or three distinct indices, form the symmetric matrix
+\[
+ G_{ab}(\theta)=\tfrac12\big(r_a^2+r_b^2-\lVert p_a-p_b\rVert^2\big).
+\]
+At a common point $q$, this is the Gram matrix of the vectors $p_a-q$. Three vectors in the plane are dependent, as are the two radii at a tangency. Either event forces $\det G=0$.
+
+Now $\lVert p_a-p_b\rVert^2=a^2+b^2-2ab\cos((a-b)\theta)$, so $\det G$ is a rational polynomial in $\cos\theta$ by the multiple-angle formula. For nonzero algebraic $\theta$, the Hermite--Lindemann theorem makes $e^{i\theta}$ transcendental. Thus $\cos\theta$ is transcendental too, since $e^{i\theta}$ solves $z^2-2(\cos\theta)z+1=0$. A zero of the determinant at such a step would therefore force it to vanish \emph{at every step}.
+
+\markit{Three circles.} At $\theta=0$ all radii are one, so $G_{ab}=1-(a-b)^2/2$. For $a<b<c$, let $V$ have rows $(1,k,k^2)$ for $k=a,b,c$. Then
+\[
+ G(0)=V\!\begin{pmatrix}1&0&-1/2\\0&1&0\\-1/2&0&0\end{pmatrix}\!V^{\mathsf T},
+ \qquad
+ \det G(0)=-\tfrac14(b-a)^2(c-a)^2(c-b)^2\ne0.
+\]
+
+\markit{Two circles.} For $a<b$ and center distance $d$,
+\[
+ 4\det G=\big((r_a+r_b)^2-d^2\big)\big(d^2-(r_a-r_b)^2\big).
+\]
+At $\theta=0$ this vanishes only for $b-a=2$. At $\theta=\pi$ those centers are still two units apart, but the radii $2a+1$ and $2a+5$ differ by four. Neither factor vanishes.\hfill$\square$
+
+\markit{Counting faces.} At step 1, $r_k^2=1+2(1-\cos 1)k(k+1)$ gives $0<r_{k+1}<2r_k$ since $0<2(1-\cos 1)<1$. Consecutive circles therefore cross. For $n\ge2$ the graph is connected and 4-regular, so $v$ vertices give $2v$ edges and $v+1$ bounded faces by Euler's formula.
+
+\vfill\hrule\vspace{3pt}
+{\small
+[1] S. R. Shannon, \href{https://oeis.org/A401498}{OEIS A401498}, Comments, \href{https://oeis.org/history/view?seq=A401498\&v=10}{revision 10, 28 October 2026}.\par
+\markit{Companion note.} \href{https://github.com/anandkulkarni/math/tree/main/A401600}{Certified faces for OEIS A401600}.\par
+\markit{AI disclosure.} At Anand Kulkarni's request, OpenAI Codex developed this proof and wrote the note. The proof is independent of the accompanying computational checks.\par}
+\end{document}
