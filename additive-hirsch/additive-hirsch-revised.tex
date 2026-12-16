@@ -1,0 +1,311 @@
+% A single-file LaTeX manuscript. Build twice with pdflatex, or use tectonic.
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.01in,headheight=14pt,headsep=19pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,enumitem,xcolor}
+\definecolor{ink}{RGB}{21,67,100}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={An additive Hirsch bound in terms of the second g-number},pdfauthor={Research draft for Anand Kulkarni}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\lk}{\operatorname{lk}}
+\newcommand{\st}{\operatorname{st}}
+\newcommand{\di}{\operatorname{diam}}
+\newcommand{\bd}{\partial}
+\newcommand{\NR}{\mathrm{NR}}
+\newcommand{\FA}{\mathrm{FA}}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cl}{\mathcal K}
+\newcommand{\Sp}{\mathcal S}
+\newcommand{\sm}{\setminus}
+\newcommand{\Sym}{\operatorname{Sym}}
+\setlist[enumerate]{leftmargin=2em,itemsep=2pt,topsep=4pt}
+\raggedbottom
+
+\newcommand{\DS}{D^{*}}
+\newcommand{\epsi}{\varepsilon}
+\newcommand{\la}{\lambda}
+\newcommand{\logt}{\log_2}
+\title[An additive bound in terms of $g_2$]{An additive Hirsch bound in terms of the second $g$-number}
+\author{Research draft for Anand Kulkarni}
+\date{December 16, 2026 \quad$\cdot$\quad Revised research draft}
+\begin{document}
+\begin{abstract}
+We show that the facet diameter of a simplicial homology sphere of rank $d\ge4$ on $n$ vertices is at most $n-d$ plus a quasipolynomial in $g_2$ alone. The same estimate holds after forbidding any one facet. We also reduce the exact bound with one forbidden facet, for $g_2\le G$, to a finite test in rank at most $2G+1$ on $O(G^2)$ vertices. For $G=7$ the test needs at most 65 vertices. The proof combines connectivity of the vertex graph with a bound on the sum of local stress dimensions.
+\end{abstract}
+\maketitle
+\section{The two statements}
+Fix a field. A sphere of rank $d$ is a finite simplicial homology $(d-1)$-sphere over this field, with the homology condition imposed on every face link, including the empty face. Set
+\[
+ H=n-d,\qquad n=f_0(K),\qquad g=g_2(K)=f_1(K)-dn+\binom{d+1}{2}.
+\]
+In the dual graph two facets are adjacent if they share a ridge. Write $\DS(K)$ for the largest diameter after deleting at most one node of this graph. We delete the node and all its incident edges. Write $D(K)$ for ordinary dual diameter. Define
+\[
+ T(d,g)=(d-1)g+3\binom{g+1}{2}.
+\]
+\begin{theorem}\label{add}
+For every sphere of rank $d\ge4$, with $g\ge1$ and $N=8(g+1)^3$,
+\[
+ D(K)\le\DS(K)\le H+g^2 N^{1+\logt N}.
+\]
+For $g=0$ one has $\DS(K)\le H$.
+\end{theorem}
+Thus for fixed $g$ the additive error is bounded independently of both $n$ and $d$. The coefficient of $H$ cannot be reduced uniformly even at $g=0$. For each $d\ge4$, start with the boundary on labels $1,\ldots,d+1$ and stack successively over the last $d$ labels until there are $2d$ vertices. The first and last $d$ labels form disjoint facets, at distance at least $d=H$.
+
+\begin{theorem}\label{finite}
+Fix an integer $G\ge0$. If $\DS>H$ for some sphere of rank at least four and $g\le G$, there is such a sphere with
+\[
+ 1\le g\le G,\qquad 4\le d\le 2g+1,\qquad d\le H\le T(d,g).
+\]
+It may be taken prime with disjoint endpoint facets. More precisely, put
+\[
+ M(g)=\binom{a+1}{3}+\binom{b+1}{2},
+ \qquad g=\binom a2+b,\quad 0\le b<a.
+\]
+Writing $T'(d,g)=(d-1)g+3M(g)$, the same witness satisfies
+\[
+ \begin{cases}
+ n\le T'(d,g)&\mathrm{if}\ d\le5,\\
+ 2n\le T'(d,g)&\mathrm{if}\ d\ge6.
+ \end{cases}
+\]
+\end{theorem}
+The finite test concerns the stronger assertion allowing one forbidden facet. A failure of that assertion need not witness a failure of the ordinary bound. Neither result requires the proposed small-$g$ nonrevisiting theorems. In particular, the paths below may revisit labels.
+
+\smallskip
+\noindent\textbf{Coefficients.} Nevo and Novinsky \cite{NN} use integral homology. Their splitting and contraction arguments by duality and Mayer--Vietoris work over the fixed field. Their stress participation argument in the ranks used below relies on real generic rigidity, stacked links and dual connectivity of vertex deletions, all available under the present hypotheses.
+
+\section{Elementary reductions}
+For rank three, $\DS\le H$. A triangulated homology two-sphere is a two-sphere by surface classification. Its dual graph is three-connected by Steinitz's theorem and Balinski's theorem applied to the polar. It has $2n-4$ nodes by Euler's formula. After deleting one node it remains two-connected, so two distinct nonadjacent endpoints lie on a cycle of length at most $2n-5$, giving distance at most $n-3$. One can always forbid an extra node different from the endpoints.
+
+Deleting a single facet leaves the remaining facet graph connected, also within each star. Indeed, a passage through the forbidden facet can be replaced by going the other way around the cycle linking the common codimension-two face of the two crossed ridges. This works in the relevant face link as well, with the rank-one case immediate.
+
+\subsection{Connected sums}
+A sphere is prime if it has no missing $d$-set, meaning a set of $d$ vertices all of whose proper subsets are faces but which itself is absent. We use the standard splitting along a missing facet into two capped homology spheres \cite{NN}. Both $H$ and $g$ are additive for $d\ge4$ by counting vertices and edges. For $K=A\# B$,
+\begin{equation}\label{glue}
+ \DS(K)\le\max\{\DS(A),H_A\}+\max\{\DS(B),H_B\}.
+\end{equation}
+To see this, take a forbidden surviving facet $E$ on side $A$. Let $P$ denote the gluing facet and let $A_i,B_i$ be the neighbors of $P$ across $P\sm\{i\}$ in the two summands. They become adjacent in $K$. Two endpoints on side $B$ use a path avoiding $P$. For opposite sides, follow a path in $A$ to $P$ avoiding $E$, replacing its last step by the crossing to the corresponding $B_i$. Continue in $B$ avoiding $P$.
+
+For endpoints on side $A$, take a shortest path there avoiding $E$. If it passes through $P$, replace $A_i,P,A_j$ by the two crossings and the arc in the cycle $\lk_B(P\sm\{i,j\})$ avoiding the edge $ij$. A cycle on $m$ vertices contributes $m-2$ steps between the edges neighboring $ij$ when $ij$ is removed. Since $m\le H_B+2$, the added length is at most $H_B$. This proves \eqref{glue}. A simplex boundary has $\DS=H=1$. By the lower bound theorem, $g\ge0$ and equality in rank at least four characterizes stacked spheres \cite{Kalai,NN}. They are connected sums of simplex boundaries, proving the $g=0$ assertion.
+
+\subsection{A contraction that costs at most one step}
+Write $L_v=\lk_K v$. An edge $ab$ is admissible if $L_a\cap L_b=\lk_K(ab)=S$. Equivalently, no minimal nonface of size at least three contains $ab$. Contract such an edge to $w$, obtaining a sphere $R$ of the same rank \cite[Proposition 2.3]{NN}. If $s$ is the number of vertices of $S$, the lost edges are $ab$ and one duplicate for each common neighbor. Therefore
+\[
+ H_R=H-1,\qquad g_2(R)=g-(s-d+1)\le g .
+\]
+The last inequality uses that $S$ has rank $d-2$ and at least $d-1$ vertices.
+
+\begin{lemma}\label{lift}
+Suppose $E$ is a forbidden facet, $a\notin E$, and $s\le d+1$. Any two other facets in $K$ can be joined avoiding $E$ in at most $\DS(R)+1$ steps.
+\end{lemma}
+\begin{proof}
+Facets not containing both split labels correspond bijectively to facets of $R$. Call these ordinary. Two distinct ordinary preimages would give a $(d-1)$-set in $L_a\cap L_b$, impossible since $S$ has rank $d-2$. In particular $E$ has an ordinary image $E'$ with unique ordinary lift. The other facets have form $ab\cup P$ with $P$ a facet of $S$. For any facets $P,Q$ of $S$,
+\begin{equation}\label{route}
+ \operatorname{dist}_S(P,Q)=|P\sm Q|.
+\end{equation}
+Indeed let $j=|P\sm Q|>0$. The link of $P\cap Q$ in $S$ has rank $j$ and at most $j+3$ vertices. Its two residual facets are disjoint, so $2j\le j+3$. Rank one is immediate. In rank two any two disjoint edges of a cycle on at most five vertices are at distance two. In rank three the link has six vertices, so the rank-three bound above gives a path of length at most three. Reinserting the common labels proves the upper bound. Each step exchanges just one label, giving the reverse inequality.
+
+Take an old path in $R$ avoiding $E'$. Ordinary lifts of consecutive facets are adjacent except when both contain $w$ and lift to opposite sides, one using $a$ and the other $b$. Their common ridge then has form $w\cup P$, where $P$ is a facet of $S$. The corresponding $ab\cup P$ is adjacent to both lifts. Call this step a change.
+
+If changes occur, retain the path through the facet preceding the first change and from the facet following the last change. Let $m$ be the number of steps replaced, including the two indicated steps when distinct. The successive crossed ridges differ by at most one label apiece, since consecutive ridges lie in one facet. The first and last are $w\cup P,w\cup Q$, so $|P\sm Q|\le m-1$. Join the retained ends through $ab\cup P$ and $ab\cup Q$ using \eqref{route}. This costs at most $m+1$. No restriction on intervening appearances of $w$ was used. Without changes use the direct lift.
+
+For an initial facet $ab\cup P$, start the old path at either facet incident to $w\cup P$, choosing one different from $E'$. The two choices come from the other facets at the ridges $a\cup P$ and $b\cup P$ of $ab\cup P$. If there is no change, prepend one step. Otherwise, through the last change at step $m$, the initial ridge $w\cup P$ and the successive crossed ridges now give $|P\sm Q|\le m$. Route through $ab\cup Q$ and take one step to the retained suffix. The terminal case is symmetric. If both endpoints contain $ab$, choose ordinary projections incident to $w\cup P$ and $w\cup Q$, each avoiding $E'$. Each projection has only one additional label. Their distance is therefore at least $|P\sm Q|-1$, and \eqref{route} gives the required path within the facets containing $ab$. All inserted facets contain $a$, so avoid $E$.
+\end{proof}
+
+\section{A count and a path inequality}
+Write $N[v]$ for the closed neighborhood of $v$ in the vertex graph. Let $t_v$ count edges between neighbors of $v$ that are absent from $L_v$. Set
+\[
+ h_v=g_2(L_v),\qquad \la_v=h_v+t_v,
+\]
+where the rank-three value $h_v$ is zero by Euler's formula.
+
+\begin{lemma}\label{local}
+For rank $d\ge4$,
+\[
+ 0\le h_v\le\la_v\le g,\qquad \sum_v\la_v\le T(d,g).
+\]
+In a prime nonsimplex sphere of rank at least five, $h_v=g$ implies that $v$ is adjacent to every other vertex.
+\end{lemma}
+\begin{proof}
+In a generic real realization in dimension $d$, the graph of $K$ is rigid, as is the cone over each link graph, by the rigidity theorem and the cone lemma \cite{Kalai,NN}. The stress space (the space of linear dependences of the rigidity rows) has dimension $g$. The graph induced on $N[v]$ is the cone graph with $t_v$ extra edges, so its stress dimension is $\la_v$. Extension by zero gives a subspace of the full space. If $h_v=g$, every stress is therefore supported in $N[v]$. In the prime case every vertex participates in some stress by \cite[Proposition 2.10]{NN}, proving the last assertion.
+
+Let $b$ be the number of triangles of the graph, including triples that are not faces. Counting edges inside open neighborhoods gives
+\begin{equation}\label{tri}
+ \sum_v\la_v=3b-2(d-1)f_1+\binom d2 n.
+\end{equation}
+
+Here is a degree-three argument for bounding $b$. Work over $\RR$ in
+\[
+ A=\RR[x_1,\ldots,x_n]/(x_i x_j:\ i\ne j,\ ij\text{ is not an edge}).
+\]
+Let $p_i\in\RR^d$ be generic positions. Take $d+1$ linear forms $\theta_j$ whose coefficient columns are $(p_i,1)$ and put $B=A/(\theta)$. We have $\dim B_2=g$. Indeed a functional on $A_2$ is a symmetric matrix $\Omega$ supported on edges and the diagonal, with entries given by its values on $x_i x_j$. Annihilating all $x_i\theta_j$ says that $\Omega$ kills the coordinate columns and the all-ones vector. These are exactly the stress matrices, with diagonal determined by row sums.
+
+We claim $\dim B_3\le\binom{g+1}{2}$. Use the standard monomial basis for any term order of the defining ideal of $B$. Every divisor of a standard monomial is standard. Each standard cubic $x_i x_j x_k$ with $i\le j\le k$ is determined by the unordered pair with repetition of standard quadratics $x_i x_j,x_j x_k$. The first and last indices are the extremes and the middle index is recovered from the two pairs.
+
+For the reverse estimate consider the degree-three Koszul complex of the forms, with $V=\RR^{d+1}$:
+\[
+ 0\longrightarrow\bigwedge^3 V\longrightarrow
+ \bigwedge^2 V\otimes A_1\longrightarrow V\otimes A_2
+ \longrightarrow A_3\longrightarrow B_3\longrightarrow0.
+\]
+The maps take alternating sums, removing a basis vector $e_j$ from a wedge and multiplying by $\theta_j$. We need exactness only at the first two nonzero terms. Restrict a cycle in the second term to the polynomial ring on each facet, setting all other variables to zero. After changing basis there, the forms are $d$ variables and one zero. Hence the restricted cycle is the boundary of a constant trivector. Indeed the Koszul complex on the variables resolves the ground field and the one zero form adds homology only in degree one. On any common ridge the forms have rank $d-1$, so this constant trivector is unique even after restriction to the ridge. The kernel on constant trivectors is the third exterior power of the two-dimensional kernel of the restricted linear map, hence zero. Dual connectivity makes the trivector the same on every facet. The resulting boundary agrees globally since linear coefficients are detected on the facets. This also proves injectivity at the first term.
+
+Consequently the alternating sum gives a lower bound on $\dim B_3$, since any homology at $V\otimes A_2$ only increases that dimension. With $\dim A_2=n+f_1$ and $\dim A_3=n+2f_1+b$ we obtain
+\[
+ b-(d-1)f_1+\binom d2 n-\binom{d+1}3
+ \ \le\ \dim B_3\ \le\ \binom{g+1}2 .
+\]
+Substitution into \eqref{tri} proves the sum bound. We also record its sharper form. By Macaulay's growth theorem for standard graded algebras \cite[Theorem 3.2]{Nagel}, $\dim B_3\le M(g)$, since $\dim B_2=g$. Therefore
+\begin{equation}\label{sharp}
+                    \sum_v\la_v\le T'(d,g).
+\end{equation}
+In familiar face-number notation the left side of the preceding cubic estimate is $m_2+h_3(K)-h_2(K)$, where $m_2$ counts minimal nonfaces of size three and the $h_i(K)$ are the usual entries of the $h$-vector. The corresponding missing-face inequality is known for polytopes \cite[Corollary 4.6]{Nagel} and simplicial spheres \cite[Theorem 3.1]{NZ}. We gave the argument to make the input for field homology spheres explicit.
+\end{proof}
+
+\begin{lemma}\label{average}
+In a prime nonsimplex sphere of rank $d\ge4$, with endpoints $F,G$ and a distinct forbidden facet $E$, the distance $L$ avoiding $E$ satisfies
+\[
+ (d+1)(L-H)\le 2g+2+\sum_{v}\bigl(\DS(L_v)-H_v\bigr),
+ \qquad H_v=\deg(v)-d+1 .
+\]
+\end{lemma}
+\begin{proof}
+The vertex graph stays connected upon deletion of at most $d$ vertices. Otherwise Alexander duality \cite[Theorem 2.1]{NN} gives nonzero reduced homology in degree $d-2$ on the deleted set. Indeed the complement of its induced subcomplex retracts onto the complementary induced subcomplex by normalizing the remaining barycentric coordinates. On at most $d$ vertices this requires precisely the boundary of a missing $d$-set, contradicting primeness.
+
+Enlarge $F$ by the new label in any neighboring facet other than $E$, and do the same for $G$. By Menger's theorem there are $d+1$ mutually vertex-disjoint paths between the enlarged sets, allowing trivial paths at common labels. For each edge of such a path select a facet other than $E$ containing it, possible since its link is a sphere of rank at least two. Between successive chosen facets route through the star of their common path vertex $v$, at cost at most $\DS(L_v)$. For the first and last path vertices use the same procedure starting or ending with the designated endpoint facet, or its chosen neighbor for the extra label. A trivial path uses just one star. Only one path at each end incurs the extra step. Thus
+\[
+ (d+1)L\le 2+\sum_v\DS(L_v).
+\]
+Now $\sum_v H_v=2f_1-(d-1)n=(d+1)H+2g$, as required.
+\end{proof}
+
+\noindent\textbf{A second proof of the averaging step.}
+Give each allowed facet its distance from $F$. To each label associate the interval from the least to the greatest such distance among facets containing it. Its width is at most $\DS(L_v)$. Intervals of adjacent labels meet, since their edge lies in an allowed facet. For $0\le i<L$, remove all labels whose intervals contain both $i$ and $i+1$. If labels remain on both sides, the removed set separates them and has size at least $d+1$. Otherwise it contains all labels reaching one of the sides. On the left these include the $d$ labels of $F$ and, unless $i=0$, one more from an allowed neighbor. On the right use $G$ and, unless $i=L-1$, an allowed neighbor of $G$. Thus the cuts have size at least $d+1$ with at most two units of loss in total. Each label is counted at most its width. This proves the same inequality and is the version formalized in the accompanying Lean file.
+
+\section{Minimal counterexamples}
+For a fixed upper bound on $g$, consider either the exact assertion $\DS\le H$ or an assertion $\DS\le H+C(g)$ with $C$ nonnegative, nondecreasing, superadditive and $C(0)=0$. Take a counterexample on the fewest vertices across all ranks at least four. Use endpoints $F,G$ and a forbidden facet $E$ witnessing the violation. Such a choice is possible even if ordinary diameter violates the bound.
+
+The sphere is prime by \eqref{glue} and has $g\ge1$. Its endpoints are disjoint. Indeed, a common vertex $v$ allows routing in $L_v$, where $H_v\le H$ and $h_v\le g$, with at most one forbidden facet. Minimality or the rank-three bound applies. Thus $d\le H$.
+
+\begin{lemma}\label{size}
+Every such counterexample has $n\le T(d,g)$ and $n\le T'(d,g)$. If $d\ge6$, then $2n\le T'(d,g)$.
+\end{lemma}
+\begin{proof}
+Put $r=d-1$. No admissible edge with an endpoint outside $E$ has at most $d+1$ link vertices. Otherwise Lemma~\ref{lift} and minimality give length at most $H_R+C(g_2(R))+1\le H+C(g)$. Also, every vertex has degree at least $d+1$. At degree $d$ its neighbors would form a missing $d$-set or the entire sphere would be a simplex boundary.
+
+Fix \emph{any} vertex $x$ and put $L=L_x$. Mark the facet $P=E\sm\{x\}$ of $L$ if $x\in E$, and any facet $P$ of $L$ otherwise. Say that a minimal nonface of $L$ is filled if it is a face of $K$. A neighbor $y$ of $x$ lies in a filled minimal nonface of $L$ exactly when $xy$ fails admissibility, by removing $x$ from a minimal nonface of $K$ containing $xy$, or adjoining $x$ in the other direction. No filled minimal nonface has size $r$ by primeness. None has size $r+1$ since its boundary would exhaust $L$, which is not a simplex boundary.
+
+In particular every $y$ outside $P$ with $\deg_L y\le r+2$ must lie in a filled minimal nonface. Indeed $xy$ has an endpoint outside $E$, and its link has $\deg_L y$ vertices. This observation includes the case $x\in E$.
+
+\smallskip
+\noindent\emph{First bound.}
+Suppose $\la_x=0$. Then $t_x=0$ excludes filled pairs. For $r\ge4$, the lower bound theorem makes $L$ stacked. Its only minimal nonfaces have sizes two and $r$, by induction on stackings. A nonsimplex stacked sphere has two nonadjacent degree-$r$ labels, so one lies outside $P$. To see this, the first stacking gives such a pair and each later stacking affects at most one of the pair and creates a new degree-$r$ label. For $r=3$, again only sizes two and $r$ are possible. Euler's formula gives $\sum_y(6-\deg_L y)=12$. Since each summand is at most three, at least four labels have degree at most five and one is outside $P$. Both cases contradict the observation above. Thus all $n$ labels contribute at least one. Lemma~\ref{local} and \eqref{sharp} give the first two inequalities.
+
+\smallskip
+\noindent\emph{Second bound.}
+Assume $r\ge5$ and $\la_x=1$. We use the description of $g_2=1$ spheres in \cite[Corollary 1.4]{NN}. For the ranks used here the prime classification holds even for normal pseudomanifolds by \cite[Theorem 4.4]{Z}. Splitting off the weight-zero summands amounts to stacking.
+
+If $h_x=0$, the link is stacked and there is just one filled pair. View the stacked sphere as the boundary of a tree of $r$-simplices, with adjacent simplices glued on facets. Root the tree at the simplex containing $P$. List first the root label off $P$, then the newly introduced labels in any parent-before-child order. These list exactly the vertices off $P$. Each starts with degree $r$ and gains at most one neighbor per later step. If the list has at least three entries, its last three have degree at most $r+2$, and a single pair cannot cover them. If it has two entries, the two simplices share an $r$-set. Their two private labels form the only missing pair, and $P$ omits a shared label. This label has degree $r+1$ and cannot be covered either.
+
+Suppose instead $h_x=1$ and $t_x=0$. The link is formed by stackings from a core which is either a cycle of length at least four joined to a simplex boundary or a join $\bd A*\bd B$ of two simplex boundaries with $|A|,|B|\ge3$. Here $\bd A$ denotes the boundary of the simplex on $A$. A terminal stacked label has degree $r$ and lies in no minimal nonface of size greater than two, since all proper subsets of its neighbor simplex occur with it and the full neighbor simplex is absent. Thus any terminal label must belong to $P$. Distinct terminal labels are nonadjacent. Hence if any stackings occur, the tree rooted at the core is a single chain and $P$ contains its last new label. Let $U$ be the first attachment facet in the core, or $P$ if there are no stackings. Every core label outside $U$ is outside $P$, and its star is unchanged. This follows since all subsequent attachments in the chain use only labels of $U$ and new labels.
+
+In the cycle case choose a cycle label off $U$. Its degree is $r+1$. Its only minimal nonfaces in the core are pairs. A larger minimal nonface containing that label in $L$ could not involve a new label, which is nonadjacent to it, so this case is impossible.
+
+In the two-boundary case, $A$ and $B$ cannot both be filled. Suppose they were. Here a minus sign denotes induced deletion of labels. The complex $K-A$ is acyclic by Alexander duality because $A$ is a face. Write it as the union of $K-(A\cup\{x\})$ and the cone $x*(L-A)$. Mayer--Vietoris gives an injection
+\[
+ \widetilde H_*(L-A)\ \longrightarrow\ \widetilde H_*(K-(A\cup\{x\})).
+\]
+Yet $\bd B$ represents a nonzero class on the left and bounds on the right. Indeed $\bd B$ survives all stackings since its facets have size less than $r$. It is a retract of $L-A$, by sending each stacked vertex in reverse order to a label of its parent facet outside $A$. Such a label exists since $|A|<r$, and this is simplicial into the preceding complex with $A$ deleted. This contradiction gives an unfilled block. A vertex of that block omitted from $U$ has degree $r+1$ and no filled minimal nonface through it. This finishes the proof that every $\la_x\ge2$ in these ranks. Apply \eqref{sharp}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+Use $C=0$. All vertex links have $\DS(L_v)\le H_v$ by minimality or the rank-three case. The integer $L-H$ is at least one. Lemma~\ref{average} now gives $d+1\le2g+2$, and Lemma~\ref{size} gives the remaining bound. For a fixed field the test is finite since homology of every link and distances after each possible deletion can be computed on every finite candidate.
+\end{proof}
+
+\subsection{The additive bound}
+We recall the layer form of the Kalai--Kleitman estimate \cite[Theorem 3.12]{Santos}. For a rank $r$ normal simplicial complex on $m$ labels the diameter is at most $m^{1+\logt r}$. It applies after forbidding a facet by the connectivity observation in Section 2. For clarity, partition facets by distance from a fixed facet. The levels containing any fixed face form an interval, since its star is dual connected. This property persists on a consecutive block of levels. Take the longest prefix and suffix each using at most $\lfloor m/2\rfloor$ labels. If there is a gap, extending each by one level forces a common label spanning that gap. Keep the facets containing this label on the gap and erase the label to lower the rank. Thus the maximum level count in a sequence of disjoint nonempty layers of distinct $r$-sets with this interval property satisfies
+\[
+ P(r,m)\le 2P(r,\lfloor m/2\rfloor)+P(r-1,m-1).
+\]
+Here $P(1,m)\le m$, with zero for impossible ranks. Induction gives $P(r,m)\le m^{1+\logt r}$, since for $m\ge r\ge2$ the two terms divided by this target are at most $1/r$ and $(1-1/r)^{\logt m}\le1-1/r$.
+
+\begin{proof}[Proof of Theorem~\ref{add}]
+Set $C(0)=0$ and $C(g)=g^2 N^{1+\logt N}$ for $g\ge1$, with $N=8(g+1)^3$. This is superadditive since $C(g)/g$ is increasing. Take a smallest counterexample as above.
+
+If $d\le4g^2+3$, Lemma~\ref{size} gives $n\le d+T(d,g)\le N$. The level bound applied after deleting $E$ gives $L\le N^{1+\logt N}$, a contradiction. Hence $d\ge4g^2+4$.
+
+Let $u$ count the labels with $h_v=g$. All are universal by Lemma~\ref{local}. Every clique of size $d+j$ supports $\binom j2$ independent stresses, so $j\le2g$ for $g\ge1$. Adjoining the universal labels to each of $F$ and $G$ gives two cliques. Since $F,G$ are disjoint, each universal label is added at least once, so $u\le4g$. Integrality and Lemma~\ref{local} give
+\[
+ \sum_v h_v^2\le (g-1)\sum_v h_v+ug
+ \le (g-1)T(d,g)+4g^2 .
+\]
+The following calculation explains the choice of quadratic factor in $C(g)$. It must absorb both the error in Lemma~\ref{average} and the contribution from links in which the second $g$-number does not drop. The available difference satisfies
+\[
+ (d+1)g^2-(g-1)T(d,g)-4g^2
+ =g\left(d+\tfrac12-2g-\tfrac32 g^2\right)\ge 2g+2
+\]
+by the lower bound on $d$. Since $C(h)/h^2$ is increasing for $h\ge1$ and at least one, minimality and Lemma~\ref{average} yield
+\[
+ (d+1)(L-H)\le 2g+2+\sum_v C(h_v)
+ \le 2g+2+\frac{C(g)}{g^2}\sum_v h_v^2
+ \le(d+1)C(g).
+\]
+This contradiction proves the assertion.
+\end{proof}
+
+\section{Consequences and limits}
+Theorem~\ref{add} says that the supremum
+\[
+ \mathcal E(G)=\sup_{g_2(K)\le G,\ d\ge4}
+       \max\{0,D(K)-(n-d)\}
+\]
+is finite, with $\mathcal E(G)\le \exp(O(\log^2(G+1)))$. This estimate is relevant when $n-d$ is large compared with $g_2$. The proof first uses a quasipolynomial bound only on spheres of size polynomial in $g_2$, then handles high ranks by averaging. More generally, suppose a nondecreasing $A(g)\ge1$ bounds the positive part of $\DS-H$ for spheres with $n\le 8(g+1)^3$. The same proof gives $\DS\le H+g^2 A(g)$ in every rank $d\ge4$. Taking the integer part of the level bound suffices.
+
+There is a limitation on the dependence on $G$. By polarity, the simple rational polytopes in \cite[Theorem 1.1]{OAI} give simplicial spheres on $n$ labels with dual diameter superpolynomial in $n$. The dimensions eventually exceed three, since in bounded dimension the number of vertices of a simple polytope is at most $\binom nd$. Since
+\[
+ g_2=\binom{n-d}{2}-\#\{\text{missing edges}\}\le n^2 ,
+\]
+taking $n=\lfloor\sqrt{G}\rfloor$ shows, using that result for every sufficiently large $n$, that $\mathcal E(G)$ grows faster than any fixed power of $G$. This inference uses the cited lower bound only. No part of either upper-bound proof depends on it.
+
+The distinction between $D$ and $\DS$ occurs even on a small polytope. On the boundary of the cyclic four-polytope on labels $0,\ldots,9$ in cyclic order, $D=5$ and $\DS=6=H$. The distance from $0129$ to $3456$ increases from four to six when $0123$ is forbidden. These finite values are obtained by breadth-first search in the companion program \textup{check\_hirsch.py}. They are not inputs to either proof.
+
+For $G=7$ the unrefined bounds give $d\le15$, $H\le182$ and $n\le197$. The improvement in Lemma~\ref{size} gives a smaller test. The largest Macaulay value through seven is $M(7)=\binom53+\binom22=11$. In ranks four and five this gives $n\le4\cdot7+33=61$. In higher ranks, $2n\le14\cdot7+33=131$, so $n\le65$. This is a bound on the size of a witness if one exists. It is still too large for naive enumeration. In the nonrevisiting problem the averaging argument cannot simply be reused, since concatenating galleries in different stars may split the occurrences of a label into separate intervals. The exact case at seven remains open here.
+
+
+\section{Comparison with earlier work}
+The proposed contributions are the additive bound with a rank-independent error, including one forbidden facet, and the finite test for that stronger property. The earlier small-$g$ note \cite{five} concerns nonrevisiting paths. The proof here uses only distances, allowing a lift even when a path repeatedly enters the star of the contracted vertex.
+
+Novik \cite[Corollary 4.3 in version 1]{Novik} used a sum of $g$-numbers over links in a diameter argument. At $r=1$ that statement concerns simplicial polytopes with $d\ge6$ and $g_2\le C\le2$ and gives a bound quadratic in $n$ with a dimension-dependent factor. The author withdrew the paper because of an error in its main proof. We use no conclusion from it. Even the proposed estimate does not give the dependence in Theorem~\ref{add}.
+
+Adiprasito and Benedetti \cite{AB} obtain nonrevisiting paths for flag normal complexes. Benedetti and Menara \cite[Main Theorems A--D]{BM} study defects of flagness and normality. In their edge-count estimate ($q=2$), the parameter is
+\[
+ \mu_2=\frac{f_1-\binom d2}{d-1}=\frac{d(H-1)+g}{d-1}.
+\]
+Their multiplicative bound does not give $H$ plus an error depending only on $g$. For a concrete comparison take $K=C_m*\bd Q$, with $C_m$ a cycle on $m\ge5$ labels and $|Q|=d-1$ for $d\ge5$. Direct counting gives $g=1$ and $H=m-1$. The set $Q$ is missing, and a cycle edge together with $Q$ is a clique of size $d+1$. The flag completion thus increases rank. Every cycle label belongs to two intersecting missing pairs, so the overlap set of \cite[Main Theorem C]{BM} must contain at least $m$ labels. This separates the parameters even when the diameter of the example itself is easy to control.
+
+The local count has the precedents described in Lemma~\ref{local}. We found no earlier statement of either diameter result in the literature examined. This is a qualified assessment of priority.
+
+\smallskip
+\noindent\textbf{Attribution and status.}
+Anand Kulkarni directed the research. OpenAI Codex developed the proof and wrote this note, with additional AI checks. The contraction and gluing arguments build on the earlier project \cite{five}. This is an unrefereed draft. The accompanying Lean 4.19 file verifies conditional combinatorial and numerical arguments. It does not include a formal construction of the sphere reductions from homology, the rigidity and algebraic inputs, the geometric proof of the stronger count in Lemma~\ref{size}, or the derivation of the level bound. Neither theorem has an end-to-end Lean proof here.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Kalai} G. Kalai, Rigidity and the lower bound theorem I, \emph{Invent. Math.} \textbf{88} (1987), 125--151. \href{https://doi.org/10.1007/BF01405094}{doi:10.1007/BF01405094}.
+\bibitem{NN} E. Nevo and E. Novinsky, A characterization of simplicial polytopes with $g_2=1$, \emph{J. Combin. Theory Ser. A} \textbf{118} (2011), 387--395. \href{https://arxiv.org/abs/0804.1813}{arXiv:0804.1813}.
+\bibitem{Santos} F. Santos, Recent progress on the combinatorial diameter of polytopes and simplicial complexes, \href{https://arxiv.org/abs/1307.5900}{arXiv:1307.5900}.
+\bibitem{OAI} OpenAI, Superpolynomial graph diameter of simple polytopes, \href{https://github.com/openai/math/blob/main/preprints/Superpolynomial-graph-diameter-of-simple-polytopes-November-24-2026/README.md}{preprint and formalization}, November 24, 2026.
+\bibitem{five} \emph{Nonrevisiting paths in homology spheres with second $g$-number at most five}, Anand Kulkarni's research repository, December 16, 2026. \href{https://github.com/anandkulkarni/math/blob/4676ec470df81bbe41ea2893a187e15374bef881/g2-five/nonrevisiting-g2-five.pdf}{Pinned PDF at commit 4676ec4}.
+\bibitem{Nagel} U. Nagel, Empty simplices of polytopes and graded Betti numbers, \emph{Discrete Comput. Geom.} \textbf{39} (2008), 389--410. \href{https://arxiv.org/abs/math/0512297}{arXiv:math/0512297}.
+\bibitem{NZ} I. Novik and H. Zheng, Missing faces of neighborly and nearly neighborly polytopes and spheres, \href{https://arxiv.org/abs/2505.20699}{arXiv:2505.20699}.
+\bibitem{Z} H. Zheng, A characterization of homology manifolds with $g_2\le2$, \emph{J. Combin. Theory Ser. A} \textbf{153} (2018), 31--45. \href{https://arxiv.org/abs/1607.05757}{arXiv:1607.05757}.
+\bibitem{Novik} I. Novik, Bounds on the diameters of $r$-stacked and $k$-neighborly polytopes, \href{https://arxiv.org/html/1303.5885v1}{arXiv:1303.5885v1}, \href{https://arxiv.org/abs/1303.5885}{withdrawn}.
+\bibitem{AB} K. A. Adiprasito and B. Benedetti, The Hirsch conjecture holds for normal flag complexes, \href{https://arxiv.org/abs/1303.3598}{arXiv:1303.3598}.
+\bibitem{BM} B. Benedetti and G. Menara, Diameter bounds for complexes that are close to flag or close to normal, \href{https://arxiv.org/abs/2611.08071}{arXiv:2611.08071}.
+\end{thebibliography}
+\end{document}
+
