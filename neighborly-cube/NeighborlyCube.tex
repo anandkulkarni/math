@@ -1,0 +1,97 @@
+\documentclass[11pt,letterpaper]{article}
+% A minimal offline XeTeX cache may lack Latin Modern Bold.
+% Use system fonts only in that case.
+\ifdefined\XeTeXversion
+\IfFileExists{lmroman10-bold.otf}{}{%
+\DeclareFontFamily{TU}{notetext}{}
+\DeclareFontShape{TU}{notetext}{m}{n}{<->"Times New Roman"}{}
+\DeclareFontShape{TU}{notetext}{bx}{n}{<->"Times New Roman Bold"}{}
+\DeclareFontShape{TU}{notetext}{b}{n}{<->"Times New Roman Bold"}{}
+\DeclareFontShape{TU}{notetext}{m}{it}{<->"Times New Roman Italic"}{}
+\DeclareFontFamily{TU}{notecode}{}
+\DeclareFontShape{TU}{notecode}{m}{n}{<->"Courier New"}{}
+\renewcommand{\rmdefault}{notetext}
+\renewcommand{\ttdefault}{notecode}
+}
+\fi
+\usepackage[margin=0.89in,headheight=14pt,headsep=15pt,footskip=26pt]{geometry}
+\usepackage{amsmath,booktabs,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{132F46}
+\definecolor{accent}{HTML}{006E69}
+\definecolor{slate}{HTML}{526774}
+\hypersetup{pdftitle={Two-neighborly simplicial 0/1-polytopes with 2d vertices}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\makeatletter
+\def\@oddhead{\small\color{slate}DISCRETE GEOMETRY\quad / \quad RESEARCH NOTE\hfil 16 DECEMBER 2026}
+\def\@oddfoot{\small\color{slate}Extremal binary polytopes\hfil \thepage}
+\makeatother
+\newcommand{\sect}[1]{\par\vspace{5pt}{\large\bfseries\color{accent}#1}\par\nobreak}
+\newcommand{\labeltext}[1]{\textcolor{ink}{\textbf{#1.}}}
+\newcommand{\RR}{R}
+\newcommand{\conv}{\operatorname{conv}}
+\begin{document}
+{\bfseries\fontsize{19}{23}\selectfont\color{ink}Two-neighborly simplicial 0/1-polytopes\\[2pt]with 2d vertices\par}
+\vspace{2pt}
+A simplicial $d$-polytope with binary vertices has at most $2d$ vertices. Indeed, each of two opposite coordinate faces has at most $d$ vertices. Write $1$ for the all-ones vector. Kaibel and Pokutta [1, \S5, question 2] ask whether equality can hold with no cube-antipodal pair $\{v,1-v\}$.
+
+\labeltext{Theorem} The answer is yes. Such a polytope exists in dimension $10$ and in every positive dimension of the form $10a+12b+13c+15e$, with nonnegative integer coefficients. In particular it exists for every $d\ge 32$. Every pair of vertices forms an edge.
+
+\sect{Four explicit configurations}
+Take the convex hull of all cyclic left shifts of the indicated words, including shift zero. In the first row, shift the two five-bit halves by the \emph{same} amount, without moving bits between halves. This gives five points per word. The other rows use the entire word.
+\begin{center}
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}r l r r r r@{}}
+\toprule
+$d$ & Seeds & Vertices & Edges & Facets & Ridges\\
+\midrule
+10 & \texttt{00111|11010}\quad\texttt{00101|00111} & 20 & 190 & 1,119 & 5,595\\
+   & \texttt{01111|00011}\quad\texttt{00001|01010} & & & &\\[2pt]
+12 & \texttt{000010011101}\quad\texttt{111111001000} & 24 & 276 & 4,576 & 27,456\\[2pt]
+13 & \texttt{0000010100111}\quad\texttt{1111110100100} & 26 & 325 & 10,064 & 65,416\\[2pt]
+15 & \texttt{000101100101001}\quad\texttt{111101110000110} & 30 & 435 & 42,428 & 318,210\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row gives $2d$ distinct points with no complementary pair and exactly $d$ ones per coordinate. Every binary point is an extreme point of the cube and hence of the hull of any subset containing it.
+
+\sect{Why the finite check proves simpliciality}
+For each row the accompanying certificate gives a nonempty collection $\mathcal F$ of distinct $d$-element sets of vertices. Integer inequalities expose exactly these sets, one set per inequality, with strict slack at all remaining vertices. The check also counts every $(d-1)$-subset obtained by deleting one element from a member of $\mathcal F$. Each such subset occurs exactly twice.
+
+Fix $F\in\mathcal F$ and $v\in F$. The other member containing $F\setminus\{v\}$ has an exposing hyperplane containing the remaining points of $F$ and excluding $v$. Hence $v$ lies outside their affine span. This holds for each $v$, so $F$ is affinely independent. Its hull is a $(d-1)$-simplex, and strict slack at an outside vertex proves that the polytope has dimension $d$.
+
+Thus the listed sets are simplex facets. Every ridge of a listed facet already has its two incident facets in the list. Translate an interior point to zero and take the polar. Each ridge corresponds to an edge of the polar, whose two endpoints correspond to the incident facets. The graph of the polar is connected, so the list contains every facet. Finally, each pair agrees in some coordinate. The corresponding coordinate face is a simplex, and the pair spans an edge of that face.
+
+\labeltext{Reproduction} The file \texttt{verify\_cube.py} constructs the lists by starting at a coordinate facet and crossing each ridge using rational arithmetic. The separate checker \texttt{VerifyCube.lean} evaluates the supplied inequalities directly, so the enumeration algorithm need not be trusted.
+\newpage
+{\bfseries\fontsize{19}{23}\selectfont\color{ink}Combining the examples\par}
+\sect{A free sum with binary coordinates}
+Change coordinates by $x\mapsto 2x-1$. The vertices are now sign vectors. Their barycenters are zero, so the origin is interior in each full-dimensional polytope.
+
+Let $P_i\subset\RR^{d_i}$ be any of these centered examples, allowing repetitions. Put the $k$ blocks in separate coordinate subspaces of $\RR^D$, where $D=\sum_i d_i$, and take the convex hull $Q$ of their union. This free sum contains the origin in its interior since the blocks span the space and their vertices average to zero. Every original vertex remains exposed by extending an exposing functional by zero on the other blocks, since its maximum on its own block is positive. Thus $Q$ has $2D$ vertices. No two are negatives of one another.
+
+Normalize a supporting functional of a facet of $Q$ to have maximum one. In block $i$ the vertices attaining one lie in a proper face of $P_i$, so there are at most $d_i$ of them. A facet needs at least $D$ vertices. It therefore has exactly $D$, making $Q$ simplicial.
+
+To return to the cube, take all candidate matrix rows of the form
+\[
+  (\epsilon_1 e_{j_1}^{\top},\ldots,\epsilon_k e_{j_k}^{\top}),
+  \qquad \epsilon_i\in\{-1,1\},\quad 1\le j_i\le d_i .
+\]
+Here $e_{j_i}$ is a coordinate vector in block $i$. These rows span $\RR^D$ since flipping one sign and subtracting isolates twice a coordinate vector. Choose $D$ independent rows to form $M$. Each vertex of $Q$ is supported in exactly one block, where it has only sign entries. Thus every entry of its image under $M$ is a sign. The invertible map $x\mapsto (Mx+1)/2$ gives the desired binary realization and preserves the absence of opposite pairs.
+
+The pairwise sums of $10,12,13,15$, allowing repetition, include $22$ through $28$. Adding $10$ covers $32$ through $38$. Now $39=3\cdot13$, $40=4\cdot10$ and $41=13+13+15$. Adding tens proves the theorem. \hfill$\diamond$
+
+\sect{Two consequences}
+\labeltext{Prescribing pairs} Adding $p$ segment blocks $[-1,1]$ in the same argument yields exactly $p$ antipodal pairs in dimension $D+p$. This realizes every $0\le p\le d-32$ in dimension $d\ge32$. The full set of possible counts and the minimum dimension with zero pairs remain undetermined here.
+
+\labeltext{Counting up to cube symmetries} For $D\ge32$ use the indicated sums for a base dimension from $32$ to $41$, then add ten-dimensional blocks. There are $H=\prod_i(2d_i)$ candidate rows. Any proper subspace excludes at least $H/30$ of them. Indeed, choose a nonzero functional vanishing on the subspace and fix the entries outside one block on which it is nonzero. At least one of the at most $30$ choices in that block gives a nonzero value. Choosing each row outside the span of its predecessors gives at least $(H/30)^D$ invertible matrices. A labeled image determines the matrix because the vertices span. Since $\log_2 H=(D/10)\log_2 20+O(1)$, dividing by $(2D)!$ labelings and $2^D D!$ cube symmetries gives at least $2^{(\log_2(20)/10)D^2-O(D\log D)}$ distinct cube orbits.
+
+\vfill
+{\small\color{slate}
+[1] V. Kaibel and S. Pokutta, \emph{A Counterexample to Ziegler's Cross-Polytope Conjecture for Simplicial $0/1$-Polytopes}, \href{https://arxiv.org/abs/2606.31640v2}{arXiv:2606.31640v2}, 2026.\par
+Anand Kulkarni initiated the project. OpenAI Codex found the examples, developed the proof and wrote the note and code. Lean checks the finite certificates via \mbox{\texttt{native\_decide}}. The geometric arguments remain outside Lean. This draft awaits human review and has not been peer reviewed.\par}
+\end{document}

@@ -1,0 +1,4 @@
+'CubeCheck.certificate10' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'CubeCheck.certificate12' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'CubeCheck.certificate13' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'CubeCheck.certificate15' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
