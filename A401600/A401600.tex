@@ -1,0 +1,92 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.97in,bottom=0.95in,headheight=15pt,headsep=0.24in]{geometry}
+\usepackage{amsmath,amssymb,xcolor,graphicx,hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\definecolor{ink}{HTML}{16273B}
+\definecolor{sea}{HTML}{00675F}
+\definecolor{gray}{HTML}{526376}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={Faces of spiral circles},pdfauthor={Anand Kulkarni (contributor)}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\sect}[1]{\par\vspace{5pt}{\large\bfseries\color{sea}#1}\par\nopagebreak}
+\newcommand{\markit}[1]{\textbf{\color{ink}#1}}
+\newcommand{\logt}{\log_{10}}
+\newcommand{\headrow}{\vbox{\hbox to \textwidth{\footnotesize\bfseries\color{gray}DISCRETE GEOMETRY\quad /\quad OEIS A401600\hfil 16 DECEMBER 2026}\vskip5pt\hrule height .5pt}}
+\makeatletter
+\def\ps@note{\def\@oddhead{\color{gray}\headrow}
+\def\@oddfoot{\footnotesize\color{gray}Faces of spiral circles\hfil\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\begin{document}
+\color{ink}
+{\bfseries\fontsize{24}{29}\selectfont Faces of spiral circles\par}
+{\small\color{gray}Contributed by Anand Kulkarni \quad $\cdot$ \quad Computational note, 16 December 2026\par}\vspace{2pt}
+For $k\ge0$, let $p_k=k(\cos k,\sin k)$ and draw the circle $C_k$ with center $p_k$ and radius $r_k=\|p_{k+1}-p_k\|$. Angles are in radians. Among the first $n$ circles $C_0,\ldots,C_{n-1}$, let $T(n,m)$ count the bounded faces whose boundaries comprise $m$ circular arcs.
+
+In the comments on OEIS A401600 [1], Scott R. Shannon asks whether more than two digons can occur together for $n>2$ and suggests that ten sides might be the limit for any bounded face. The following examples answer both questions.
+
+\markit{Theorem.} The arrangements satisfy
+\[
+\color{sea}
+ T(224,2)\ge 3,\quad T(315,11)\ge 1,\quad T(349,12)\ge 1,\quad T(1176,2)\ge 4.
+\]
+In particular, a face can have twelve sides and an arrangement can contain four digons. Whether either count is maximal remains undetermined by these examples.
+
+\begin{center}
+\includegraphics[width=.90\textwidth]{face349.pdf}
+\end{center}
+
+\sect{Nine boundary certificates}
+The cycles below specify the faces used in the proof. Each pair in the first and last rows denotes a separate digon. Read each cycle in order, including the turn from its last arc back to its first.
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\small
+\begin{tabular}{@{}r@{\qquad}l@{}}
+\markit{$n$} & \markit{Signed circle indices}\\ \hline
+224 & $(+176,+142),\quad (+178,+144),\quad (+223,+81)$\\
+315 & $(-314,+134,+96,+101,+176,+245,-304,-153,-77,-70,-201)$\\
+349 & $(-348,-304,-153,-77,-70,-201,-314,+134,+96,+101,+176,+245)$\\
+1176 & $(+848,+329),\quad (+955,+632),\quad (+1174,+787),\quad (+1175,+788)$
+\end{tabular}
+\end{center}
+
+\newpage
+\sect{Why a cycle certifies a bounded face}
+\markit{Proof.} Every intersection is a transverse crossing of exactly two circles by the companion result [2]. The arrangement is connected. Indeed,
+\[
+r_k^2=1+c\,k(k+1),\qquad c=2(1-\cos1)\in(0,1).
+\]
+Thus $4r_k^2-r_{k+1}^2=3+c(k+1)(3k-2)>0$. Consecutive circles cross because their center distance is $r_k$ and $0<r_{k+1}<2r_k$.
+
+\markit{Choose the crossing.} Let $J(x,y)=(-y,x)$. For a transition from circle $i$ with sign $s$ to circle $j$ with sign $t$, choose the crossing $q$ at which the directed tangents $sJ(q-p_i)$ and $tJ(q-p_j)$ have positive determinant. This is precisely the turn that keeps the same face on the left. To compute it put
+\[
+v=p_j-p_i,\quad D=\|v\|^2,\quad L=D+r_i^2-r_j^2,\quad H=4Dr_i^2-L^2.
+\]
+Subtracting the circle equations gives $2v\cdot(q-p_i)=L$. If $H<0$ there is no crossing. If $H>0$ the two solutions are
+\[
+q_\epsilon=p_i+\frac{Lv+\epsilon\sqrt{H}\,Jv}{2D},
+\qquad \det(q_\epsilon-p_i,q_\epsilon-p_j)=\epsilon\frac{\sqrt{H}}2.
+\]
+The required sign is therefore $\epsilon=st$. Reversing the order of the two circles reverses the sign of the determinant and gives the same physical point.
+
+\markit{Exclude intervening crossings.} On each signed circle the two turns determine the start $A$ and end $B$ of the proposed arc. For every other crossing $Q$ on that circle, the verifier tests
+\[
+\color{sea} s\det(B-A,Q-A)>0.
+\]
+The open counterclockwise arc from $A$ to $B$ lies strictly to the right of the oriented chord $AB$, and the clockwise arc lies to the left. The inequalities therefore certify that each proposed arc is a single edge. At every vertex the selected turn follows the adjacent edge bordering the same face. Each cycle closes without repeating a circle. Connectivity rules out a detached boundary component. Every cycle has a positive arc, so its left face is inside at least one disk. The cycles for any fixed $n$ use disjoint circle sets and thus give distinct bounded faces.
+
+\markit{Arithmetic.} Truncating the Taylor series of $\cos 1$ and $\sin 1$ at degree $60$ bounds each error by $1/61!<10^{-48}$. The verifier computes $e^{ik}$ by repeated squaring and rounds interval endpoints outward to multiples of $10^{-48}$, using integer square roots. It certifies the signs of all required discriminants and all $28{,}692$ chord tests. An interval containing zero in a strict test would stop the program. \hfill$\square$
+
+\vspace{4pt}\hrule\vspace{3pt}
+{\small
+\markit{Verification.} Run \href{https://github.com/anandkulkarni/math/tree/main/A401600}{python3 verify\_A401600.py} with Python 3.9 or later (standard library only).\par
+\markit{AI disclosure.} At Anand Kulkarni's request, OpenAI Codex found the examples, wrote the note and verifier, and cross-checked the cycles independently. This computer-assisted proof has not been formalized in a proof assistant.\par
+[1] S. R. Shannon, \href{https://oeis.org/A401600}{OEIS A401600}, \href{https://oeis.org/history/view?seq=A401600&v=9}{comments in revision 9}, 31 October 2026.\par
+[2] A. Kulkarni (contributor), \href{https://github.com/anandkulkarni/math/tree/main/A401498}{companion proof for OEIS A401498}, 16 December 2026.\par}
+\end{document}
