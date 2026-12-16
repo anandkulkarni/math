@@ -1,6 +1,6 @@
 # Simple crossings on the Archimedean spiral
 
-[Proof (PDF)](A401498.pdf) · [LaTeX source](A401498.tex) · [Python verifier](verify_A401498.py) · [First 100 terms](b401498.txt)
+[Proof (PDF)](A401498.pdf) · [LaTeX source](A401498.tex) · [Lean proof](A401498.lean) · [Python verifier](verify_A401498.py) · [First 100 terms](b401498.txt)
 
 Scott R. Shannon wrote “It is likely all vertices are simple” in the comments to [OEIS A401498](https://oeis.org/A401498). He added the sentence in [revision 10, October 28, 2026](https://oeis.org/history/view?seq=A401498&v=10).
 
@@ -18,7 +18,18 @@ $$
 
 For two circles, the only index gap that survives the same test is 2. At step $\pi$ the center distance is then 2 and the radii differ by 4, ruling out tangency. See the [one-page proof](A401498.pdf) for the details and the resulting relation between vertex and face counts.
 
-## Verification
+## Lean verification
+
+[`A401498.lean`](A401498.lean) proves the simple-crossing theorem for the entire infinite family. In the namespace `SpiralCircles`, `OnCircle` uses the squared distance from each center to the next. The predicate `Simple` requires a nonzero determinant of the two radius vectors at every common point and excludes any point on three distinct circles.
+
+- `simple_crossings` proves this for every nonzero real algebraic step, including the transcendence argument. The formal proof doubles the Gram entries to avoid denominators.
+- `A401498` specializes the theorem to one radian.
+
+To reproduce the check, open the [Lean playground](https://live.lean-lang.org/), select **Stable Release (v4.37.0 with mathlib, cslib)** and paste the entire file. Alternatively, in a Lean 4.37.0 project with mathlib v4.37.0, copy the file to the project root and run `lake env lean A401498.lean`.
+
+The stable playground accepted both theorems. Both `#print axioms` commands reported only `propext`, `Classical.choice` and `Quot.sound`. The Euler formula argument about face counts, the table of terms and the companion A401600 certificates are outside this formalization.
+
+## Computational verification
 
 Run `python3 verify_A401498.py` in this directory with Python 3.9 or later. The script uses only the standard library. It checks the two determinant identities by exact polynomial interpolation, then recomputes the first 100 terms using interval arithmetic and compares them with the included b-file. The general proof is independent of the calculation.
 
@@ -34,4 +45,4 @@ To rebuild the paper, run `tectonic A401498.tex` or `pdflatex A401498.tex`.
 
 The [companion note on A401600](../A401600/) certifies a twelve-sided face and examples with more than two digons.
 
-*Contributed by Anand Kulkarni, December 16, 2026. OpenAI Codex developed the proof and wrote the note and verifier. The proof has not been formalized in a proof assistant or peer reviewed.*
+*Contributed by Anand Kulkarni, December 16, 2026. OpenAI Codex developed the proof, formalized it in Lean and wrote the note and Python verifier. The note has not been peer reviewed.*
