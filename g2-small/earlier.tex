@@ -1,0 +1,263 @@
+% Single-file archival edition. Compile twice with pdflatex or once with tectonic.
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.01in,headheight=14pt,headsep=19pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,enumitem,xcolor}
+\definecolor{ink}{RGB}{21,67,100}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Nonrevisiting paths and diameter bounds for small second g-number},pdfauthor={Research draft for Anand Kulkarni}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\lk}{\operatorname{lk}}
+\newcommand{\st}{\operatorname{st}}
+\newcommand{\tw}{\operatorname{tw}}
+\newcommand{\bd}{\partial}
+\newcommand{\NR}{\mathrm{NR}}
+\newcommand{\FA}{\mathrm{FA}}
+\newcommand{\VA}{\mathrm{VA}}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\sm}{\setminus}
+\setlist[enumerate]{leftmargin=2em,itemsep=2pt,topsep=4pt}
+\raggedbottom
+\title[Nonrevisiting paths and small $g_2$]{Nonrevisiting paths and diameter bounds\\ for small second $g$-number}
+\author{Research draft for Anand Kulkarni}
+\date{August and September 2026 \quad$\cdot$\quad Archival edition, December 16, 2026}
+\begin{document}
+\begin{abstract}
+For a simplicial homology $(d-1)$-sphere on $n$ vertices, $d\ge4$, we give an argument for nonrevisiting paths between all pairs of facets when $g_2\le2$ and for dual diameter at most $2(n-d)$ when $g_2\le3$. A separate structural result shows that a rank $k$ homology sphere whose graph has treewidth at most $k+1$ can be built from a simplex boundary by stellar subdivisions. This controls the intrinsic distances of separating spheres in stacked links.
+\end{abstract}
+\maketitle
+
+\section{Two bounds}
+
+Fix a field $\FF$. A \emph{rank $d$ sphere} means a finite pure simplicial complex $K$ whose facets have $d$ vertices and whose link $\lk_K T$, for every face $T$ including the empty face, has the reduced $\FF$-homology of a sphere of dimension $d-1-|T|$. The graph $G(K)$ is its one-skeleton. In the dual graph $G^*(K)$, facets are adjacent when they share a ridge, a face of size $d-1$. Put
+\[
+ n=f_0(K),\quad H(K)=n-d,\quad D(K)=\operatorname{diam}G^*(K),\quad
+ g_2(K)=f_1(K)-dn+\binom{d+1}{2}.
+\]
+A path in $G^*(K)$ is \emph{nonrevisiting} if for each vertex of $K$ the facets containing it occur in a single interval, possibly empty. Write $\NR$ for existence of such a path between every pair of facets. Each step introduces a vertex absent from all preceding facets, so $\NR$ implies $D(K)\le H(K)$.
+
+\begin{theorem}[August argument]\label{nr}
+If $K$ is a rank $d\ge4$ sphere with $g_2(K)\le2$, then $K$ has $\NR$.
+\end{theorem}
+\begin{theorem}[September argument]\label{linear}
+If $K$ is a rank $d\ge4$ sphere with $g_2(K)\le3$, then $D(K)\le2(n-d)$.
+\end{theorem}
+
+For a simple $d$-polytope with $n$ facets, apply these statements to the boundary of its polar. The first gives a path between any two vertices that never returns to a facet after leaving it. The second gives a graph diameter bound. The unrestricted Hirsch bound fails \cite{Santos}.
+
+\smallskip
+\noindent\textbf{History.}
+The August 12 draft gave Theorem~\ref{nr} and a bound of $15n$ at $g_2\le3$. This edition retains its path constructions and incorporates the September improvement in Theorem~\ref{linear}. Neither proof uses the subsequent extension to larger $g_2$. The approach of tracking paths through local changes grew out of work by Sandeep Koranne and Anand Kulkarni \cite{KK}. For earlier work on path operations see Holt \cite{Holt}. The last section records the model credits and review status.
+
+\section{Product paths, gluing and subdivision}
+
+We identify a simplex with its vertex set, denote its boundary by $\bd$, and write $*$ for join. A \emph{missing face} is a minimal nonface. A sphere is \emph{prime} if it has no missing face of size $d$. Splitting along the boundary of a missing facet and capping both sides gives a connected sum decomposition into smaller spheres. Repetition gives a tree of prime factors \cite{NN}. Under connected sum both $g_2$ and $H$ are additive in rank $d\ge4$, by counting the $d$ identified vertices and $\binom d2$ identified edges. A stacking subdivides a facet into cones over its boundary, equivalently attaching a simplex boundary by connected sum.
+
+By the lower bound theorem \cite{Kalai}, $g_2\ge0$ for $d\ge4$, with equality precisely for stacked spheres. At $g_2=1$, Nevo and Novinsky \cite[Theorem 1.3 and Corollary 1.4]{NN} give stackings from one of the following complexes, where $\sigma^p$ denotes a $p$-simplex and $C_m$ an $m$-cycle.
+\[
+ \bd\sigma^p*\bd\sigma^q\quad(p+q=d,\ p,q\ge2),\qquad
+ C_m*\bd\sigma^{d-2}\quad(m\ge3).
+\]
+
+Two avoidance properties will be useful. Write $\FA$ if, for any forbidden facet, every pair of other facets admits a nonrevisiting path avoiding it. Write $\VA$ if, for any forbidden vertex, every pair of facets omitting it admits a nonrevisiting path all of whose facets omit it.
+
+\begin{lemma}\label{one}
+In rank $d\ge4$, every sphere with $g_2\le1$ has $\NR$, $\FA$ and $\VA$.
+\end{lemma}
+\begin{proof}
+A simplex boundary has all three properties. The two displayed complexes are polar to products of two simplices or of a polygon and a simplex. In a product graph, change one coordinate and then the other. Use direct edges in complete graphs and shortest arcs in unrestricted cycles. A shortest arc does not revisit any polygon edge. The two coordinates have disjoint sets of facet labels.
+
+For $\FA$, let $z$ be the forbidden product vertex and let $x,y$ be the endpoints. Choose a coordinate on which $x$ differs from $z$ and hold it fixed while moving the other coordinate to its destination. Then change the first coordinate. If the fixed coordinate during this second stage agrees with $z$, avoid the forbidden coordinate value in the moving factor. Its endpoints allow this. A complete graph or cycle with one vertex deleted provides a nonrevisiting path. For $\VA$ the forbidden facet of the product comes from one factor. Outside it a simplex has just one vertex, and the vertices of a polygon outside an edge form a path. Use the same coordinate construction.
+
+Stacking preserves $\NR$, preserves $\FA$, and preserves the joint condition $\FA+\VA$. Indeed, stack over $S$ with new vertex $u$. The new facets $T_a=u\cup(S\sm\{a\})$, $a\in S$, form a clique. Each is adjacent to the old neighbor $N_a$ of $S$ across $S\sm\{a\}$. Project new endpoints to $S$ and lift an old nonrevisiting path by replacing a passage $N_a,S,N_b$ with $N_a,T_a,T_b,N_b$. A prescribed new endpoint fixes the corresponding $T$-facet, and repeated facets are suppressed. The entry of $a$ is delayed and the exit of $b$ advanced. If $a=b$ that label is omitted throughout the replacement. The new label occurs in one interval.
+
+For $\FA$ avoid a forbidden surviving facet before lifting. To avoid $T_c$, join two allowed new endpoints directly. Otherwise use an old path avoiding $S$, attaching a new endpoint $T_a$ by the edge $T_a N_a$. All old labels of $T_a$ occur at $N_a$. For $\VA$, forbidding $u$ calls for old $\FA$ at $S$. Forbidding an old vertex outside $S$ allows the ordinary lift of an old $\VA$ path. For $v\in S$, only $T_v$ among the new facets omits $v$. Attach it to $N_v$ and use old $\VA$.
+\end{proof}
+
+\begin{lemma}\label{sum-nr}
+If $K_1,K_2$ have $\FA+\VA$, then $K_1\#K_2$ has $\NR$.
+\end{lemma}
+\begin{proof}
+Name the gluing facet $S$ on each side and its neighbor across $S\sm\{a\}$ by $N_i(a)$ on side $i$. The two neighbors become adjacent. On one side use $\FA$ to avoid $S$. To connect opposite sides choose $a\in S$ missing from the initial facet. Reach $N_1(a)$ by $\VA$ omitting $a$, cross to $N_2(a)$ and finish by $\FA$ avoiding $S$. All shared labels other than $a$ occur at the crossing. The label $a$ can occur only on the second path.
+\end{proof}
+
+\begin{lemma}\label{stellar}
+Stellar subdivision at any nonempty face preserves $\NR$.
+\end{lemma}
+\begin{proof}
+Subdivide at $\sigma$ with new vertex $u$. Each old facet $F\supseteq\sigma$ is replaced by a clique of facets $F(s)=u\cup(F\sm\{s\})$ for $s\in\sigma$. Choose a nonrevisiting path between the old projections of the specified endpoints. The facets containing $\sigma$ form one interval, the intersection of the label intervals. If it is empty, nothing changes.
+
+At entry let $s$ be the label of $\sigma$ missing in the preceding facet, and at exit let $t$ be the label missing in the next facet. A prescribed endpoint in the interval specifies the corresponding omission. Use omission $s$ up to one chosen facet of the interval, switch there to omission $t$ if needed, and keep it to the end. Adjacent old facets with common ridge $R$ lift with common ridge $u\cup(R\sm\{s\})$ when both omit $s$, and likewise for $t$. The change of omission occurs inside one clique. This can only delay the first appearance of $s$, advance the last appearance of $t$, or omit a common label throughout the interval. All other labels retain their intervals, and $u$ occurs in a single interval. This includes endpoints projecting to the same old facet.
+\end{proof}
+
+\section{The three-facet ball and the August bound}
+
+A central retriangulation of a full-dimensional ball $B$ replaces it by $u*\bd B$ with new vertex $u$. For two adjacent facets this is stellar subdivision of their common ridge. The other case we need has three facets.
+
+\begin{lemma}\label{three}
+Central retriangulation of a stacked ball of three facets preserves $\NR$.
+\end{lemma}
+\begin{proof}
+The facets form a chain with distinct shared ridges. Write $\tau$ for their common $(d-2)$-element set. The ball is the join of $\tau$ with the path $x,b,a,y$ on four distinct labels, with facets
+\[
+ F_1=\tau\cup\{x,b\},\qquad F_2=\tau\cup\{b,a\},\qquad F_3=\tau\cup\{a,y\}.
+\]
+Indeed the end facets replace different labels of the middle facet by distinct new ones. The new facets, indexed by the boundary ridges of the ball, are
+\[
+ X=u\cup\tau\cup\{x\},\qquad Y=u\cup\tau\cup\{y\},\qquad
+ N(q,i)=u\cup(F_i\sm\{q\}),\quad q\in\tau.
+\]
+Each attaches to the same exterior neighbor as its old boundary ridge. Project $X,Y$ to $F_1,F_3$, respectively, and $N(q,i)$ to $F_i$. A prescribed endpoint fixes the corresponding new facet.
+
+Take a simple old nonrevisiting path between the projections. It meets the star of $\tau$ in an interval. There it follows an arc in the cycle $\lk_K\tau$, whose edges index the facets containing $\tau$. The three old edges can occur in at most two blocks. If no block occurs there is nothing to replace.
+
+For one block, use one of the following paths, up to reversal, suppressing a repeated facet. The first line traverses the layers from $i$ to $j$ in their natural or reverse order.
+\[
+\begin{array}{l}
+ N(q,i),\ \ldots,\ N(q,j),\ N(q',j),\\
+ X,\ N(q,1),\ \ldots,\ N(q,j),\\
+ N(q,i),\ \ldots,\ N(q,3),\ Y,\\
+ X,\ Y .
+\end{array}
+\]
+The first and last facets are dictated by boundary crossings or by prescribed endpoints. All indicated consecutive facets share ridges. Between two $N$-facets the omitted $\tau$-label changes at most once. This delays the entry of $q$ and advances the exit of $q'$ or omits their common label. From $X$ to an $N$-facet retain the final omission after $X$, which only advances that label's exit. The case ending at $Y$ is symmetric. The four labels $x,b,a,y$ occur in intervals along the displayed routes. At each $N$-facet these labels agree with the old layer. At $X$ or $Y$ the dropped label is absent from the adjacent exterior facet, so its interval can only shrink. The same check applies at prescribed endpoints, including two projecting to the same layer.
+
+For two blocks, the first and last layers must occur alone, say $F_1$ then $F_3$. Otherwise a visit to $F_2$ next to $F_1$ loses $a$ on the intervening arc and then revisits it at $F_3$, or a visit next to $F_3$ revisits $b$. Replace both blocks and the intervening arc by $X,Y$, prefixing $N(q,1)$ or appending $N(q',3)$ when required by an exterior crossing or endpoint. The omissions again delay entry or advance exit. Even with $q=q'$ the label is present at $X,Y$ and absent at both external sides. A label present before and after the removed portion belongs to $F_1\cap F_3=\tau$. The labels $x,b$ cannot occur after it and $a,y$ cannot occur before it. Thus no old label interval splits, and $u$ occurs in a single block.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{nr}]
+Lemma~\ref{one} covers $g_2\le1$. For $g_2=2$ use the cases in the proofs of Zheng's Theorems 5.3 and 5.4 and Corollary 5.5 \cite{Z}. In rank four a prime sphere is the four-dimensional cross-polytope boundary or a ridge subdivision of a sphere with $g_2=1$. In higher ranks the prime cases are a suspension of a join of two simplex boundaries, a central retriangulation of two adjacent facets in a sphere with $g_2=1$, or a central retriangulation of a stacked three-facet ball in a stacked sphere. The product cases have coordinate paths in products of simplices, including the four-cube. Apply Lemmas~\ref{stellar} and~\ref{three} to the retriangulations.
+
+In the decomposition tree, a single positive factor allows all other factors to be attached as stackings from that root. With two positive factors cut any edge of the path between them. Each side, including its attached zero-weight factors, has $g_2=1$. Apply Lemmas~\ref{one} and~\ref{sum-nr}.
+\end{proof}
+
+\section{A treewidth criterion}
+
+We use the chordal completion characterization of treewidth. Equivalently, width at most $k+1$ means the graph admits a completion on the same vertices with an elimination order in which each vertex has at most $k+1$ later neighbors and those neighbors form a clique.
+
+\begin{theorem}\label{width}
+If $S$ is a rank $k\ge1$ sphere with $\tw G(S)\le k+1$, then $S$ is obtained from a $k$-simplex boundary by stellar subdivisions. Consequently $S$ has $\NR$ and $D(S)\le f_0(S)-k$.
+\end{theorem}
+\begin{proof}
+Rank one gives two points. Rank two gives cycles, obtained by subdividing edges of a triangle. For $k\ge3$ induct on the number of vertices. A rank $k$ sphere has at least $k+1$ vertices and at equality is a simplex boundary. Otherwise let $v$ be first in an elimination order as above. Its link is a rank $k-1$ sphere, so $k\le\deg_S v\le k+1$.
+
+At degree $k$ the link is the boundary of the neighbor simplex $N$. The face $N$ is absent from $S$, since otherwise $S$ contains a closed full-dimensional simplex boundary, which exhausts it by dual connectivity. Replace $v*\bd N$ by $N$.
+
+At degree $k+1$, put $L=\lk_S v$. For an $m$-dimensional homology sphere $X$ and vertex subset $U$, induced-complement Alexander duality over $\FF$ gives
+\[
+ \widetilde H_i(X[U])\cong
+ \widetilde H^{m-i-1}(X[V(X)\sm U]).
+\]
+Here brackets denote induced subcomplexes. The complement of $|X[U]|$ retracts to the indicated induced subcomplex by renormalizing the barycentric coordinates outside $U$.
+
+Choose a minimal nonface $A$ of $L$ and let $B$ consist of the other vertices of $L$. The induced complex on $A$ is $\bd A$, so the one on $B$ has nonzero reduced homology in degree $|B|-2$. This forces the full boundary $\bd B$, since a cycle in that dimension needs all possible faces of size $|B|-1$, and the simplex $B$ would fill it. Both sets have at least two vertices. Thus $L$ is a closed full-dimensional subcomplex of $\bd A*\bd B$, and equality follows by dual connectivity.
+
+At least one of $A,B$ is absent from $S$. Otherwise deleting $A$ gives an acyclic complex by duality, yet it contains the boundary cycle of the formal simplex $v*B$. No simplex of dimension $|B|$ through $v$ remains after deletion, so the cycle cannot bound. Take $A$ absent and replace
+\[
+              v*\bd A*\bd B\quad\text{by}\quad A*\bd B .
+\]
+Every interior face of the new ball contains $A$, so it meets the surviving part precisely along its boundary.
+
+Both replacements exchange balls with the same boundary, preserve the homology-sphere conditions and are reversed by one stellar subdivision. All new edges are between neighbors of $v$, hence already in the completion. Removing $v$ from its order therefore gives the same width bound for the smaller sphere. Induction and Lemma~\ref{stellar} finish the proof.
+\end{proof}
+
+\begin{corollary}\label{seam}
+If a rank $k$ sphere $S$ is a subcomplex of a stacked sphere of rank $k+1$, with $k\ge2$, then $D(S)\le f_0(S)-k$.
+\end{corollary}
+\begin{proof}
+Reverse the stackings in the ambient graph. Each new vertex has $k+1$ older neighbors forming a clique, and the initial graph is complete on $k+2$ vertices. Restrict this completion and ordering to $V(S)$ and use Theorem~\ref{width}. The distances are intrinsic to $S$.
+\end{proof}
+
+\section{Prime spheres at \texorpdfstring{$g_2=3$}{g2=3}}
+
+In rank $d\ge5$ we apply Basak and Sarkar \cite[Theorem 1.6]{BS}. Their dimension variable is our $d-1$. The five cases for a prime sphere are an edge expansion, a generalized bistellar move, a bistellar move followed by a contraction, a join of three simplex boundaries, and iterated one-vertex suspension of a cyclic sphere. We handle the first three in detail. The symbols $K$ and $K'$ denote the source and target and $H=H(K')$.
+
+\subsection{Edge expansion}
+Let $\lk_K w=D_1\cup_S D_2$ be two balls meeting in their common boundary sphere $S$ of rank $k=d-2$. Replace the star of $w$ by
+\[
+                   (u*D_1)\cup(uv*S)\cup(v*D_2).
+\]
+Here $uv$ denotes the edge on the two new vertices. Facets $uv*\eta$ for facets $\eta$ of $S$ induce a copy of $G^*(S)$ called the seam.
+
+\begin{lemma}\label{expansion}
+Every such expansion satisfies $D(K')\le D(K)+D(S)+1$.
+\end{lemma}
+\begin{proof}
+For two endpoints outside the seam, project to old facets by merging $u,v$ into $w$ and take a shortest old path. Its edges lift directly except for changes of side through a facet $\eta$ of $S$ in $\lk_K w$. A change lifts via $uv*\eta$, adjacent to both lifted facets. If there are any changes, replace the span from the first to the last by entering the seam, taking a shortest seam path between the two corresponding facets, and leaving it. This discards all intervening excursions, including any outside the star of $w$. At least one old edge is replaced by at most $D(S)+2$ edges.
+
+For one initial seam endpoint, project it to either old incident facet containing $w$ and its seam labels. If there is no change of side, attach the prescribed endpoint by one edge. Otherwise follow the seam to the last change and then take the lifted suffix. A terminal seam endpoint works by reversal. With both endpoints in the seam, stay there.
+\end{proof}
+
+In the classified expansion put $h=g_2(K)\le2$ and $s=f_0(S)$. We gain one vertex and $s+1$ edges, so
+\[
+                     3-h=s-(d-1),\qquad s=k+4-h .
+\]
+For $h=0$ the source is stacked and its vertex link is stacked, so Corollary~\ref{seam} gives $D(S)\le4$. For $h\ge1$ the excess $s-k=4-h$ is at most three. The few-vertex polytopality theorem of Mani \cite{Mani} applies to triangulated spheres. For homology spheres the same assertion follows from Katth\"an's description \cite[Section 5 and Lemma 2.1]{Kat}, by taking joins and suspensions of polytopal cores. The excess-three Hirsch bound of Klee and Walkup \cite{KW} on the simple polar gives $D(S)\le4-h$.
+
+The source contains $w$ and all $s$ labels of $S$, so $H\ge s+2-d=4-h$. Theorem~\ref{nr} and Lemma~\ref{expansion} give
+\[
+             D(K')\le(H-1)+(4-h)+1=H+4-h\le2H.
+\]
+
+\subsection{Generalized bistellar move}
+Use \cite[Definition 2.20]{BS}. Let $|\tau|=d-2$. The four old facets $F(a,z)=a*z*\tau$, where $a\in\{u,v\}$ and $z\in\{x,y\}$, are replaced by
+\[
+ A(z,q)=uv*z*(\tau\sm\{q\}),\qquad z\in\{x,y\},\quad q\in\tau.
+\]
+The local dual graph has a clique for each $z$ and matching edges for equal omissions. Its internal distance from $A(z,q)$ to $A(z',q')$ is $[z\ne z']+[q\ne q']$, using brackets for indicators. Each old boundary ridge of $F(a,z)$ drops $q\in\tau$ and retains its exterior connection at $A(z,q)$.
+
+The source has $g_2\le2$, so take an old nonrevisiting path, projecting any new endpoint $A(z,q)$ to either $F(u,z)$ or $F(v,z)$. The old ball is met in at most one block since every exit loses a $\tau$-label. The old block costs at least $[z\ne z']$ steps. The new one, with omissions fixed by the boundary crossings or prescribed endpoints, costs at most one more. Two new endpoints have projections containing all of $\tau$, so their old path stays among the four facets, which give the whole link cycle of $\tau$. Coincident projections cost at most one new step. Vertex count is unchanged, giving $D(K')\le H+1\le2H$.
+
+\subsection{Bistellar move and contraction}
+In the case of \cite[Remark 2.18 and Lemma 2.19]{BS}, the source has $g_2=2$ and nonadjacent vertices $u,v$ whose closed stars intersect in the simplex $\alpha$ of size $d-1$. The move deletes $A=u*\alpha$ and $B=v*\alpha$, identifying $u,v$ with $w$ in surviving facets. This is coning the boundary of the union of their stars. Every target facet comes from a survivor. Two distinct survivors cannot have equal images since a shared $(d-1)$-element remainder would have to equal $\alpha$. Surviving adjacencies project to adjacencies. For $q\in\alpha$ the old neighbors $U_q,V_q$ across $u*(\alpha\sm\{q\})$, $v*(\alpha\sm\{q\})$ become adjacent across $w*(\alpha\sm\{q\})$.
+
+Put $H_0=H(K)=H+1$. In any rank $d$ sphere of excess $H_0$ the link of a face of size $d-2$ is a cycle on at most $H_0+2$ vertices. For three consecutive facets on that cycle the complementary route between the two outer ones avoids the middle one and costs at most $H_0$ steps.
+
+Take an old nonrevisiting path of length $L\le H_0$ between lifts of the target endpoints. It meets $\{A,B\}$ in at most one block, since an exit loses an $\alpha$-label. For $U_q,A,U_r$ with $q\ne r$, take the complementary route in the link of $u*(\alpha\sm\{q,r\})$. Every facet on it contains $u$ and avoids $A$, so all survive. The new length is at most $L-2+H_0$. A block through $B$ alone is symmetric. For $U_q,A,B,V_r$ take $U_qV_q$ and, if $q\ne r$, the complementary route from $V_q$ to $V_r$ on the $v$ side. The new length is at most $L-3+1+H_0$. Erase any immediate backtrack. With no deleted facet the old path projects directly. Thus
+\[
+                D(K')\le2H_0-2=2H ,
+\]
+where $H\ge3$ follows from $3=g_2(K')\le\binom H2$.
+
+\subsection{Two product and suspension cases}
+A join of three simplex boundaries has excess three and dual graph a product of three complete graphs. Its diameter is three. The classified cyclic sphere of dimension $e$ has $e+4$ vertices and excess three. One-vertex suspension adds one to both rank and vertex count and preserves polytopality. In the simple polar this is the wedge replacing one facet inequality $ax\le b$ by $t\ge0$ and $ax+t\le b$. The final polytope thus has excess three and the bound of \cite{KW} applies directly. This completes all prime cases of rank at least five.
+
+\section{Assembly and rank four}
+
+\begin{proof}[Proof of Theorem~\ref{linear}]
+We may assume $g_2=3$ by Theorem~\ref{nr}. First let $d\ge5$. Write $H_i=H(K_i)$ and $D_i=D(K_i)$ for two summands. We have
+\[
+             D(K_1\#K_2)\le D_1+D_2+\max(H_1,H_2).
+\]
+Indeed deleting the gluing facet on side $i$ leaves paths of length at most $D_i+H_i$ between surviving facets, using the complementary link cycle just described to bypass a two-edge passage through it. For opposite-side endpoints, stop a shortest path to the deleted facet one step early, cross to the matched neighbor on the other side and finish there avoiding the deleted facet. For endpoints on one side, replace a two-step passage through the deleted facet by two crossing edges and a path on the other side avoiding its deleted facet.
+
+With at least two positive prime factors, cut the decomposition tree at an edge separating positive weights one and two. Such an edge is obtained next to a weight-one leaf of the minimal subtree spanning the positive factors, whose weights are either $1,2$ or $1,1,1$. Keep every zero-weight factor on its assigned side. By Theorem~\ref{nr} both summands have $D_i\le H_i$, giving the desired $2(H_1+H_2)$ bound. With a single positive factor, root the tree there and use the prime bound from Section~5. Attach all simplex factors as stackings in tree order. Replacing the stacked facet by a clique increases diameter by at most one, even for a new endpoint, and increases $H$ by one.
+
+\newpage
+Now let $d=4$ and $H=n-4$. Euler's relation and ridge incidence give $M=f_3=f_1-n=3H+5$. The dual graph is $4$-regular. Along a geodesic $v_0,\ldots,v_D$ the closed neighborhoods of $v_0,v_3,v_6,\ldots$ are disjoint, each containing five nodes. Hence
+\[
+ D\le3\left\lfloor\frac{3H+5}{5}\right\rfloor-1 .
+\]
+For $H\ge10$ the right side is at most $(9H+10)/5\le2H$. For $H=3,4,6,7,8,9$ it gives $5,8,11,14,14,17$ respectively. The inequality $g_2\le\binom H2$ rules out $H<3$. At $H=5$, a geodesic of length eleven would use all $20$ nodes in the four closed neighborhoods centered at $v_0,v_3,v_6,v_9$, but $v_{11}$ belongs to none of them. Thus $D\le10=2H$ in the remaining case.
+\end{proof}
+
+\section*{Provenance and review}
+Under Anand Kulkarni's direction, OpenAI GPT-5.6 Sol in Codex developed the July and August proof through $g_2=2$. OpenAI GPT-6 Astra in Codex developed the September treewidth argument and the improvement to $2(n-d)$ through $g_2=3$. OpenAI ChatGPT edited the two arguments into this archival edition in December and performed additional AI checks. This is a research draft. No human verification, formal verification or priority claim is asserted.
+
+\begin{thebibliography}{99}
+\bibitem{BS} B. Basak and S. Sarkar, On a construction of some homology $d$-manifolds, \emph{Discrete Math.} \textbf{349} (2026), 114843. \href{https://arxiv.org/abs/2206.01117}{arXiv:2206.01117}.
+\bibitem{Holt} F. B. Holt, \href{https://doi.org/10.1016/S0012-365X(02)00525-3}{Maximal nonrevisiting paths in simple polytopes}, \emph{Discrete Math.} \textbf{263} (2003), 105--128.
+\bibitem{Kalai} G. Kalai, Rigidity and the lower bound theorem I, \emph{Invent. Math.} \textbf{88} (1987), 125--151. \href{https://doi.org/10.1007/BF01405094}{doi:10.1007/BF01405094}.
+\bibitem{Kat} L. Katth\"an, On homology spheres with few minimal non-faces, \emph{Proc. Amer. Math. Soc.} \textbf{140} (2012), 2489--2500. \href{https://arxiv.org/abs/1101.4480}{arXiv:1101.4480}.
+\bibitem{KW} V. Klee and D. W. Walkup, The $d$-step conjecture for polyhedra of dimension $d<6$, \emph{Acta Math.} \textbf{117} (1967), 53--78. \href{https://doi.org/10.1007/BF02395040}{doi:10.1007/BF02395040}.
+\bibitem{KK} S. Koranne and A. Kulkarni, Combinatorial polytope enumeration (2009). \href{https://arxiv.org/abs/0908.1619}{arXiv:0908.1619}.
+\bibitem{Mani} P. Mani, Spheres with few vertices, \emph{J. Combin. Theory Ser. A} \textbf{13} (1972), 346--352. \href{https://doi.org/10.1016/0097-3165(72)90068-4}{doi:10.1016/0097-3165(72)90068-4}.
+\bibitem{NN} E. Nevo and E. Novinsky, A characterization of simplicial polytopes with $g_2=1$, \emph{J. Combin. Theory Ser. A} \textbf{118} (2011), 387--395. \href{https://arxiv.org/abs/0804.1813}{arXiv:0804.1813}.
+\bibitem{Santos} F. Santos, A counterexample to the Hirsch conjecture, \emph{Ann. of Math.} \textbf{176} (2012), 383--412. \href{https://arxiv.org/abs/1006.2814}{arXiv:1006.2814}.
+\bibitem{Z} H. Zheng, A characterization of homology manifolds with $g_2\le 2$, \emph{J. Combin. Theory Ser. A} \textbf{153} (2018), 31--45. \href{https://arxiv.org/abs/1607.05757}{arXiv:1607.05757}.
+\end{thebibliography}
+\end{document}
+
