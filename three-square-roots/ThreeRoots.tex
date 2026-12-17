@@ -1,0 +1,156 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.97in,top=0.92in,bottom=0.96in,headheight=14pt,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\definecolor{ink}{HTML}{18314A}
+\definecolor{teal}{HTML}{006663}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=ink,pdfauthor={OpenAI ChatGPT},pdftitle={Three square roots near an integer and exact Euclidean tours}]{hyperref}
+\makeatletter
+\def\@oddhead{\footnotesize\color{teal}DISCRETE GEOMETRY \quad / \quad NUMBER THEORY\hfil\color{ink}16 December 2026}
+\def\@oddfoot{\footnotesize\color{ink}Three square roots and exact Euclidean tours \quad / \quad Research note\hfil\thepage}
+\makeatother
+\linespread{1.055}\setlength{\parskip}{5.3pt plus 1pt minus 1pt}\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\heading}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\result}[1]{\textbf{\color{teal}#1}\enspace}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\opt}{\operatorname{OPT}}
+\newcommand{\link}[2]{\href{#1}{#2}}
+\begin{document}
+\raggedbottom
+{\fontsize{23}{26}\selectfont\bfseries\color{ink}Three square roots near an integer\\[2pt] and exact Euclidean tours\par}
+\smallskip
+A Pell equation gives the sharp exponent for three positive square roots. A separate reduction shows that the general planar TSP membership question persists for rational cities on one fixed parabola. Fortnow's question [4] of whether exact planar TSP belongs to $\NP$ remains open.
+
+\heading{1 \quad The sharp three-term bound}
+For $N\ge 2$, let $d_3(N)$ be the smallest \emph{nonzero} value of
+$|m-\sqrt a-\sqrt b-\sqrt c|$ over $m\in\Z$ and integers $1\le a,b,c\le N$.
+Steinerberger [1, \S31] records a lower bound of order $N^{-7/2}$ and an example of order $N^{-5/2}$. Dubickas [2] obtains the exponent $7/2$ for mixed signs. Korsky [3] gives an all-positive example of order $N^{-5/2}$.
+
+\result{Theorem 1.} $d_3(N)=\Theta(N^{-7/2})$. The upper bound holds for every sufficiently large $N$ even if the sum must approach its target from below.
+
+\textbf{Lower bound.} Put $S=\sqrt a+\sqrt b+\sqrt c$ and let $m$ be a nearest integer. The product of the eight quantities $m\pm\sqrt a\pm\sqrt b\pm\sqrt c$ is an integer by sign symmetry. If $0<|m-S|\le 1/2$, each of the seven remaining factors equals $m-S$ plus twice the sum of a nonempty subset of the roots. Each is positive and at most $7\sqrt N$. Thus $|m-S|\ge (7\sqrt N)^{-7}$. This argument also covers dependent radicals.
+
+\textbf{Construction.} The idea is to force the product of all eight factors to be a fixed nonzero integer. Then seven factors of order $\sqrt N$ leave a gap of order $N^{-7/2}$.
+
+Write $t+s\sqrt3=(2+\sqrt3)^j$ for $j\ge1$, so $t^2=3s^2+1$. Take
+\[
+ m=8s,\qquad a=16s^2-8,\qquad b=4s^2+5-4t,\qquad c=4s^2+5+4t.
+\]
+Set $A=\sqrt a$, $B=\sqrt b$, $C=\sqrt c$. Put $w=4s^2-1$, $r=\sqrt{w^2-1}$ and $q=\sqrt{w^2+8}$. Then $bc=w^2+8$, $mA=8r$ and
+\[
+ (m-A)^2-(B+C)^2=2(9w-8r-q).
+\]
+The cancellation comes from $8r^2+q^2=9w^2$. Indeed,
+\[
+ (9w)^2-(8r+q)^2=8(q-r)^2=\frac{648}{(q+r)^2}.
+\]
+Since $m>A$, division gives the exact positive gap
+\[
+ \boxed{\displaystyle m-S=\frac{1296}{(q+r)^2(9w+8r+q)(m-A+B+C)}
+       \ \sim\ \frac{9}{256s^7}.}
+\]
+Here $q+r\sim8s^2$, $9w+8r+q\sim72s^2$ and $m-A+B+C\sim8s$.
+
+All three radicands are positive and at most $17s^2$, since $b=s^2+(t-2)^2$, $c=s^2+(t+2)^2$ and $s\le t\le2s$. The next $s$ is $2s+t\le4s$. Choosing the largest $j$ with $17s^2\le N$ gives $N<272s^2$, proving the bound at every large scale. \hfill$\square$
+
+\newpage
+\heading{2 \quad What the construction gives in the plane}
+Each planar lattice edge has squared length equal to a sum of two squares. This holds for $b$ and $c$ throughout the construction, since $b=(t-2)^2+s^2$ and $c=(t+2)^2+s^2$. It can fail for $a$. For example, $j=5$ gives $s=209$ and $a=8\cdot199\cdot439$, where both odd primes are $3$ modulo $4$ and occur to odd exponent. Infinitely many planar realizations of this particular family have not been proved here.
+
+\result{An exact five-city instance.} For $j=23$ we have
+\[
+ s=4\,122\,901\,604\,639,\qquad t=7\,141\,075\,053\,842,\qquad
+ a=5\,590\,191\,387\,562^2+15\,515\,245\,486\,778^2 .
+\]
+Use the following five integer points in the indicated cyclic order.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{crr}
+\hline
+City & $x$ & $y$\\ \hline
+$P_0$ & $0$ & $0$\\
+$P_1$ & $7\,141\,075\,053\,844$ & $4\,122\,901\,604\,639$\\
+$P_2$ & $14\,282\,150\,107\,684$ & $8\,245\,803\,209\,278$\\
+$P_3$ & $19\,872\,341\,495\,246$ & $23\,761\,048\,696\,056$\\
+$P_4$ & $0$ & $23\,761\,048\,696\,056$\\ \hline
+\end{tabular}
+\end{center}
+The first three displacements are $(t+2,s)$, $(t-2,s)$ and the displayed two-square representation of $a$. Their slopes are positive and strictly increasing. The remaining edges close the chain leftward and downward. Thus these are the vertices of a strictly convex pentagon. Any different undirected Hamiltonian cycle crosses itself, so uncrossing strictly shortens it.
+
+Write $H=x(P_3)+y(P_3)$. The optimal tour has length $H+S$. With integer budget $K=H+8s=76\,616\,603\,028\,414$, the gap satisfies
+\[
+  \boxed{\displaystyle 1.7361280440\cdot10^{-90}<K-\opt<1.7361280443\cdot10^{-90}.}
+\]
+For $d\in\{a,b,c\}$ let $q_d=\lfloor\sqrt{10^{200}d}\rfloor$. Direct integer squaring verifies strict inequalities $q_d^2<10^{200}d<(q_d+1)^2$ and
+\[
+  10^{100}(K-H)-(q_a+q_b+q_c)=17\,361\,280\,443 .
+\]
+The endpoints follow by subtracting three units for the lower bound. Enumeration by the same integer bracketing method places every other undirected tour strictly above $K$. The gap is on the scale of $2^{-298}$, so direct interval comparison calls for about 300 fractional binary digits. Its fixed dimension and fixed city count are consistent with polynomial precision.
+
+\heading{Why three dimensions are different}
+For every $j$, $a=8(2s^2-1)$ has odd 2-adic valuation, so Legendre's three-square theorem gives an integer vector of squared length $a$ in dimension three. The other two vectors already exist in the plane. The next page's reduction concerns only the plane. A six-city application in three dimensions appears on page 4.
+
+\newpage
+\heading{3 \quad An equivalent NP question on a fixed parabola}
+Use binary rational coordinates and a binary rational budget. Clearing denominators gives the usual integer problem for unrestricted planar instances. Define $L$ to ask whether
+$\sum_{i=1}^n\|v_i\|_2\le K$ for nonzero $v_i\in\Z^2$ and integer $K$.
+
+\result{Theorem 2.} The following statements are equivalent. In the second problem, the cities may even be supplied in optimal cyclic order.
+\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\item Exact planar Euclidean TSP belongs to $\NP$.
+\item Exact Euclidean TSP for rational cities on $y=x^2$ belongs to $\NP$.
+\item $L$ belongs to $\NP$.
+\end{enumerate}
+The implication $1\Rightarrow2$ is restriction. For $3\Rightarrow1$, guess the tour, clear denominators and verify its edge sum with the certificate for $L$. Remove zero edges. We prove $2\Rightarrow3$ by constructing $4n+4$ cities whose optimal tour is already in order.
+
+\textbf{Three rational connecting chords.} Put $P(x)=(x,x^2)$ and $f(z)=(z-1/z)/2$. A chord from $P(x)$ to $P(y)$ has length $|y-x|\sqrt{1+(x+y)^2}$. It is rational for rational $x,y$ with $x+y=f(z)$, $z\in\mathbb Q\setminus\{0\}$ [5].
+
+For rational $0\le x<y$ with $y-x\ge1$, write $c=x+y$, $u=1/(2c)$, $v=4y$,
+$\epsilon=u/[2v(v-u)]$ and $\tau=c/(c+\epsilon)$. Put
+\[
+ q_1=f(\tau/u),\qquad q_2=f(\tau/(u-v)),\qquad q_3=f(-\tau/v).
+\]
+Then $q_1-q_2+q_3=\tau(c+\epsilon)=c$. The chain of abscissas
+$x,z_1=q_1-x,z_2=q_3-y,y$ has successive pair sums $q_1,q_2,q_3$. For strict order, $\epsilon\le1/56$, $\tau>1/2$, and $v^2\epsilon/c<u/c\le1/2$ give
+\[
+ 0<2y-q_3=\frac{\tau-v^2\epsilon/c}{2v}<\frac{1}{8y}\le\frac u2
+ <q_3-q_2=\frac{u}{2\tau}+\tau\epsilon<1.
+\]
+As $z_1=y-(q_3-q_2)$, we get $x<z_1<z_2<y$. All three lengths are rational.
+
+\textbf{Encoding the input.} Set $\lambda=1/(10\sum_i\|v_i\|_1)$. Rotate or reflect each $v_i$ to a rational $(a_i,b_i)$ of the same length with $a_i>0$ and $|b_i/a_i-4i|<1/10$. Use the two adjacent abscissas
+\[
+       x_i^\pm=\tfrac12(b_i/a_i\pm\lambda a_i).
+\]
+Each lies within $1/10$ of $2i$, and their chord displacement is $\lambda(a_i,b_i)$. Append endpoints $0$ and $f(4(n+1))$. Fill each of the $n+1$ intervening gaps by the preceding three chords. The closing chord is rational as well. Let $R$ be the rational total of these extra lengths. Strict convexity forces the optimal tour to be the boundary. Its length is $R+\lambda\sum_i\|v_i\|_2$, so use budget $R+\lambda K$.
+
+\textbf{Bit complexity.} For the rotation, first arrange the angle in $[0,\pi/4]$ by signs and a swap. Search angles $2\arctan(j/M)$ for $0\le j\le M=1000(n+1)^2$, using rational sine and cosine $2jM/(M^2+j^2)$ and $(M^2-j^2)/(M^2+j^2)$, respectively. Rounding down misses the desired angle by at most $2/M$, hence the slope by at most $2(1+16n^2)/M$. Each connector uses a fixed number of rational operations. All bit lengths and the running time are polynomial. \hfill$\square$
+
+\newpage
+\heading{4 \quad Consequences and checks}
+\result{Six cities in three dimensions.} There are six-point integer instances in $\Z^3$ of coordinate size $O(s)$ whose optimal length falls short of an integer by $\Theta(s^{-7})$ along the sequence in Theorem 1.
+
+Choose integer vectors of squared lengths $a,b,c$ as on page 2. Apply independent rational orthogonal transformations so their directions are close to the three positive coordinate axes, respectively. A fixed finite list of transformations suffices for any fixed tolerance. Indeed, reflections with rational normal vectors are dense among all plane reflections through the origin, and a reflection can carry a given unit direction to the desired one. Compactness gives a finite list. Clear its denominators by a fixed integer $D_0$, obtaining integer vectors $u,v,w$.
+
+Use the successive displacements $u,v,w,-u,-v,-w$. After dividing by $D_0s$, the limiting ideal displacements have lengths $4,2,2,4,2,2$ and the three directions are the coordinate axes. In that ideal configuration, two triples lie in the planes $x=0,4$. Every tour crosses between the planes at least twice at cost at least $4$ per crossing and every other edge costs at least $2$. Equality at $16$ forces both straight crossings and the two length-$2$ edges within each triple. These give precisely the stated cycle. Finitely many competing tours imply strict optimality persists in an open neighborhood. Choose the tolerance accordingly and take $s$ large. The gap to $16D_0s$ is exactly $2D_0(m-S)$. \hfill$\square$
+
+\heading{Verification and scope}
+The Lean 4.19.0 file uses only Std. The command \textit{lean ThreeRoots.lean} checks the recurrence, size bounds, scale selection and the identity
+\[
+  \left((m^2+a-b-c)^2-4m^2a-4bc\right)^2-64m^2abc=82\,944.
+\]
+This is the same eight-factor product used for the lower bound. The lemma \textit{small\_gap} proves $0<m-S\le82\,944/s^7$ for nonnegative roots under the listed ordered-arithmetic laws. It has no concrete real-number instantiation. The five-city integer brackets are checked independently by Lean. The general lower bound, leading constant, geometric proofs and complexity arguments are written proofs. Run \textit{python3 check\_three\_roots.py} for exact finite checks, including enumeration of all 12 undirected five-city tours.
+
+\textbf{Attribution.} Generated by OpenAI ChatGPT for Anand Kulkarni. This research note has not been peer reviewed. A literature search located no earlier matching all-positive three-root construction. Priority is unconfirmed.
+
+\heading{References}
+{\small
+[1] S. Steinerberger, \link{https://faculty.washington.edu/steinerb/openproblems.pdf}{Some Open Problems}, \S31 (31 March 2026), and \link{https://arxiv.org/abs/2401.10152}{Sums of square roots that are close to an integer}, J. Number Theory 262 (2024), 45--57.\par
+[2] A. Dubickas, \link{https://doi.org/10.1016/j.jco.2024.101866}{Approximate equality for two sums of roots}, J. Complexity 84 (2024), Theorem 4. The three-term exponent $7/2$ there concerns mixed signs.\par
+[3] S. Korsky, \link{https://arxiv.org/abs/2605.27233}{Inhomogeneous Approximation by Sums of Roots} (2026), Proposition 5.2.\par
+[4] L. Fortnow, \link{https://blog.computationalcomplexity.org/2003/02/traveling-salesman-on-plane.html}{Traveling Salesman on the Plane} (14 February 2003).\par
+[5] A. Choudhry, \link{https://doi.org/10.1216/rmjm/1181069460}{Points at Rational Distances on a Parabola}, Rocky Mountain J. Math. 36 (2006), Lemma 2.1.
+}
+\end{document}
