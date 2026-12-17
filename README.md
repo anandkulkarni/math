@@ -7,6 +7,7 @@ Mathematical notes and computer-assisted proofs from Anand Kulkarni.
 | Paper | PDF | LaTeX source | Verification | Data |
 | --- | --- | --- | --- | --- |
 | [The fifth term of OEIS A373348](https://github.com/anandkulkarni/math/tree/main/A373348) | [PDF](A373348/A373348.pdf) | [TeX](A373348/A373348.tex) | [Python](A373348/verify_A373348.py) | [b-file](A373348/b373348.txt) |
+| [Three square roots near an integer and exact Euclidean tours](https://github.com/anandkulkarni/math/tree/main/three-square-roots) | [PDF](three-square-roots/ThreeRoots.pdf) | [TeX](three-square-roots/ThreeRoots.tex) | [Lean (partial)](three-square-roots/ThreeRoots.lean) · [Python](three-square-roots/check_three_roots.py) | [Five-city instance](three-square-roots/ThreeRoots.pdf#page=2) |
 
 [OEIS A373348](https://oeis.org/A373348) asks which squarefree integers $k$ divide a number that has both $k$ decimal digits and exactly $k$ positive divisors. The first four terms are $1, 11, 206, 500015$. The fifth has 445 digits.
 
@@ -17,6 +18,10 @@ $$
 The proof reduces the search to 736 exponent assignments. The [verifier](https://github.com/anandkulkarni/math/tree/main/A373348#verification) checks the search and a 52-step elliptic-curve primality certificate using only Python’s standard library. The conjecture about semiprimes remains open.
 
 *December 16, 2026. Computational note. OpenAI Codex found the term, developed the proof, and wrote the verification code. The calculation was checked with exact arithmetic. The note has not been peer reviewed.*
+
+**[Three square roots](https://github.com/anandkulkarni/math/tree/main/three-square-roots).** The smallest nonzero distance from a sum of three positive square roots of integers at most $N$ to an integer is $\Theta(N^{-7/2})$. A Pell family attains the bound. A separate reduction shows that exact planar Euclidean TSP belongs to NP if and only if it does for rational points on a fixed parabola. The membership question remains open.
+
+*December 16, 2026. Anand Kulkarni directed the investigation. OpenAI ChatGPT in Codex developed the proofs and code. Lean 4.19.0 checked the Pell construction and gap estimate under explicit arithmetic hypotheses. Python checked all 12 five-city tours. The geometric arguments remain outside Lean. The note has not been peer reviewed.*
 
 ## Discrete geometry
 
