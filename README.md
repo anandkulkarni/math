@@ -58,3 +58,14 @@ The proof reduces the search to 736 exponent assignments. The [verifier](https:/
 **[Cograph associahedra](cograph-diameter/).** A graph join adds at most twice the number of cross edges to the sum of the two diameters. Induction gives the sharp bound $2m$ for cographs with $m$ edges, answering [Question 1 of Cardinal, Pournin and Valencia-Pabon](https://arxiv.org/pdf/2106.16130#page=18).
 
 *December 18, 2026. Anand Kulkarni directed the investigation. OpenAI ChatGPT in Codex developed the proof and code. Lean 4.19.0 checked the permutation argument and cotree induction. The passage to maximal tubings is proved in the paper. The preprint has not been peer reviewed.*
+
+
+## Graph theory
+
+| Result | Paper | Source | Verification | Data |
+| --- | --- | --- | --- | --- |
+| [The missing arc in the Wang–Tian problem](wang-tian-four/) | [PDF](wang-tian-four/note.pdf) | [TeX](wang-tian-four/note.tex) | [Lean (partial)](wang-tian-four/Counts.lean) · [Python](wang-tian-four/check.py) | None |
+
+For every order at least eight, the maximum arc count without a 4-strongly connected subdigraph falls one short of Wang and Tian’s prediction exactly when the order is not divisible by three.
+
+*December 18, 2026. Anand Kulkarni initiated the project. OpenAI ChatGPT developed the proof and checks. Lean 4.19.0 verified the counting lemmas. Python checked the seven-vertex equality case. The graph argument remains informal and the note has not been peer reviewed.*
