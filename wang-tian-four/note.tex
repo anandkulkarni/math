@@ -1,0 +1,64 @@
+\documentclass[11pt]{article}
+\usepackage[OT1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\begin{document}
+\begin{center}
+{\bfseries The missing arc in the Wang--Tian problem}\\[5pt]
+Anand Kulkarni \quad 18 December 2026
+\end{center}
+How many arcs can a digraph have if none of its subdigraphs is 4-strongly connected? Wang and Tian [1, Conjecture 1] predict $\binom n2+4(n-3)$ for all sufficiently large orders in this case. Gadagkar [2] gives bounds differing by one arc when $3\nmid n$. We show that the lower bound is exact.
+
+\textbf{Theorem.} For every $n\ge8$, the maximum is
+\[
+ \binom n2+4(n-3)-\epsilon_n,\qquad
+ \epsilon_n=\begin{cases}0&3\mid n,\\1&3\nmid n.\end{cases}
+\]
+We allow both directions on a pair, with no loops or parallel arcs. A 4-strongly connected digraph has at least five vertices and remains strongly connected after deletion of any set of at most three vertices. The undirected definition uses ordinary connectivity.
+
+\par\textbf{Why seven vertices matter}
+\textbf{Lemma.} If a simple graph $G$ of order $n\ge6$ has no 4-connected subgraph, then $e(G)\le4(n-3)$. Equality implies $3\mid n$ or $n=7$. In the latter case $G$ has no independent triple.
+
+\textbf{Proof.} Partition the vertices into $A,S,B$ with $|S|=3$, no edges from $A$ to $B$ and $1\le a=|A|\le b=|B|$. Indeed, a cut of size at most three exists since $G$ is not 4-connected. Keep two vertices in different components and enlarge the cut to size three while retaining both vertices. Group the remaining components into two nonempty sides.
+
+Write $s=e(G[S])$ and let $x,y$ count edges meeting $A,B$ respectively. Then $e(G)=x+y+s$. A five-vertex induced subgraph has at most nine edges since $K_5$ is 4-connected. For six vertices the split is $1+2$, giving at most $3+9=12$ edges.
+
+On seven vertices a $1+3$ split gives at most $3+12=15$ edges. In a $2+2$ split we have $x,y\le7$ and $x+s,y+s\le9$. Thus
+\[
+ e(G)\le\min(14+s,18-s)\le16.
+\]
+Equality forces $s=2$ and $x=y=7$. Hence $S$ induces a three-vertex path and each side is an adjacent pair joined completely to $S$. An independent set lies either in the path or in the union of the two pairs. Either way its size is at most two.
+
+\newpage
+\par\textbf{Equality in the induction}
+For $n\ge8$ assume the lemma for smaller orders at least six. If $a\le2$, then $x\le3a+\binom a2=4a-1$. Since $b\ge3$, induction gives $y+s\le4b$, so $e(G)\le4(n-3)-1$.
+
+Otherwise both induced sides have at least six vertices. Hence
+\[
+ e(G)=e(G[A\cup S])+e(G[B\cup S])-s
+ \le4a+4b-s\le4(n-3).
+\]
+Equality forces equality on both sides and makes $S$ an independent triple. This excludes the seven-vertex exception on either side. The induction hypothesis now gives $3\mid a+3$ and $3\mid b+3$, whence $3\mid n$.\hfill$\square$
+
+\par\textbf{The directed problem}
+Following [2], join two vertices in an undirected graph precisely when both arcs occur. A 4-connected subgraph would give a 4-strongly connected subdigraph by taking both directions on each edge. Each pair contributes at most one arc plus one for an edge of this graph. The lemma and integrality give the upper bound.
+
+For sharpness use the construction of [1] in the following form. Put a transitive tournament on a set $S$ of three vertices. Write $n-3=3q+r$ with $0\le r<3$. Arrange the other vertices in $q$ triples and, if $r>0$, one block of size $r$. Put both arcs on each pair within a block and between $S$ and each block. Orient all arcs between distinct blocks from earlier to later.
+
+Consider any subdigraph on at least five vertices. If it meets two or more blocks, deleting its vertices in $S$ prevents travel from the last occupied block to the first. If it meets only one block, deleting that block's vertices leaves at least two vertices of a transitive tournament, which cannot be strongly connected. Both deletions cost at most three vertices.
+
+Every pair carries an arc. The number carrying a second arc is
+\[
+ 3(n-3)+3q+\binom r2=4(n-3)-\epsilon_n.
+\]
+This proves the theorem. The graph of reciprocal pairs also attains the undirected bound.\hfill$\square$
+
+
+\textbf{References.} [1] Q. Wang and Y. Tian, {Extremal Problems for the Family of $k$-Strongly Connected Digraphs}, \href{https://arxiv.org/abs/2605.01269}{arXiv:2605.01269}.\\
+{[2]} R. Gadagkar, {Exact Bidirectional Reduction for Extremal $k$-Strongly Connected Digraphs}, \href{https://aixiv.online/abs/2612.03497}{aiXiv:2612.03497}.
+
+\textbf{Provenance.} Anand Kulkarni initiated the project. OpenAI ChatGPT developed the proof and prepared the note and checks. Lean verifies only the counting implications. This note has not been peer reviewed and makes no priority claim.
+\end{document}
