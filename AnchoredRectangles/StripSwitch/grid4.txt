@@ -1,0 +1,2 @@
+Inputs checked 32768 minimum area 2/3
+SHA-256 of ordered Python rectangle representations c4fc3832d34518a0da348e797f07a3ca34de369ed72a58843894c6c7bdc7ed1e

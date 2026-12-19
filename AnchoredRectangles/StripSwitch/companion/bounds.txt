@@ -1,0 +1,5 @@
+K 33/100 tower slack at least 1.5129067702336953e-06 ratio at most (rounded) 0.4139665066393503
+K 2/5 tower slack at least 1.3247628550079077e-06 ratio at most (rounded) 0.4169240756632464
+K 1/2 tower slack at least 8.643163781898715e-07 ratio at most (rounded) 0.42046361677695504
+K 1 tower slack at least 1.3382082085871659e-06 ratio at most (rounded) 0.431320845162967
+Fixed ratio ceiling (rounded) 0.41368296131565013

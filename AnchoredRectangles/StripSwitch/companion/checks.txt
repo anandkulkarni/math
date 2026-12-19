@@ -1,0 +1,9 @@
+Scalar checks 93
+Ratio to displayed precision 0.4136807099751929
+Test 0 coefficients 4500 minimum 114699/160000
+Test 1 coefficients 600 minimum 77091449999/161132812500
+Test 2 coefficients 5400 minimum 5232185221662233/51562500000000000
+Test 4 coefficients 540 minimum 7559/41250
+Test 5 coefficients 3000 minimum 0
+Test 6 coefficients 10200 minimum 11727750091/3125000000
+Test 7 coefficients 600 minimum 0

@@ -1,0 +1,215 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}\renewcommand{\rmdefault}{lmr}
+\usepackage[letterpaper,left=0.94in,right=0.94in,top=0.93in,bottom=0.93in,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{182E43}
+\definecolor{green}{HTML}{006A63}
+\definecolor{faint}{HTML}{93AAA9}
+\hypersetup{colorlinks=true,urlcolor=green,linkcolor=green,pdftitle={Limits of weighted tower estimates},pdfauthor={Anand Kulkarni with ChatGPT and Codex}}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt plus 1pt minus 1pt}
+\setlength\emergencystretch{4em}
+\raggedbottom
+\makeatletter
+\def\ps@notes{\def\@oddhead{\color{green}\small\bfseries ANCHORED RECTANGLES\hfill\color{ink}\normalfont\small\rightmark}\def\@oddfoot{\small\color{faint}\rule[0.33em]{0.79\textwidth}{0.4pt}\hfill\color{ink}\thepage}\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{notes}
+\DeclareMathSizes{10.95}{10}{8}{6}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{12}{10}{8}{6}
+\begin{document}
+\color{ink}
+\newcommand{\parthead}[2]{\markright{#1}\noindent{\color{green}\large\bfseries #2}\par}
+\newcommand{\nextpart}[2]{\clearpage\parthead{#1}{#2}}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Disc}{\mathcal L}
+\newcommand{\Rcal}{\mathcal R}
+\newcommand{\BB}{B_0}
+\markright{Research note \ \textbar\ 19 December 2026}
+{\color{green}\bfseries DISCRETE GEOMETRY \quad / \quad RESEARCH DRAFT}\par
+\vspace{5pt}
+{\huge\bfseries Limits of weighted tower estimates\\[4pt] for anchored rectangles}\par
+{\small Anand Kulkarni \quad Developed with OpenAI ChatGPT and Codex \quad 19 December 2026}
+\vspace{9pt}
+
+The companion note \textbf{TwoArms.pdf} gives a lower bound of $41.3680\%$ for lower-left anchored rectangles. Here we ask how much more the proof can deliver. Two families of test staircases suffice to give upper bounds on the proof method. They need not fit in one tiling.
+
+\parthead{Summary}{Results}
+With the tower weight and scalar coefficients in the companion note fixed, we determine the \textbf{exact least total charge on the square}, allowing any integrable density. The optimal guarantee for these coefficients is between $41.368296\%$ and $41.368297\%$. The lower endpoint improves the companion theorem slightly. Its proof uses the companion's geometric arguments and additional rational checks.
+
+Even allowing different scalar coefficients, the method yields less than $41.3967\%$ at slope $0.33$. More generally, for a straight cutoff of slope $k$ with $0\le k\le K$ we get the following ceilings. Section 1 specifies the wider class covered.
+\begin{center}
+\begin{tabular}{rr}
+\toprule
+$K$ & Strict upper bound on the certificate\\
+\midrule
+$0.33$ & $41.3967\%$\\
+$0.40$ & $41.6925\%$\\
+$0.50$ & $42.0464\%$\\
+$1$ & $43.1321\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These are limits on a particular system of inequalities. They do not give packing counterexamples or upper bounds on the actual coverage of TilePacking. In particular the half-area conjecture remains open in this work.
+
+\vfill
+{\small\textbf{Status.} AI-assisted mathematical draft. The upper bounds in Sections 1--4 are self-contained. No formal verification or peer review is claimed.}
+
+\nextpart{Local inequalities}{1. What the certificate can use}
+Let $Q=[0,1]^2$. A staircase $T$ with anchor $p$ is a finite union of closed rectangles in $Q$ with common lower left corner $p$. Write $B$ for its area and $A$ for the largest area of a rectangle in $T$ with corner $p$.
+
+In coordinates $s=x+y,D=x-y$, area is $d\mu=ds\,dD/2$. Set
+\[
+ \mathcal D=\{(s,D):0\le s\le 2,\quad |D|\le\min(1,2-s)\}.
+\]
+For consecutive outer corners $(x,y),(X,Y)$ in local coordinates relative to $p$, with $x<X$, $y>Y$, use the tower
+\[
+ 0\le s-s(p)\le x+Y,\qquad x-y\le D-D(p)\le X-Y .
+\]
+Their union is denoted by $C(T)$. It lies in $\mathcal D$ and has disjoint tower interiors.
+
+Take an integrable $g$ on $Q$, a nonnegative integrable $w$ on $\mathcal D$, and constants $\alpha$ and $M>0$. We consider inequalities of the form
+\[
+ \alpha B\le M A+\int_T g+\int_{C(T)} w\,d\mu \tag{1}
+\]
+required for \textbf{every} staircase. Summing over a partition whose towers have disjoint interiors gives the certificate
+\[
+ \rho=\frac{\alpha-\int_Q g-\int_{\mathcal D} w\,d\mu}{M}.
+\]
+The companion note proves the partition properties for the decreasing-coordinate-sum tiling. Its notation for $M$ in (1) is $\alpha+\delta$.
+
+For $0\le K\le1$ put
+\[
+ \mathcal U_K=\mathcal D\cap\{|D|\le 1-K+Ks\}.
+\]
+We identify $Q$ with its image under the coordinate change. For the ceilings in the table suppose $w=1$ on $Q$ and $w\ge1$ on $\mathcal U_K\setminus Q$, almost everywhere. In particular $w=1_{\mathcal U_k}$ qualifies for $0\le k\le K$. For $K=1$ we require only that the weight equal one on the square and be nonnegative off it. The result also applies after a common positive rescaling of $\alpha,M,g,w$ to achieve this normalization. Section 4 gives slightly weaker sufficient hypotheses.
+\nextpart{The collar}{2. Thin L-shaped staircases}
+Fix $0<a<1/2$ and put $Q_a=[a,1]^2$. The first test sweeps out the collar $Q\setminus Q_a$.
+
+For $0\le t\le a$ take the anchor $(t,t)$ and the two corners $(\epsilon,1-t)$ and $(1-t,\epsilon)$ in local coordinates, where $0<\epsilon<1-a$. We have
+\[
+ B=2\epsilon(1-t)-\epsilon^2,\qquad A=\epsilon(1-t).
+\]
+The one tower is
+\[
+ 2t\le s\le 2t+2\epsilon,\qquad |D|\le1-t-\epsilon.
+\]
+Integrate (1) over $t$ and divide by $\epsilon$. A point $(x,y)$ of the square contributes to the tile integral precisely for $t\in[0,a]\cap[\min(x,y)-\epsilon,\min(x,y)]$. The length divided by $\epsilon$ is bounded by one and tends almost everywhere to the indicator of the collar.
+
+In the tower integral the possible values of $t$ at a fixed $(s,D)$ lie in $[s/2-\epsilon,s/2]$. The same argument now gives the region
+\[
+ \mathcal L_a=\{0\le s\le 2a,\quad |D|\le1-s/2\}.
+\]
+Fubini's theorem and dominated convergence yield
+\[
+ \boxed{\quad \alpha(2a-a^2)\le M(a-a^2/2)+\int_{Q\setminus Q_a}g
+       +\int_{\mathcal L_a}w\,d\mu .\quad} \tag{2}
+\]
+This test requires no continuity of either weight. It also gives the exact fixed-coefficient obstruction in Section 5. In particular concentrating square charges arbitrarily close to an axis cannot circumvent the integral constraint.
+
+\nextpart{The inner square}{3. Small staircases along a hyperbola}
+Fix $R>1$. On the hyperbola $xy=1$ take abstract corners $(x_i,1/x_i)$ for
+\[
+ x_i=R^{-1/2}R^{i/n},\qquad 0\le i\le n .
+\]
+Let $B_n$ and $C_n$ be the tile and tower areas before scaling. The best rectangle has area one. With $r=R^{1/n}$ the first column adds one and each step adds $1-1/r$, so $B_n\to1+\log R$. Each tower has area
+\[
+ (1-1/r)\left(1+\frac{x_i x_{i+1}+1/(x_i x_{i+1})}{2}\right).
+\]
+Since $n(1-1/r)\to\log R$, midpoint sums in $\log x$ give
+\[
+ C_n\longrightarrow\int_{-(\log R)/2}^{(\log R)/2}(1+\cosh(2v))\,dv
+ =\log R+(R-1/R)/2.
+\]
+
+Scale this staircase by $\epsilon$ and integrate (1) over all anchors in $[a,1-\epsilon\sqrt R]^2$. Divide by $\epsilon^2$. For fixed $n$ the area term on the left tends to $\alpha B_n(1-a)^2$ and the first term on the right to $M(1-a)^2$.
+
+For the charge terms, at any fixed spatial point the set of anchors whose scaled tile covers it is a reflected translate of the scaled tile intersected with the anchor domain. Its area divided by $\epsilon^2$ is bounded by $B_n$ and tends to $B_n 1_{Q_a}$ off the boundary of $Q_a$. The same is true for the towers with $C_n$ in place of $B_n$, using the inverse coordinate change for the tower set. No extension across the boundary contributes in the limit.
+
+Apply Fubini and dominated convergence, divide by $B_n$, then take $n\to\infty$. We obtain
+\[
+ \alpha(1-a)^2\le \frac{M(1-a)^2}{1+\log R}+\int_{Q_a}g+
+ d_R\int_{Q_a}w\,d\mu,\qquad
+ d_R=\frac{\log R+(R-1/R)/2}{1+\log R}. \tag{3}
+\]
+
+\nextpart{The obstruction}{4. Combining the tests}
+Suppose
+\[
+ 1\le d_R\le\frac{3/2-2a-K(1-2a)^2/2}{(1-a)^2}. \tag{4}
+\]
+The numerator on the right is the area of $\mathcal U_K$ at $s\ge 2a$, by integrating the half-width. This region contains $Q_a$, whose area is $(1-a)^2$. It suffices here that $w\le1$ on $Q_a$ and
+\[
+ w\ge1\quad\text{on }(\mathcal U_K\cap\{s\ge 2a\})\setminus Q_a
+ \quad\text{almost everywhere}. \tag{5}
+\]
+These conditions follow from Section 1 since $Q\subseteq\mathcal U_K$. Now (4)--(5) imply
+\[
+ (d_R-1)\int_{Q_a}w\,d\mu\le
+ \int_{\{s\ge2a\}\setminus Q_a}w\,d\mu .
+\]
+The low levels $\mathcal L_a$ are disjoint from the high levels up to a null set. Adding (2) and (3) thus proves
+\[
+ \boxed{\quad\rho\le a-a^2/2+\frac{(1-a)^2}{1+\log R}.\quad}
+\]
+The parameters below give the four strict bounds on the first page.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$K$ & $a$ & $R$\\
+\midrule
+$0.33$ & $0.14735$ & $5.05371$\\
+$0.40$ & $0.17030$ & $5.13609$\\
+$0.50$ & $0.19805$ & $5.24490$\\
+$1$ & $0.28530$ & $5.67257$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The companion script \textbf{limits.py} uses 41 terms in the positive series for $2\,\mathrm{arctanh}((R-1)/(R+1))$, with the geometric tail bound in Section 18 of TwoArms.
+
+\nextpart{Exact square charge}{5. The fixed coefficients of TwoArms}
+Take $k=0.33$, $w=1_{\mathcal U_k}$ and set
+\[
+ R=4.8,\quad b=(R+1/R)/2,\quad \alpha=1+b,\quad M=1+1/R+b\log R,
+\]
+\[
+ B_0=M-2\alpha+2,\quad \beta_*=k-B_0/2,\quad q=1+k,\quad
+ \nu_*=q+\beta_*,\quad a=\beta_*/\nu_* .
+\]
+Then $0.26596215<\beta_*<0.26596216$ and $a<1/6$. Suppose (1) holds with any integrable $g$. We claim
+\[
+ \boxed{\quad\int_Q g\ge\frac{\beta_*^2}{\nu_*}.\quad} \tag{6}
+\]
+Indeed $1-k+ks\le1-s/2$ for $0\le s\le 2a$, since $a<k/(1+2k)$. The final integral in (2) equals $2a(1-k)+2ka^2$. Thus
+\[
+ \int_{Q\setminus Q_a}g
+ \ge (2\alpha-M)(a-a^2/2)-2a(1-k)-2ka^2
+ =2\beta_* a-\nu_* a^2=\beta_*^2/\nu_* .
+\]
+Meanwhile $M+\log R+(R-1/R)/2=\alpha(1+\log R)$, and $w=1$ on $Q_a$. Thus (3) gives $\int_{Q_a}g\ge0$ even for a signed density. This proves (6).
+
+The density attaining (6) is
+\[
+ g_*(x,y)=\frac{q\beta_*}{q+\beta_*}
+ \left(1_{qy\le\beta_*(1-x)}+1_{qx\le\beta_*(1-y)}\right).
+\]
+Its integral is exactly the right side of (6). Section 6 verifies admissibility using the companion argument. It follows that the optimal certificate with these coefficients equals
+\[
+ \frac{b-1/2+k/2-\beta_*^2/\nu_*}{1+1/R+b\log R}
+ \in(0.41368296,0.41368297).
+\]
+In particular the companion note's $0.266$ is a convenient rational rounding of the best triangle parameter.
+
+\nextpart{Attainment}{6. Uniform checks for the optimal triangles}
+Use the proof of \textbf{TwoArms.pdf} with $\beta=\beta_*$, $\lambda=q/(q+\beta)$, $\nu=q+\beta$. Here are the changes, with $l=0.2659$, $u=0.266$, $\lambda_l=q/(q+u)=5/6$, $\lambda_u=q/(q+l)$. We have $l<\beta<u$ and $\lambda_l<\lambda<\lambda_u$. Only the inequality $B_0\ge2(k-\beta)$ needs the exact value, and it now holds with equality.
+
+\textbf{Sections 1--7 and 16--18.} The reduction can use the same lower density estimate $\alpha-2u$. For the right credit use the smaller pair $(l,\lambda_l)$ in the polynomial tests. This works because $\lambda(\beta Z-s-qy)_+$ is increasing in $\beta$ when $\lambda=q/(q+\beta)$, and decreasing both factors separately gives a lower bound as well. Test 1 is still below saturation. The second endpoint in Section 16 has zero discount since $(k-l)T^2<1$. Use $l$ likewise in the estimate through $\sqrt R$. The program \textbf{uniform.py} repeats the seven tests.
+
+\textbf{Sections 8--12.} In Section 9 use $\lambda_l(l y-q/2)$ for the linear credit when $y\ge R$ and $\lambda_l l$ for the derivative comparison. In Section 10 the loss rate is still at most $1/Z$ and saturation holds at $T$. In Section 11 use $k-l$ in the first bound. In Section 12 the required upper bound on $P_Z(0)$ for $Z\ge T$ follows by monotonicity in $\beta$.
+
+\textbf{Sections 13--15.} Keep the exact identity $\lambda(1+\beta/q)=1$. In the right-side coefficient bound use $\lambda_u$ and $u$. For the cubic use $l$ in place of $\beta$ together with $0.128$ for $B_0$. Its constant is positive and the quadratic multiplying $v$ still has negative discriminant. The fraction of credit on the left is at most one since $W\le1$ and $\lambda>1/2$. In Section 15 split at $2\beta/\nu\le1/3$. Use $1-k+l$ for lower bounds on $D_0$, and $\lambda_l(q-u)\le m\le\lambda_u(q-l)$. The remaining upper estimates use $u$ and $\lambda_u$. The script checks the affected scalar inequalities over these enclosures.
+
+\textbf{Reproduction.} Run \textbf{python3 limits.py}, \textbf{python3 uniform.py} and \textbf{python3 armscheck.py}. The last script covers the unchanged estimates in the accompanying TwoArms proof. These rational checks do not formalize the calculus, geometry or measure-theoretic arguments.
+\end{document}

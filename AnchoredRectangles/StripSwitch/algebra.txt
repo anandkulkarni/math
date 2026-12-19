@@ -1,0 +1,1 @@
+25 symbolic identities checked with SymPy 1.14.0

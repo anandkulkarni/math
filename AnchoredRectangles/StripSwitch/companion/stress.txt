@@ -1,0 +1,7 @@
+family 0 cases 700000 max signed excess -7.570351184904567e-05
+family 1 cases 700000 max signed excess -0.0069592691099464865
+family 2 cases 700000 max signed excess -0.44144374999814273
+family 3 cases 700000 max signed excess -0.33260219306133676
+family 4 cases 700000 max signed excess -0.0574394309275319
+family 5 cases 700000 max signed excess -0.7704318903074578
+family 6 cases 700000 max signed excess -0.23980635014826612

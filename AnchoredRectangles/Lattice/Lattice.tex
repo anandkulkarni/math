@@ -1,0 +1,115 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}\renewcommand{\rmdefault}{lmr}
+\usepackage[letterpaper,left=0.94in,right=0.94in,top=0.93in,bottom=0.93in,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{182E43}
+\definecolor{green}{HTML}{006A63}
+\definecolor{faint}{HTML}{93AAA9}
+\hypersetup{colorlinks=true,urlcolor=green,linkcolor=green,pdftitle={Anchored rectangles on a lattice},pdfauthor={Anand Kulkarni with ChatGPT and Codex}}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt plus 1pt minus 1pt}
+\setlength\emergencystretch{4em}
+\raggedbottom
+\makeatletter
+\def\ps@notes{\def\@oddhead{\color{green}\small\bfseries ANCHORED RECTANGLES\hfill\color{ink}\normalfont\small\rightmark}\def\@oddfoot{\small\color{faint}\rule[0.33em]{0.79\textwidth}{0.4pt}\hfill\color{ink}\thepage}\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{notes}
+\DeclareMathSizes{10.95}{10}{8}{6}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{12}{10}{8}{6}
+\begin{document}
+\color{ink}
+\newcommand{\parthead}[2]{\markright{#1}\noindent{\color{green}\large\bfseries #2}\par}
+\newcommand{\nextpart}[2]{\clearpage\parthead{#1}{#2}}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Disc}{\mathcal L}
+\newcommand{\Rcal}{\mathcal R}
+\newcommand{\BB}{B_0}
+\markright{Research note \ \textbar\ 19 December 2026}
+{\color{green}\bfseries DISCRETE GEOMETRY \quad / \quad RESEARCH DRAFT}\par
+\vspace{5pt}
+{\huge\bfseries Anchored rectangles on a lattice}\par
+{\small Anand Kulkarni \quad Developed with OpenAI ChatGPT and Codex \quad 19 December 2026}
+\vspace{9pt}
+
+\textbf{Proposed computer-assisted theorem.} Let $P$ be any subset of $\{0,1,\ldots,n\}^2$ containing the origin. Place a closed axis-parallel rectangle at each point, with the given point as its lower left corner and the other corner on the same grid. Require pairwise disjoint interiors containing no input point. Zero areas are allowed. For $1\le n\le35$ we can cover strictly more than half of $[0,n]^2$.
+
+For $1\le n\le23$ the exact worst-case area is $n(n+1)/2$. For $n=35$ the calculation guarantees $616$ of $1225$ cells, about $50.286\%$.
+
+\parthead{Bounds}{What the calculation gives}
+The table reports lower bounds in unit cells. Here $n$ counts intervals per side. It places no restriction on the cardinality beyond membership in the grid.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & Guarantee & Diagonal & $n$ & Guarantee & Diagonal\\
+\midrule
+24 & 298 & 300 & 30 & 455 & 465\\
+25 & 323 & 325 & 31 & 486 & 496\\
+26 & 348 & 351 & 32 & 514 & 528\\
+27 & 371 & 378 & 33 & 547 & 561\\
+28 & 399 & 406 & 34 & 581 & 595\\
+29 & 428 & 435 & 35 & 616 & 630\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Diagonal upper bound.} Take all points $(i,i)$ for $0\le i\le n$. Each rectangle for $i<n$ has at least one side of length at most one, or $(i+1,i+1)$ would be interior. Its other side has length at most $n-i$. The sum is at most $n(n+1)/2$, attained by vertical strips of width one.
+
+At $n=36$ the forward recurrence yields $646$ cells, two short of half. That shortfall is not a packing counterexample. The calculation does not settle the continuous problem or imply any failure of the conjectured bound.
+
+\vfill
+{\small\textbf{Status.} AI-assisted research note. Two integer implementations agree through $35$. They implement the same mathematical reduction. The proof has not been formally verified or peer reviewed.}
+
+\nextpart{Decomposition}{1. Choose a central record}
+Let $L(w,h)$ be a guaranteed area for the integer box of width $w$ and height $h$ with an anchor at its lower left corner. Set $L(w,0)=L(0,h)=0$. Use induction on $w+h$ and symmetry under interchange of axes.
+
+Ignore anchors on the upper or right edge. If a nonorigin anchor lies on the bottom edge, split vertically there. Each box has its own lower left anchor, so we have the sum of their guarantees. Similarly split horizontally for an anchor on the left edge. In each cut, assign shared boundary anchors to the child on the right or above. Boundary points cannot be interior to a rectangle contained in either box.
+
+Otherwise let $(x_i,y_i)$, $1\le i\le m$, be the coordinatewise minimal points among nonorigin anchors. Their abscissas strictly increase and ordinates strictly decrease. Put $(x_0,y_0)=(0,h)$ and $(x_{m+1},y_{m+1})=(w,0)$. With no records take the entire box. In general take a rectangle at the origin of area
+\[
+ A=\max_{0\le i\le m}x_{i+1}y_i .
+\]
+Each candidate is empty since every other relevant anchor weakly dominates some record. Its interior avoids the union of the records' northeast quadrants.
+
+For a choice $j$ of central record, partition that union into the following boxes.
+\begin{itemize}
+\item[$\bullet$] For $i<j$ use the vertical strip $[x_i,x_{i+1}]\times[y_i,h]$.
+\item[$\bullet$] For $i>j$ use the horizontal strip $[x_i,w]\times[y_i,y_{i-1}]$.
+\item[$\bullet$] At $j$ use the entire box $[x_j,w]\times[y_j,h]$.
+\end{itemize}
+Indeed the region to the left of $x_j$ is described by the vertical strips and the region below $y_j$ by the horizontal strips. Their interiors are disjoint. Each box has an anchor, and the induction applies. Thus a valid lower bound is $A$ plus the maximum, over $j$, of
+\[
+ \sum_{i<j}L(x_{i+1}-x_i,h-y_i)
+ +L(w-x_j,h-y_j)
+ +\sum_{i>j}L(w-x_i,y_{i-1}-y_i).
+\]
+We must take the minimum over possible record sequences only \emph{after} maximizing over the central record.
+
+\nextpart{Integer verification}{2. Computing the minimum}
+Initialize the guarantee to $wh$ and minimize it with the sums from every possible axis cut. To consider interior records enumerate integer products $a=ij$ with $1\le i\le w$, $1\le j\le h$. Skip $a<\max(w,h)$ since the first and last products in $A$ already force that lower bound. Also skip $a$ at least the current guarantee. For each remaining cap consider paths of records between the two sentinels. A transition $(x,y)\to(X,Y)$ requires
+\[
+ x<X,\qquad y>Y,\qquad Xy\le a .
+\]
+Using $a$ instead of $A$ in the minimization is exact since each path occurs at its true maximum product and every larger cap only raises its cost.
+
+At each vertex store pairs $(v,m)$, initialized to $(0,0)$ at $(0,h)$. The first coordinate totals the vertical contributions strictly before the current vertex. The second is the maximum central-record expression in the explored prefix, with horizontal contributions after each candidate through the current vertex. For a transition set
+\[
+ v'=v+L(X-x,h-y),\qquad
+ m'=\max\{m+L(w-X,y-Y),\ v'+L(w-X,h-Y)\}.
+\]
+The two alternatives retain the previous central record or choose the new vertex. At the first record they agree. At the terminal sentinel the added candidate is the all-vertical sum, which already arises by choosing the last record. Minimize the guarantee with $a+m'$ at the terminal. Coordinatewise dominated pairs can be discarded because both updates are monotone. Also $m'\ge m$, allowing early pruning.
+
+\textbf{Verification.} The forward implementation processes vertices by increasing abscissa. It skips $x(y+1)>a$ for an interior vertex since the preceding height is at least $y+1$. The backward implementation processes vertices by increasing ordinate and interchanges the roles of vertical and horizontal sums. It stores the best cost at each possible horizontal sum and then removes dominated entries. Both coordinates are at most $wh$ by disjointness. The companion programs use only small integers.
+
+Run the following commands with a C++17 compiler. The four columns are $n,L(n,n),n(n+1)/2,2L(n,n)-n^2$.
+\begin{quote}
+\small
+c++ -std=c++17 -O3 Pivot.cpp -o forward\\
+c++ -std=c++17 -O3 CheckPivot.cpp -o backward\\
+./forward 35 > first.txt\\
+./backward > second.txt\\
+diff first.txt second.txt
+\end{quote}
+The included forward log continues to 42. The backward check ends at 35.
+\end{document}

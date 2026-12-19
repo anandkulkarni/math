@@ -1,0 +1,516 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}\renewcommand{\rmdefault}{lmr}
+\usepackage[letterpaper,left=0.94in,right=0.94in,top=0.93in,bottom=0.93in,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{182E43}
+\definecolor{green}{HTML}{006A63}
+\definecolor{faint}{HTML}{93AAA9}
+\hypersetup{colorlinks=true,urlcolor=green,linkcolor=green,pdftitle={A 41.3680 percent bound for lower-left anchored rectangles},pdfauthor={Anand Kulkarni with ChatGPT and Codex}}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt plus 1pt minus 1pt}
+\setlength\emergencystretch{4em}
+\raggedbottom
+\makeatletter
+\def\ps@notes{\def\@oddhead{\color{green}\small\bfseries ANCHORED RECTANGLES\hfill\color{ink}\normalfont\small\rightmark}\def\@oddfoot{\small\color{faint}\rule[0.33em]{0.79\textwidth}{0.4pt}\hfill\color{ink}\thepage}\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{notes}
+\DeclareMathSizes{10.95}{10}{8}{6}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{12}{10}{8}{6}
+\begin{document}
+\color{ink}
+\newcommand{\parthead}[2]{\markright{#1}\noindent{\color{green}\large\bfseries #2}\par}
+\newcommand{\nextpart}[2]{\clearpage\parthead{#1}{#2}}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Disc}{\mathcal L}
+\newcommand{\Rcal}{\mathcal R}
+\newcommand{\BB}{B_0}
+\markright{Research note \ \textbar\ 19 December 2026}
+{\color{green}\bfseries DISCRETE GEOMETRY \quad / \quad RESEARCH DRAFT}\par
+\vspace{5pt}
+{\huge\bfseries A 41.3680\% bound for lower-left\\[4pt] anchored rectangles}\par
+{\small Anand Kulkarni \quad Developed with OpenAI ChatGPT and Codex \quad 19 December 2026}
+\vspace{9pt}
+
+\textbf{Proposed theorem.} Let $P$ be a finite subset of the closed unit square containing the origin. Place an axis-parallel rectangle in the square at each point, with that point as its lower left corner. We can make the interiors pairwise disjoint and free of input points and cover a fraction at least
+\[
+ \boxed{\quad
+ \frac{b-1/2+k/2-\lambda\beta^2/q}{1+\kappa+b\log R}
+ >0.413680 .\quad}
+\]
+Zero areas are allowed. All terminating decimals denote rational numbers. Set
+\[
+\begin{gathered}
+ R=24/5,\quad \kappa=1/R,\quad b=(R+\kappa)/2,\quad k=0.33,\quad q=1+k,\\
+ \beta=q/5=0.266,\quad \lambda=5/6,\quad \nu=q+\beta,\quad \eta=0.65 .
+\end{gathered}
+\]
+For inputs in general position the bound holds for TilePacking in decreasing order of coordinate sum. Freedman's problem asks for half coverage with an unrestricted choice of packing. Damerius, Kaaser, Kling and Schneider proved a 39\% guarantee and exhibited cases where TilePacking covers less than 43.3\% [1].
+
+\parthead{Overview}{Why two area estimates help}
+The towers of the crown method [1] occupy disjoint regions in a larger pentagon. Our earlier analysis [2] discounts the sides of that pentagon. A tower that spans nearly the full width of its tile can then receive too much discount.
+
+Here we account separately for area in two narrow triangles of the \textbf{original square}. Such a tower forces the underlying tile to occupy part of at least one triangle. The triangles can be counted only once across the whole packing. Their weights decrease along each axis, allowing us to keep the convexity argument that reduces the analysis to steps on a hyperbola.
+
+The slope $k$ is independent of the support parameter $\kappa$. Both arms of a long step contribute to each triangle separately. That observation lets us reduce the density to $5\beta/6$. Sections 16--18 reduce the remaining estimates to finite rational checks.
+\vfill
+{\small\textbf{Status.} An AI-assisted mathematical draft. The arithmetic checks do not formally verify the geometric reductions. There has been no peer review.}
+
+\nextpart{Geometry}{1. The tiling and its towers}
+Assume all nonorigin points are interior, with distinct abscissas, ordinates and coordinate sums. Write $s=x+y$, $D=x-y$ in global coordinates, so area measure is $\tfrac12\,ds\,dD$. Visit the points in decreasing order of $s$. At $p$ take its closed northeast quadrant within the square, subtract the earlier quadrants, and take the closure of the remaining interior. These tiles partition the square up to boundaries because the origin belongs to $P$.
+
+Each tile is a staircase. In coordinates relative to $p$, write its outer corners as $(x_i,y_i)$ in order of strictly increasing positive abscissas and strictly decreasing positive ordinates. With $x_0=0$ its area $B$ and largest anchored rectangle area $A$ are
+\[
+ B=\sum_{i=1}^m(x_i-x_{i-1})y_i,\qquad A=\max_i x_i y_i.
+\]
+The largest rectangles have disjoint interiors. An earlier point cannot lie strictly inside one since its northeast quadrant has been removed. A later point has smaller coordinate sum than the anchor.
+
+Two consecutive corners $(x,y),(X,Y)$ define a \textbf{tower}. In the local variables $S=s-s(p)$ and $u=D-D(p)$ it has bounds
+\[
+ 0\le S\le H=x+Y,\qquad l=x-y\le u\le r=X-Y .
+\]
+The inner corner $p+(x,Y)$ is an earlier input point, since a downward step occurs precisely where an earlier quadrant begins at that height. The tower top has the same coordinate sum as this point. All towers lie in the pentagon
+\[
+ \mathcal D=\{(s,D): |D|\le1,\ 0\le s\le2-|D|\}.
+\]
+At either end of its $D$ interval the corresponding outer corner is in the square at a level at least the tower top. Concavity gives the claim in between.
+
+\textbf{Disjointness.} Within one tile the horizontal intervals have disjoint interiors. If the level intervals of towers belonging to different tiles overlap in their interiors, both inner corners were processed before both bases. An earlier input point cannot lie strictly southwest of an outer corner of either tile. In particular the inner corners cannot be comparable if distinct. Nor can they coincide, for then the earlier base would lie strictly southwest of an outer corner of the later tile.
+
+Thus write the global inner corners as $(u_1,v_1),(u_2,v_2)$ with $u_1<u_2$ and $v_1>v_2$. The first tower's right outer corner $(a,v_1)$ has $a\le u_2$, and the second tower's left outer corner $(u_2,c)$ has $c\le v_1$. Hence $a-v_1\le u_2-c$, separating their $D$ intervals.
+
+\nextpart{Weighted charge}{2. A second charge on the original square}
+Inside $\mathcal D$ give weight zero where
+\[
+ |D|\ge 1-k+ks \tag{1}
+\]
+and one elsewhere. For $s\in[0,1]$ the omitted width times $1/2$ is $k(1-s)$. At $s>1$ nothing is omitted. The total weighted area is $3/2-k/2$.
+Let $C$ be the sum of weighted tower areas of a tile. In global square coordinates $(\xi,\zeta)$ put
+\[
+ g(\xi,\zeta)=\lambda\beta\,1_{q\zeta\le\beta(1-\xi)}
+             +\lambda\beta\,1_{q\xi\le\beta(1-\zeta)} .
+\]
+Write $P_g$ for the integral of $g$ over this tile. Its sum over all tiles is $\lambda\beta^2/q$ by the areas of the two triangles, with their intersection counted twice. Put
+\[
+ \alpha=1+b,\qquad \delta=b\log R-(R-\kappa)/2,\qquad
+ \BB=\delta-b+1=b\log R-R+1.
+\]
+We will prove
+\[
+                  \alpha B-C-P_g\le(\alpha+\delta) A . \tag{2}
+\]
+Summing over tiles gives the theorem since $\alpha+\delta=1+\kappa+b\log R$.
+
+
+\textbf{Local variables.} Divide all local lengths by $\sigma=\sqrt A$ and reuse the letters for normalized quantities. The product of each outer corner's coordinates is at most one. The dimensions of the available box are $M=(1-p_x)/\sigma$, $N=(1-p_y)/\sigma$. Write $p_0=p_x+p_y$. The weight in the new coordinates equals one between the boundaries $-T_-(S)$ and $T_+(S)$, where
+\[
+\begin{aligned}
+ T_+(S)&=(1-k)M+kS+q p_y/\sigma,\\
+ T_-(S)&=(1-k)N+kS+q p_x/\sigma .
+\end{aligned} \tag{3}
+\]
+Both slopes equal $k$. We keep $M,N,\sigma,p$ fixed as the corners vary.
+We now allow all staircases satisfying these box and product bounds, keeping $g$ fixed in the square and normalizing $P_g$ by area just like $C$.
+\nextpart{Reduction}{3. Moving a corner to the hyperbola}
+For a horizontal interval $[l,r]$ let $W(S)$ be the length of its intersection with $[-T_-(S),T_+(S)]$. The tower costs $\tfrac12\int_0^H W(S)\,dS$. The slope of $W$ is at most $2k$ since each end can grow at rate at most $k$.
+
+At a corner with product less than one move both coordinates by $t$, preserving weak orders, box bounds, nonnegativity and the product bound. For the area with density $\alpha-g$, only the rectangle between the moving corner and the fixed point (previous abscissa, next ordinate) varies, using zero at a missing neighbor. The derivative is the sum of the integrals of the density along its top and right sides. It is continuous since the two oblique lines meet those sides in sets of length zero. It increases at rate at least $2(\alpha-2\beta)$ since the density is nondecreasing in each coordinate and both sides grow. Each neighboring tower has fixed horizontal interval and height of slope one, so its charge has continuous derivative increasing at rate at most $k$. Thus $\alpha B-P_g-C$ is convex and one endpoint suffices.
+
+When two abscissas coincide delete the lower corner. Its outgoing tower, if present, now extends over the lost interval at no greater height than the removed tower. Since weights are nonnegative and fixed in space, the charge cannot increase. The tile area is unchanged. Reflect for equal heights. Delete a first corner at abscissa zero or a last corner at ordinate zero. A tile with at most one corner satisfies the bound immediately.
+
+First apply the motion to unsaturated corners off the sides $x=M$ and $y=N$. Each stop deletes a corner, puts it on $xy=1$ or places it on a side. Restart after deletions. Only the first and last corners can remain unsaturated.
+
+\textbf{The last side.} For a last corner $(M,y)$ with predecessor $(x,Y)$ vary $y$ alone. Write $\Delta=M-x$, $l=x-Y$, $r=M-y$, $H=x+y$. If $r\le-(1-k)N$ then $y\ge(1-k)N$, whence $MN\le1/(1-k)$ by $My\le1$. Integrating $\min(N,1/x)$ from zero to $M$ gives $B\le1+\log(1/(1-k))<1+\delta/\alpha$. Otherwise $r>-T_-(S)$ for all $S$. For the last tower define
+\[
+ J(y)=\big|\{S\in[0,H]: r<T_+(S)\}\big|,\qquad
+ \frac{dC}{dy}=\frac{W(H)-J(y)}2.
+\]
+This follows by differentiating the integral. The levels with $r=T_+(S)$ have measure zero, which also gives continuity of the derivative.
+
+Where $r<T_+(H)$ strictly, increasing $y$ by a small amount increases $J$ by at least that amount. The old set grows and the new top interval belongs to it. Meanwhile $W(H)$ increases at rate at most $2k<1$, since $r$ moves left. The derivative of the area with density $\alpha-g$ is nondecreasing by monotonicity in $y$. The objective is strictly convex there, so no interior maximum occurs on that open set.
+
+\nextpart{Hyperbola steps}{4. Finishing the reduction and setting a budget}
+At any remaining interior maximum the derivative of the area term is between $(\alpha-2\beta)\Delta$ and $\alpha\Delta$. Therefore
+\[
+\begin{gathered}
+ r\ge T_+(H)\ge(1-k)M+kH,\qquad y\le k\Delta/(1+k)<0.249\Delta,\\
+ 2(\alpha-2\beta)\Delta\le W(H)\le2\alpha\Delta+H .
+\end{gathered}
+\]
+If $x\ge y$, integrate over the last $2y$ of height. The charge is at least $y(W(H)-2ky)\ge\alpha\Delta y$. Dropping the corner cannot decrease the objective.
+
+Otherwise $H<2y$, $y^2\le0.249\Delta/M\le0.249$. At the top, $W(H)\ge(1-k)Y-x$, since the interval from $\max(l,-T_-(H))$ to zero is covered if nonempty. Hence $Y\le12\Delta$. Write $A'$ for the current derivative of the area with density $\alpha-g$. By convexity in $y$ the area lost on deletion is at most $A'y$, and $W(H)\ge2A'$. The gain over deleting this corner is at most
+\[
+ A'y-HW(H)/2+kH^2/2\le -(\alpha-2\beta)\Delta x+0.498k .
+\]
+For three or more corners $xY=1$ by the order of operations, giving $\Delta x\ge1/12$ and negative gain. For two corners the first contributes at most $\alpha$ and $0.498k<\delta$. Endpoints give deletions or saturation. Reflect for the first corner. This proves the finite reduction.
+
+\textbf{One step.} Write consecutive corners as $(x,1/x),(X,1/X)$ and set
+\[
+ w=xX,\quad z=X/x,\quad h=z-1,\quad c=(w+1/w)/2,\quad K=1+c.
+\]
+The first column contributes area one. This step adds $h/z$ to tile area and has tower area $Kh/z$, since $H=x+1/X$, $H^2/2=K/z$ and $r-l=hH$. Let $\Disc$ be its actual area of weight zero. Define
+\[
+ I=\int_{\log x}^{\log X}(b-\cosh(2t))_+\,dt,\qquad
+ \E=I+(1-1/z)(c-b).
+\]
+The step contributes $I+\Disc-\E$ to $\alpha B-C$. The integral over the whole line is $\delta$, with support in abscissa $[1/\sqrt R,\sqrt R]$. It suffices to pay all the $\Disc$ from the sum of $\E$, $P_g$ and the unused integral outside the chain.
+
+Reflection takes $(x,X)$ to $(1/X,1/x)$, interchanges $M,N$ and sends $w$ to $1/w$. We may therefore take $w\ge1$ when examining a single step.
+
+\nextpart{Accounting}{5. Interior steps and the two ends}
+For a step inside $[1/\sqrt R,\sqrt R]$ we have $\E\ge0$. Reflect if needed so $w\ge1$. Integration gives
+\[
+ z\E=b(z\log z-z+1)-(w+1/w)(z-1)^2/4 .
+\]
+Jensen's inequality gives
+\[
+ z\log z-z+1=(z-1)^2\int_0^1\frac{1-t}{1+(z-1)t}\,dt
+ \ge\frac{3(z-1)^2}{2(z+2)} .
+\]
+Use $w+1/w\le R/z+z/R$ and $(z+2)(R/z+z/R)\le6b$ on $[1,R]$, by convexity and the endpoint values. For a step wholly on one exterior side, $\E\ge0$ follows from $c\ge b$.
+
+\textbf{Where discount is possible.} A right discount requires $X^2>1/k$ since $X-1/X>(1-k)M$. Similarly a left discount requires $x^2<k$. These thresholds now lie \emph{inside} the integral support. Call a step spanning if $x\le\sqrt k$ and $X\ge1/\sqrt k$. At most one step is spanning.
+
+When there is no spanning step, treat the two sides separately. The right side can use all $\E$ on steps exiting the integral support on the right or wholly beyond it, and the part of $P_g$ from the first triangle. The left side takes the reflected resources. These assignments are disjoint, even though the two triangles may overlap. All remaining steps have $\E\ge0$. If the entire chain is exterior on one side we can use the whole unused integral.
+
+If there is a spanning step, we reserve enough to cover both tails and any part of $\delta$ missing from its own integral $I$. This conservative reservation lets that step use both triangle credits. The next sections give the details for the right side. Reflect for the left.
+
+\nextpart{The right end}{6. The two estimates we need}
+Write $Z$ for the final abscissa of the chain. Put $s=q p_y/\sigma$, $c_0=(1-k)Z+s$. Thus $T_+(S)\ge c_0+kS$. In the analysis of the right end use this weaker cutoff. Write $D$ for the area beyond it and $F$ for $D$ less the sum of the step budgets $\E$ under consideration.
+
+All towers end at or before $Z-1/Z$ and their horizontal intervals are disjoint. The right discount is thus bounded by the area of a triangle. The last rectangle has dimensions $Z$ and $1/Z$. Consequently the discount is at most $D_Z(s)$ and the first triangle credit is at least $P_Z(s)$, where
+\[
+ D_Z(s)=\frac{(kZ-1/Z-s)_+^2}{4k},\quad
+ P_Z(s)=\lambda\frac{(\beta Z-s)_+^2-(\beta Z-s-q/Z)_+^2}{2q}.
+\]
+Indeed the latter is $\lambda\int_0^{1/Z}(\beta Z-s-qy)_+\,dy$ using $M\ge Z$.
+
+Let $T=3.15$ and $r_0=\sqrt R$. We prove two claims.
+\begin{enumerate}
+\item In a chain without a spanning step, the right discount can be paid as specified in Section 5.
+\item For a suffix starting at $Y\ge1/\sqrt k$ let $I_Y$ be the integral of the budget density from $\log Y$ to infinity. Use all step budgets of this suffix in $F$. We have \emph{both} bounds
+\[
+ F+I_Y\le\frac{0.69}{Y^2}+
+ \min\left(P_Z(s),\eta\frac{Z-Y}{Z}\right). \tag{4}
+\]
+\end{enumerate}
+The comparison behind the proof is
+\[
+ \E(x,y)+\E(y,X)-\E(x,X)
+ =(1-x/y)(1-y/X)\left(\frac{yX+1/(xy)}2-b\right)\ge0
+\]
+for $x\le y\le X$ and $y\ge r_0$, by adding integrals and expanding, since $yX+1/(xy)\ge y^2+1/y^2$. We can thus replace the budget of an exiting step and all later steps by that of one step to $Z$.
+
+\nextpart{Exiting estimates}{7. Numerical inputs to the argument}
+Here and in the sequel, an exiting step has $\sqrt k\le x\le r_0\le X$ and may include equality at either end. Use the continuous extension when coordinates coincide. The following inequalities are proved by finite polynomial checks in Sections 16--17.
+
+For $r_0\le Z\le T$ and $s\ge0$,
+\[
+ \E(x,Z)\ge\max(0,D_Z(s)-P_Z(s)).
+\]
+If also $x\ge1/\sqrt k$ then
+\[
+ \E(x,Z)\ge D_Z(0)-0.35/Z^2-\eta(Z-x)/Z.
+\]
+In particular for $Z\le T$ the first estimate and the budget comparison pay all right discounts on a nonspanning chain that exits on the right. Only the exiting and subsequent budgets were used. When $1/\sqrt k\le Z\le r_0$, $D_Z(s)\le P_Z(s)$ as shown in Section 16. A wholly exterior chain may use the unspent integral as detailed in Section 12.
+
+For $Z\ge T$ write $H=x+1/Z$ and
+\[
+ Q(x,Z,s)=\frac H2(kZ-1/Z-s-kH/2).
+\]
+The large-coordinate inequalities are
+\[
+ \E(x,Z)\ge Q(x,Z,0)-\lambda(\beta-q/(2Z^2))+0.012
+\]
+and
+\[
+ \E(x,Z)\ge\begin{cases}
+ 0.12,& T\le Z\le5,\\
+ 0.48,& Z\ge5 .
+ \end{cases}
+\]
+These apply also with $X$ in place of $Z$ if $X\ge T$. Thus the budgets of exiting steps are always nonnegative.
+
+The quadratic expression $Q$ gives the exact linear-cutoff discount for a tower whose left endpoint is below the cutoff in the horizontal coordinate, with right endpoint beyond the cutoff throughout the tower's height. We shall also use the corresponding formula for a tower ending before $Z$.
+
+\nextpart{After the cutoff}{8. Bounding part of a suffix}
+Consider steps with $x\ge r_0$ and $l=x-1/x\ge c_0$. Write $\Delta=X-x$, $r=X-1/X$. The complement of the right discount in each tower has height at least $H-(u-c_0)/k$ at abscissa $u$, even when this is negative. Integration gives a charged area at least
+\[
+ \frac{r-l}{2k}\left[\frac qX+(1-k)(Z-X)+s+\frac{r-l}{2}-k\Delta\right].
+\]
+Here $I=0$ so the deficit equals $\alpha\Delta/X$ less that charge. Using $r-l=(1+1/w)\Delta$, and dropping the factor $1+1/w$ only on nonnegative subtractions, gives at most
+\[
+ \frac{\Delta}{2}
+ \left[\frac{J-q/(kw)}X-(1/k-1)(Z-X)-s/k-B_*\Delta\right],
+ \quad J=2\alpha-q/k,\quad B_*=1/(2k)-1 .
+\]
+Since $J/(XZ)\le J/R<1$, the bracket is at most
+\[
+ A_Z/Z-2B_*(Z-X)-B_*\Delta,\qquad A_Z=J-q/(kZ^2)-sZ/k .
+\]
+For any selection of such steps, $Z-X$ is at least the sum of the later increments. Summing, if the total increment is at most $v$, bounds the total deficit by
+\[
+ U_Z(v)=\max_{0\le L\le v}\tfrac12(A_Z L/Z-B_*L^2).
+\]
+This avoids assuming that every step needs a positive credit. The function is nondecreasing and continuously differentiable on the positive half-line. Its second derivative where defined lies in $[-B_*,0]$.
+
+Two immediate bounds, using $A_Z\le J$, are
+\[
+ U_Z(v)\le J^2/(8B_* Z^2)<2.16/Z^2,\qquad
+ U_Z(v)-\eta v/Z\le (J-2\eta)^2/(8B_* Z^2)<0.69/Z^2 .
+\]
+
+\nextpart{Comparing the credit}{9. Allowance at a crossing}
+We also need
+\[
+ U_Z(v)\le P_Z(s)+
+ \begin{cases}0.61/Z^2,&r_0\le Z\le T,\\0,&Z\ge T.\end{cases} \tag{5}
+\]
+Write $y=Z^2$, $u=sZ$. The estimate is immediate for $A_Z\le0$. Otherwise $0\le u\le kJ-q/y$. After multiplication by $y$ the excess is at most
+\[
+ \frac{(J-q/(ky)-u/k)^2}{8B_*}-\lambda(\beta y-q/2)+u.
+\]
+Here we integrated the triangle without truncating its width at zero and used $\lambda u\le u$. The expression is convex in $u$, so check both endpoints. At the upper endpoint $kJ-q/y-\lambda(\beta y-q/2)$ is decreasing for $y\ge R$. At the lower endpoint, the derivative with respect to $y$ is
+\[
+ \frac{q(J-q/(ky))}{4k B_*y^2}-\lambda\beta<0 .
+\]
+The fraction is decreasing since $2JR>3q/k$, and the sign holds at $R$. Substitution at $R,T^2$ gives (5).
+
+For a step crossing the cutoff, $x-1/x\le c_0\le X-1/X$, use the exact discount
+\[
+ D(x,X)=\tfrac12\int_0^{x+1/X}(X-1/X-c_0-kS)_+\,dS .
+\]
+At fixed $X$, if $x\ge r_0$, then $\E(x,X)-D(x,X)$ is concave in $x$. The first term has second derivative $-1+1/(x^3X)$ and the second has continuous derivative with second derivative at least $-k/2$ on smooth pieces. Hence to bound a crossing beginning beyond $r_0$ it suffices to take $x=r_0$ or $x=y_0$, where $y_0-1/y_0=c_0$, $y_0>0$. The latter endpoint is covered by Section 8. Adding a linear function of $x$ does not affect this reduction.
+
+\nextpart{Large terminal coordinate}{10. The crossing step for large $Z$}
+Suppose $Z\ge T$ and $y_0\le Z$. Then $y_0\ge r_0$ because $(1-k)T>r_0-1/r_0$. Fix $\sqrt k\le x\le r_0$. For $y_0\le X\le Z$ we prove
+\[
+             \E(x,X)-D(x,X)-U_Z(Z-X)+P_Z(s)\ge0 . \tag{6}
+\]
+Thus even the crossing step and its entire suffix can use just one triangle credit.
+
+First consider the interval where $X-1/X-c_0\ge k(x+1/X)$. It ends at $Z$ if nonempty. On this interval direct integration and differentiation give
+\[
+ \frac{d}{dX}(\E-D)
+ =-\frac{(2b+q)x+1/x+c_0}{2X^2}-\frac{k}{2X^3}.
+\]
+Since $(2b+q)x+1/x\ge5.37$ for $x\ge\sqrt k$, moving from $Z$ to $X$ gains at least $(5.37+(1-k)Z)(Z-X)/(2Z^2)$. By Section 8 the remaining cost after this gain is at most
+\[
+ \frac{(J-(1-k)-5.37/Z-q/(kZ^2))_+^2}{8B_*Z^2}
+ \le\frac{a_0^4}{16a_1^2\cdot8B_*}<0.012 ,
+\]
+where $a_0=J-(1-k)+0.18^2 q/k$, $a_1=5.37+0.36q/k$. Use $(1/Z-0.18)^2\ge0$ and maximize $a_0/Z-a_1/Z^2$.
+At $Z$ the discount is $Q(x,Z,s)$. Since $xZ\ge1$, this decreases in $s$ at least as fast as $P_Z(s)$, whose loss rate is at most $1/Z$. At zero, $P_Z(0)=\lambda(\beta-q/(2Z^2))$ since $\beta T^2>q$. Section 7 supplies the required margin.
+
+On the remaining interval, $D(x,X)=(X-1/X-c_0)^2/(4k)$ has second derivative at least $1/(2k)$ in $X$. Meanwhile $\E$ has second derivative $((2bx+1/x)X-3)/X^4<1$. Indeed $X\ge y_0>2.5$, $x\le2.191$ and $1/x<1.8$. Since $1+B_*=1/(2k)$, the left side of (6) is concave there. Check the endpoints. At $y_0$ use nonnegativity of $\E$ and (5). A join with the preceding case is already covered.
+
+\nextpart{Large terminal coordinate}{11. Finishing the crossing argument}
+It remains that the second interval of Section 10 reaches $Z$. We need
+\[
+             \E(x,Z)\ge D_Z(s)-P_Z(s).
+\]
+On this interval $s\ge s_*=kZ-1/Z-k(x+1/Z)$. At $s=\max(0,s_*)$ with $s_*\ge0$ use the first case of Section 10. Where $D_Z(s)>0$ the difference $D_Z-P_Z$ is convex since $1/(2k)>1/q$. Beyond $s=\beta Z$ it is nonincreasing. Where the discount vanishes there is nothing to prove.
+
+For $s\ge\beta Z$ in this interval the discount is at most
+\[
+ \min\left(\frac{((k-\beta)Z-1/Z)_+^2}{4k},\frac{k(x+1/Z)^2}{4}\right).
+\]
+Use the first quantity for $Z\le5$ and the second for $Z\ge5$. They are at most $0.12$ and $0.48$ respectively on those ranges. This handles the upper endpoint, or the entire interval if $s_*\ge\beta Z$.
+
+If $s_*<0$ at $s=0$, the difference between the triangular discount and $Q(x,Z,0)$ is $s_*^2/(4k)$. We have $s_*\ge kT-q/T-k r_0>-0.12$. Hence $s_*^2/(4k)<0.012$, within the margin in Section 7.
+
+This completes the endpoint verification for (6). A crossing starting later, at $x\ge r_0$, is covered by the endpoint reduction of Section 9, using (6) at $r_0$ and (5) at $y_0$. If no step crosses the cutoff, either all discounts vanish or the discounted steps already start beyond it and Section 8 applies. All steps ending before the cutoff have zero right discount. Thus for large $Z$ the right side uses at most the first triangle credit and the budgets allowed in Section 5.
+
+\nextpart{Combining the estimates}{12. The suffix bound}
+If a chain is wholly exterior on one side, its unused integral is $\delta$. For $Z\le T$ the triangular discount is at most $D_T(0)<\delta$. For larger $Z$ use Section 11. This completes claim 1 in Section 6.
+
+For (4), first let $1/\sqrt k\le Y\le r_0$. Then
+\[
+ I_Y=b\log t-\tfrac14(R-\kappa-R/t^2+\kappa t^2),\qquad t=r_0/Y .
+\]
+Here $Y^2I_Y<0.32$, by substitution at $Y=1/\sqrt k$. Indeed $Y^2I_Y$ decreases since $I_Y$ is at most $\log(t)$ times the density at its starting point and $2\log(t)<1$. We have $F\le P_Z(s)$ by the preceding proof. If $Z\le r_0$, then $D_Z(0)Z^2\le (kR-1)^2/(4k)<0.35$. If $r_0\le Z\le T$ use the second estimate in Section 7 with the starting point $x\ge Y$ of the exiting step. In either case
+\[
+ F\le0.35/Z^2+\eta(Z-Y)/Z.
+\]
+For $Z\ge T$, $F\le P_Z(s)\le \lambda(\beta-q/(2Z^2))\le\eta(Z-r_0)/Z$ by checking at $T$ and differentiating. These inequalities give (4).
+
+If $Y\ge r_0$, then $I_Y=0$. For steps starting at or beyond the cutoff, use Section 8 and (5). Otherwise omit steps before the crossing, which have nonnegative budgets and no right discount. If the crossing starts at $x\ge Y$, strengthen both upper bounds in (4) by replacing $Y$ with $x$. Holding $X$ and the later steps fixed, the margin in either inequality is $\E(x,X)-D(x,X)+\gamma/x^2$ plus an affine function of $x$, with $\gamma=0.69$. By Section 9 its second derivative on each smooth piece is at most
+\[
+ -1+k/2+(1+6\gamma)/R^2<0.
+\]
+The derivative is continuous at the joins, so it suffices to check $x=r_0$ and $x=y_0$. The first endpoint was just proved for $Y=r_0$, and the second follows from Sections 8--9. If the cutoff is never reached all budgets are nonnegative and there is no right discount. This proves (4).
+
+\nextpart{Both arms}{13. A step spanning both ends}
+Suppose $x\le\sqrt k$ and $X\ge1/\sqrt k$. Reflect so $w\ge1$. Put
+\[
+ U=\sigma X,\quad V=\sigma/x,\quad L=U+V,\quad H_*=\sigma H=L/z,\quad
+ G_0=L/(2UV)=(1+c)/L.
+\]
+Thus $w=U/V$, $UV=Az$, $U\le1-p_x$, $V\le1-p_y$, $z\ge w/k$. Use (4) on both sides with starting coordinates $X$ and $1/x$. The two $I_Y$ terms are exactly the portions of $\delta$ missing from this step. Reserving $0.69(1/X^2+x^2)=1.38c/z$ leaves
+\[
+ \BB+c-1+(b-2.38c)/z \tag{7}
+\]
+to cover the spanning discount and the two minimum terms in (4), less the triangle credits. This is positive since $b>2.38$ and $2.38k<1$.
+
+At level $0\le t\le H_*$ in original local units the right discounted length is at most the positive part of
+\[
+ U-V/z-(1-k)(1-p_x)-kt-qp_y . \tag{8}
+\]
+Reflect for the left. A uniform bound for the sum multiplied by $G_0=H_*/(2A)$ pays for the normalized discount. The two tails less their credits can be included as constant costs at each level, since averaging a constant leaves it unchanged.
+
+When (8) is nonpositive, cover the right tail by its triangle credit. Otherwise put $h_x=1-p_x-U$. Its distance allowance in (4) is at most $\eta h_x/(1-p_x)$ since $Z\le M$. We then have the entire first triangle credit available. The analogous rule on the left uses $h_y=1-p_y-V$. These alternatives are chosen separately at each level.
+
+\textbf{Both arms contribute to one triangle.} The rectangle of width $U$ and height $V/z$ contributes at least
+\[
+ \lambda[\beta-q p_y/U-q/(2wz)]
+\]
+in normalized units, since at local height $y$ at most $q(p_y+y)/\beta$ of its width is excluded. Above it a strip of width $U/z$ contributes at least
+\[
+ \frac{\lambda\beta}{V}
+ \left[\min\left(V,\frac{\beta U}{q}(1-1/z)-p_y\right)-V/z\right]_+ . \tag{9}
+\]
+Indeed the tile also contains the rectangle of dimensions $(U/z,V)$. Reflect these estimates for the other triangle.
+
+\nextpart{One positive bound}{14. The cost of the distance allowance}
+In (8) isolate $-(1-k)h_x$. The saving $(1-k)G_0h_x$ pays the distance since $G_0U=(1+w)/2\ge1$. On the left $G_0V=(1+1/w)/2$. Put $u=h_y/(1-p_y)$, $a=(1-k)(1+1/w)/2$. The unpaid part is at most
+\[
+ \eta u-au/(1-u)\le(\sqrt{\eta}-\sqrt a)_+^2
+ \le\eta(1-1/w)^2/(2+\sqrt2)^2\le0.12(c-1).
+\]
+Maximize over $0\le u<1$ for the first bound. For the second use $1-k>\eta$ and rationalize the difference of square roots.
+
+If only (8) is positive, set $J_*=\beta U(1-1/z)/q-p_y$. Then $[\min(V,J_*)-V/z]_+\ge J_*/w-V/z$. For $J_*<0$ the right side is negative. Otherwise use $w\ge1$ and $J_*/w\le V$. Adding both arms gives a credit at least
+\[
+ \beta-q p_y/U-\lambda(q/(2w)+\beta+\beta^2/q)/z
+\]
+since $\lambda(1+\beta/q)=1$. After dropping $-kt$, the $p_y$ terms sum to a nonpositive quantity. The coefficient of $1/z$ in the cost is at most
+$\lambda(q/(2w)+\beta+\beta^2/q)-(1+1/w)/2\le-0.17$.
+Thus the cost is at most $k(w+1)/2-\beta-0.17/z$.
+
+Its margin in (7) is $F+(b+0.17-2.38c)/z$, where
+\[
+ F=\BB+\beta-1-k/2+((1-k)w+1/w)/2>0
+\]
+by the arithmetic-geometric mean inequality. It suffices to check $1/z=k/w$ as well. Replacing $\BB$ by $0.128$ and multiplying the margin by $2w^2$ gives, with $v=w-1$,
+\[
+ 0.67v^3-0.3174v^2+0.12015v+0.32215>0 ,
+\]
+since the quadratic multiplying $v$ has negative discriminant.
+
+If only the left bound is positive, put $W=1/w$. Its version of (9) has no truncation at the upper height because $\beta W\le q$. Use the fraction $(1+W)/[2\lambda(1+\beta W/q)]\le1$ of the two arms' credit. With the variables reflected, the credit is at least
+\[
+ \frac{1+W}{2}\left[\beta-q p_x/V-
+ \frac{q/2+\beta W+\beta^2 W^2/q}{Wz(1+\beta W/q)}\right].
+\]
+The quotient in the last term excluding $Wz$ is at most $q/2+\beta W<1$. This cancels the $p_x$ term and leaves a nonpositive coefficient of $1/z$. Thus the cost is at most $(k-\beta)(1+W)/2+0.12(c-1)$, within (7) as $k-\beta<\BB$ and $0.88>2.38k$.
+
+\nextpart{Two positive bounds}{15. Paying both distances}
+Put $h=h_x+h_y=2-p_0-L$, $D_0=1-k+\beta$. After paying length $(k-\beta)L$ the budget is at least $D_0(c-1)+(b-2.38c)/z$ since $\BB>2(k-\beta)$. Adding (8) and its reflection, the remaining length is at most
+\[
+ 2\beta-\nu p_0-D_0h-H_* .
+\]
+If $p_0\ge2\beta/\nu=1/3$, use Section 14 to pay the distances from $D_0 h$, with possible cost $0.12(c-1)$. This fits since $b>2.38$ and $D_0-0.12>2.38k$.
+
+Otherwise $U,V>(1-k)2/3$ by positivity, $L>(1-k)5/3$, $w<2.24$ and $c<1.35$. Neither arm is truncated at the upper height in (9) or its reflection. Put $P=p_x-p_y$, $Q=h_x-h_y$, $m=\lambda(q-\beta)$. The two credits together are at least
+\[
+ 2\beta-G_0\left[q p_0-mP(P+Q)/L\right]
+ -\lambda(qc+2\beta+2\beta^2 c/q)/z .
+\]
+Indeed the constant is at least $2\lambda\beta(1+\beta c/q)\ge2\beta$. The loss from the anchor equals $\lambda[q(p_y/U+p_x/V)+\beta(p_y/V+p_x/U)]$, giving the bracket because $V-U=P+Q$.
+
+Write $D_h=\eta[h_x/(1-p_x)+h_y/(1-p_y)]$. We claim
+\[
+ D_h\le (1-k)G_0 h +mP(P+Q)/(2UV).
+\]
+To see it, subtract $\eta G_0 h$ from $D_h$. This gives
+\[
+ \frac{\eta PQ}{2(1-p_x)(1-p_y)}
+ -\frac{\eta h}{2}\left[\frac{h_x}{U(1-p_x)}+\frac{h_y}{V(1-p_y)}\right].
+\]
+The bracket is at least $h/\max(U,V)$. Put $e=\eta UV/[(1-p_x)(1-p_y)]\in[0,m]$. Completing the square gives $ePQ-mP(P+Q)\le mQ^2/4\le mh^2/4$. Now $m<4\eta\min(U,V)$ and $\eta<1-k$, proving the claim.
+
+Finally $2\beta(1-1/G_0)=2\beta(c-1+p_0+h)/(1+c)$. Hence after the credits, distances and $-H_*$ the cost is at most
+\[
+ (2\beta/L)(c-1)+[\lambda(qc+2\beta+2\beta^2c/q)-1-c]/z
+ \le0.48(c-1)+(0.65c-1)/z .
+\]
+This fits if $w\le1.5$ since $c\le13/12$ and $3.03c<b+1$. Otherwise $(D_0-0.48)z>2$ and $3.03c-2(c-1)<b+1$. This proves (2).
+
+\nextpart{Exiting steps}{16. Reduction to polynomials}
+In the first test of Section 7, the maximum of $D_X(s)-P_X(s)$ occurs at $s=0$ or $s=\beta X$. Beyond $\beta X$ it is nonincreasing. While $D_X$ is positive the difference is convex, since $D_X''=1/(2k)>1/q$ and $P_X''\le1/q$ on smooth pieces. Where $D_X=0$ we can discard the nonpositive difference. More explicitly one can restrict to $s\le\min(\beta X,kX-1/X)$, where convexity holds including the join in $P_X$. For $1/\sqrt k\le X\le T$ the second endpoint contributes zero since $(k-\beta)T^2<1$. For $1/\sqrt k\le X\le\sqrt R$ the first difference is also nonpositive by
+\[
+ \beta X^2\le q,\qquad
+ (k-1/X^2)^2/(4k)\le\lambda\beta^2/(2q).
+\]
+Check these at the upper endpoint.
+Put $t=\sqrt R/x$, $a=X/\sqrt R$, $u=a-1$, $D=t-1$. Then $1\le t\le\sqrt{R/k}<4$, $a\ge1$. The integral is
+\[
+ I(t)=b\log t-\tfrac14(R-\kappa-R/t^2+\kappa t^2).
+\]
+For a parameter $C_*$ write $F(t)=4Rt^2 I(t)-2D^2(R^2-t)-2C_*D^3$. At one the value and the first two derivatives vanish. Four differentiations give $F^{(4)}(t)=-4(R^2+1)/t^2-24<0$. Thus
+\[
+ F(1+D)/D^3=\tfrac12\int_0^1(1-v)^2F'''(1+Dv)\,dv
+\]
+is decreasing. On any interval starting at or above one, choose $C_*$ so $F$ is nonnegative at the upper endpoint. Substituting in the budget formula yields
+\[
+ 2t^2X^2\E\ge C_*D^3a^2+t[-D^2u+(R^2-t^2+t-1)u^2+R^2u^3]=:L .
+\]
+
+\nextpart{Finite tests}{17. Reproducible coefficient checks}
+Write $Y=Ra^2$, $G=(kY-1)^2/(4k)$, $W=Ra+t$. We check that $L$ is at least each listed target on the indicated domain.
+
+\begin{center}
+\small
+\begin{tabular}{cll}
+\toprule
+Test & Interval of $a$ & Target \\
+\midrule
+0 & $[1,1.438]$ & $0$\\
+1 & $[1,1.02]$ & $2t^2[G-\lambda\beta^2Y^2/(2q)]$\\
+2 & $[1.02,1.438]$ & $2t^2[G-\lambda(\beta Y-q/2)]$\\
+4 & $[1,1.438]$ & $2t^2(G-0.35)-2\eta Rta(ta-1)$ for $t\le1.26$\\
+5 & $[1.437,\infty)$ & $Wt(kY-1)-kW^2/2+2t^2[(0.012-\lambda\beta)Y+\lambda q/2]$\\
+6 & $[1.437,2.283]$ & $2t^2Y\cdot0.12$\\
+7 & $[2.282,\infty)$ & $2t^2Y\cdot0.48$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Test 0 gives nonnegativity. In test 1 use $\beta Y\le q$. In test 2 the tangent $\lambda(\beta Y-q/2)$ underestimates the credit times $Y$ even before saturation. Test 4 covers $t\le\sqrt{Rk}<1.26$. Test 5 uses $XH=Ra/t+1$. These are precisely the comparisons required by Section 7.
+
+Split $t$ at tenths from 1 to 4, except in test 5 where we use intervals of length $0.02$. Clip at 1.26 for test 4. At the right endpoint $T'$ of the original interval use
+\[
+ C_*=\left\lfloor10^5(2R{T'}^2 I(T')-({T'}-1)^2(R^2-T'))/({T'}-1)^3\right\rfloor/10^5,
+\]
+replacing the logarithm by its lower enclosure in Section 18. Split finite $a$ intervals from the left in steps of $0.05$, shortening the final cell. Use Bernstein coefficients on each cell. For tests 5 and 7 use ordinary powers of $a$ less its left endpoint, and Bernstein coefficients in $t$.
+\nextpart{Verification}{18. Arithmetic, limits and sources}
+For test 0 with $1\le t\le1.5$ we can simply use $C_*\ge1$. Then $D^2u\le(D^3+Du^2)/2$ and $R^2-t^2+t-1>1$, so $L\ge0$. Run \textbf{python3 armscheck.py} using the standard library. The program checks the remaining finite tests in exact fractions. Each polynomial has degrees at most $(3,4)$. Map each finite interval affinely from $[0,1]$ and recover power coefficients by interpolation at $0,\ldots,n$ in each coordinate of degree $n$. For the Bernstein conversion replace coefficients $a_j$ by $\sum_{j\le i} a_j\binom ij/\binom nj$, by the binomial theorem. All resulting coefficients are nonnegative, proving the inequalities since the basis functions are nonnegative.
+
+For $v=(T-1)/(T+1)$ use
+\[
+ 2\sum_{i=0}^{40}\frac{v^{2i+1}}{2i+1}
+ \le\log T\le
+ 2\sum_{i=0}^{40}\frac{v^{2i+1}}{2i+1}+\frac{2v^{83}}{83(1-v^2)} .
+\]
+With $T=R$ this gives
+\[
+ 1.5686159179<\log R<1.5686159180,\qquad
+ 0.128075694<\BB<0.128075695.
+\]
+The ratio in the theorem lies between $0.41368070$ and $0.41368071$. The companion program \textbf{armscheck.py} checks the numerical estimates and the polynomial inequalities. It does not formally certify the geometric reasoning or calculus.
+
+\textbf{Nongeneric inputs.} Approximate the points by configurations in general position with the origin fixed. Extract a convergent subsequence of the lists of upper right corners of the chosen rectangles. A point strictly inside a limiting rectangle or a pair of overlapping interiors would persist under small perturbations. This gives an admissible packing in the limit, with area bounded below by continuity. No choice of tie-breaking in the algorithm is needed for the existence statement.
+
+\textbf{Scope.} This is an estimate for the original tile selection rule on generic inputs, with the limiting existence assertion for arbitrary finite sets. It does not settle the half-area question.
+
+\vspace{10pt}
+\parthead{Conclusion}{References}
+[1] C. Damerius, D. Kaaser, P. Kling and F. Schneider.
+\href{https://doi.org/10.4230/LIPIcs.ICALP.2021.61}{\textbf{On Greedily Packing Anchored Rectangles}}.
+ICALP 2021, LIPIcs 198, Article 61.
+
+[2] A. Kulkarni, with OpenAI ChatGPT and Codex.
+\href{https://github.com/anandkulkarni/math/tree/8a93668433f6ac32ba7c85bd57edb9a1fd82e760/AnchoredRectangles}{\textbf{Lower-left anchored rectangles}}.
+Research notes, 18 December 2026. The present draft includes the reductions it uses from these notes.
+\end{document}
