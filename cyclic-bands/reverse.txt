@@ -1,0 +1,4 @@
+Vertices per graph: 249284   closed chain neighborhoods: 148 148
+High and low ideal types: 6561 15625
+Mixed ideal pairs: {'adjacent': 4188267392, 'common lower ideal': 1049171968, 'common upper ideal': 112131328}
+Checks passed.

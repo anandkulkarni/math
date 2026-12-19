@@ -1,0 +1,197 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,left=1.05in,right=1.05in,top=.93in,bottom=.96in,headheight=14pt,headsep=16pt,footskip=27pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,xcolor}
+\definecolor{ink}{HTML}{122F48}
+\definecolor{teal}{HTML}{007970}
+\definecolor{muted}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Cyclic bands and the diameters of order and chain polytopes}]{hyperref}
+\makeatletter
+\def\@oddhead{\normalfont\footnotesize\color{muted}CYCLIC BANDS\hfill ORDER AND CHAIN POLYTOPES\quad\textbf{\thepage}}
+\let\@evenhead\@oddhead
+\def\@oddfoot{}\let\@evenfoot\@oddfoot
+\makeatother
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\renewcommand{\baselinestretch}{1.135}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\sect}[1]{\par\addvspace{7pt}{\color{ink}\rmfamily\Large\bfseries #1\par}\nobreak\vspace{1pt}}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1}\enspace}
+\newcommand{\capline}[1]{\par\vspace{-3pt}{\small\color{muted}#1\par}}
+\newcommand{\OD}{D_{\mathcal O}}
+\newcommand{\CD}{D_{\mathcal C}}
+\newcommand{\RR}{R_k}
+\newcommand{\diff}{\mathbin{\triangle}}
+\newcommand{\e}{\varnothing}
+\newcommand{\qed}{\hfill\(\square\)}
+\newcommand{\G}{\hyperlink{goel}{[G]}}
+
+\DeclareMathSizes{10}{10}{8}{6}\begin{document}\small
+\thispagestyle{empty}
+{\rmfamily\small\bfseries\color{teal}RESEARCH NOTE\hfill 19 DECEMBER 2026}\par
+\vspace{3pt}
+{\rmfamily\fontsize{22}{25}\selectfont\bfseries\color{ink}Cyclic bands and the diameters\\of order and chain polytopes\par}
+\vspace{3pt}
+Let $\OD(P)$ and $\CD(P)$ be the graph diameters of Stanley's order and chain polytopes of a finite poset $P$. Goel \G, pp.~2--3, asks whether $\OD/\CD$ can exceed $3/2$ for connected posets. \textbf{It can.} Closing a band of eight columns into a cycle gives diameters $8$ and $5$. More generally, we can compute both diameters for every cycle of at least three columns.
+
+\sect{1\quad A cyclic band}
+For $k\ge3$, take $k$ points in each of three rows $A,B,C$. Subscripts run from $1$ to $k$ modulo $k$. Define $\RR$ by the covers
+\[
+             a_i<b_i<c_i\quad\mathrm{and}\quad a_i<b_{i+1}<c_i.
+\]
+The $i$th column is $\{a_i,b_i,c_i\}$. This is Goel's straight band $B_k$ with two more covers, $a_k<b_1<c_k$. Its Hasse diagram is connected.
+\par\noindent\includegraphics[width=\linewidth]{cycle.pdf}
+\capline{\textbf{Figure 1.} The 24 points of $R_8$. Both outlined circles represent the same point $b_1$.}
+
+\lead{Theorem 1.}For $k\ge3$ the exact diameters are
+\[
+ \OD(\RR)=2\lfloor k/2\rfloor+[k=3],\qquad
+ \CD(\RR)=\max\left\{\lceil k/2\rceil+1,\ \left\lfloor\frac{2k+1}{3}\right\rfloor\right\}.
+\]
+Here $[k=3]$ is one for $k=3$ and zero otherwise. For $k\ge6$ the second term in the maximum suffices. If $k=6j+2$ and $j\ge1$, the ratio is $(6j+2)/(4j+1)>3/2$. The largest ratio in this family is $8/5$, attained only at $k=8$. Indeed, for $k>8$ the ratio is at most $3k/(2k-1)<8/5$, and the smaller cases are below.
+\begin{center}
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}
+\toprule
+$k$&3&4&5&6&7&\textbf{8}&9&10&11&12\\
+\midrule
+$\OD(R_k)$&3&4&4&6&6&\textbf{8}&8&10&10&12\\
+$\CD(R_k)$&3&3&4&4&5&\textbf{5}&6&7&7&8\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\lead{Scope.}This raises the lower bound in Question 14.2 of \G. The supremum over all connected posets remains undetermined. Sections 4 and 5 give smaller examples for the two separate minimality questions on p.~3 of \G.
+
+\newpage
+\sect{2\quad The order diameter}
+\lead{Graph rules.}Use ideals as the vertices of the order polytope and antichains as the vertices of the chain polytope. An ideal is closed downward. An antichain consists of pairwise incomparable points. Connectivity refers to the induced graph with an edge between every pair of distinct comparable points. Two distinct ideals are adjacent precisely when nested with connected difference. Two distinct antichains are adjacent precisely when their symmetric difference is connected. In either graph, exchanging one component at a time bounds distance by the number of components of the symmetric difference \G, Theorem 2.1 and Proposition 2.2.
+
+\lead{The lower bound.}An edge between ideals changes a connected, order-convex set $D$. Every comparison in $D$ can be refined to a saturated chain inside $D$. Thus the Hasse diagram on $D$ is connected. Project a walk in this diagram onto the middle row. Each pair of successive middle points on the walk shares a lower or upper neighbor, so their indices differ by at most one modulo $k$. Consequently the middle indices of $D$ form a cyclic interval, possibly empty or full.
+
+Give $b_1,\ldots,b_{2\lfloor k/2\rfloor}$ alternating weights $+1,-1,\ldots,+1,-1$ and every other point weight zero. On every cyclic interval the sum has absolute value at most one. Thus the weight of an ideal changes by at most one per move. Let $I_+$ and $I_-$ each contain all of $A$ and, respectively, the positive and negative middle points. Both are ideals, so\[
+ d_{\mathcal O}(I_+,I_-)\ \ge\ \big|w(I_+)-w(I_-)\big|=2\lfloor k/2\rfloor.
+\]
+
+\lead{When can the width bound be tight?}Each column is a chain, so a symmetric difference has at most $k$ components. This settles even $k$. For odd $k$ we need only examine differences with $k$ components. Every choice of one point per component is then an antichain meeting every column. Such an antichain must be one whole row. Indeed, an $a_i$ forces $a_{i+1}$, and a $c_i$ forces $c_{i+1}$. Otherwise the antichain is $B$. Varying a representative now shows that each component is a singleton.
+
+If the difference is $A$, neither ideal can contain a middle or upper point. Such a point would belong to both ideals and force a common minimum. Both ideals are adjacent to the full ideal, since their complements contain the connected set $B\cup C$ and every remaining minimum touches it. The case $C$ is dual.
+
+\lead{A middle-row difference.}Write the two ideals as $I=A\cup B_S$ and $J=A\cup B_{S^c}$, where $B_S=\{b_i:i\in S\}$. Take $s=|S|\le(k-1)/2$. The route through the full ideal and then the empty ideal costs at most $2\max(1,s)+1$. Indeed, the complement of $I$ and the ideal $J$ each have $\max(1,s)$ components. In each case one has a cycle alternating between two rows, with $s$ middle points removed.
+
+For odd $k\ge5$ this suffices unless $k=2s+1$. Then $s\ge2$. Some two consecutive indices of $S$ around the circle have at most one intervening index, since the $s$ gaps contain $s+1$ indices in total. The corresponding component $F$ of $R_k\setminus I$ contains at most one middle point. Add the other $s-1$ components to $I$. The resulting ideal $R_k\setminus F$ is connected, since all of $A$ and all but at most one middle point remain, and every retained top touches this connected set. Pass to $\e$ in one step and build $J$ in $s$ steps. This costs $2s=k-1$.
+
+\lead{The triangle.}For $k=3$, the ideals $A$ and $A\cup B$ have no common neighbor. A two-step walk through an intermediate ideal between them could change only one middle point at each step. A common neighbor below $A$ would omit one minimum, which touches only two of the three middle points. A neighbor above $A\cup B$ fails dually. The width bound is therefore sharp.\qed
+\newpage
+\sect{3\quad The chain diameter}
+\lead{Upper bound.}Goel's split lemma \G, Lemma 5.3, reduces the diameter to distances between disjoint sets $X,Y$ whose union $U$ is an antichain. If $U$ misses a column, delete that column. The induced poset is $B_{k-1}$, and any antichain walk there is valid in $R_k$. By \G, Theorem 1.3, the distance is at most
+\[
+              \left\lfloor 2(k-1)/3\right\rfloor+1
+                    =\left\lfloor(2k+1)/3\right\rfloor .
+\]
+If no column is missing then $U$ is a whole row. For $U=A$, go via $H=\{c_2,c_4,\ldots,c_{2\lfloor k/2\rfloor}\}$. In the straight band, every minimum touches a helper in $H$. Each consecutive pair of helpers shares the minimum halfway between them. This minimum lies in exactly one of $X,Y$, so it merges the two helpers' components on that side. These links form a path on the helpers with $|H|-1$ edges. Thus $X\cup H$ and $H\cup Y$ have at most $2|H|-(|H|-1)$ components in total, also after closing the band. Exchanging components costs at most $\lfloor k/2\rfloor+1$ moves. Use duality for $C$.
+
+For $U=B$ and $k$ even, the construction in the proof of \G, Proposition 5.15 (case $i=k$, $j=0$), gives a walk of length at most $k/2+1$ in $B_k$ using neither $a_k$ nor $c_k$. In detail, it walks on the first $k-1$ columns and attaches $b_k$ at a visit to an outer point of column $k-1$. Every comparison added upon closing the band involves $a_k$ or $c_k$, so the walk survives. For odd $k$, remove $b_k$ first if it belongs to $X$, or add it last if it belongs to $Y$, and use the straight band on $k-1$ columns. This costs at most $(k-1)/2+2$.
+
+\lead{Lower bound by unrolling.}For a set of indices $T$ on a line, let $r(T)$ count its runs of consecutive indices and $s(T)$ count the runs of length at least two. Goel's Theorem 6.1 gives, in the straight band,
+\[
+               2d_{\mathcal C(B_N)}(\e,B_T)\ \ge\ |T|+r(T)+s(T).
+\]
+Put $m=\lfloor k/3\rfloor$. Choose $T$ in one period with $m$ runs of lengths $2+(k-3m),2,\ldots,2$, each followed by a single blank. Let $d$ be the distance in the ring from $\e$ to $B_T$.
+
+In each state of a shortest walk, place $t$ copies of its column word end to end on the straight band $B_{tk}$. Each new state is an antichain because the joins reproduce cyclic boundaries. A connected difference in the ring becomes at most $t+1$ components. To see this, collapse each occupied column of the difference to a vertex and keep a link across each boundary crossed by a comparison in the difference. The result is a connected subgraph of a cycle. If it is a cycle, the repeated difference stays connected. Otherwise its path, possibly one vertex, repeats in consecutive copies, with at most two truncated copies at the ends and at most $t-1$ intact copies if both ends are truncated. Each piece is connected because columns are cliques.
+
+Exchanging the components one at a time gives a walk of length at most $(t+1)d$. Its target has $t(k-m)$ points in $tm$ runs, all long. Thus $2(t+1)d\ge t(k+m)$ for every $t$, whence
+\[
+             d\ \ge\ \lceil(k+m)/2\rceil=\lfloor(2k+1)/3\rfloor .
+\]
+This suffices except at $k=3,5$. In those cases start at $\e$ and aim for the whole middle row. The first step gives a singleton. After two steps at most three consecutive columns have been visited, since the new points must all touch that singleton or just one point was added. For $k=3$ after one step, or $k=5$ after two, two consecutive columns $i,i+1$ remain unvisited. In a proposed final step $b_{i+1}$ would be isolated in the difference, since its only neighbors are in those two columns. The difference includes $b_i$ as well. This rules out the shortcut.\qed
+
+\newpage
+\sect{4\quad A 17-element example with diameters 7 and 5}
+Goel asks whether the 21-element band $B_7$ is a smallest connected poset whose diameters differ by at least two. Delete $a_7,c_7,c_3,a_4$ from $B_7$, retaining the induced order. Equivalently, take the seven middle points, put $a_i$ below $b_i,b_{i+1}$ for $i=1,2,3,5,6$, and put $c_i$ above $b_i,b_{i+1}$ for $i=1,2,4,5,6$. Call the result $Q$.
+
+\par\noindent\includegraphics[width=\linewidth]{trim.pdf}
+\capline{\textbf{Figure 2.} The only comparison between the two halves of $Q$ after omitting $b_4$ is $a_3<c_4$.}
+
+\lead{Proposition 2.}The poset $Q$ is connected and $(\OD(Q),\CD(Q))=(7,5)$.
+
+\lead{Lower bounds.}The diagram gives connectivity. The middle indices of a connected convex difference now form an ordinary interval. As in \G, Theorem 4.2, alternating weights on all seven middle points give order diameter at least seven. The seven column chains give the upper bound. For the chain graph, a walk in $Q$ remains a walk in $B_7$. Take $T=\{1,3,4,5,7\}$ in Goel's Theorem 6.1. The numerator is $5+3+1=9$, so $\e$ and $B_T$ are at distance at least five.
+
+\lead{The two halves.}By the split lemma it suffices to treat a split $(X,Y)$ of an antichain $U$. If $|U|\le5$, toggle each element separately. Assume $|U|\ge6$. The left half has middle points $b_1,b_2,b_3$ and outer points $a_1,a_2,a_3,c_1,c_2$. The right half is its reflected dual under $b_i\mapsto b_{8-i}$, $a_i\mapsto c_{7-i}$, $c_i\mapsto a_{7-i}$. Each half has width three.
+
+Any split of three points on the left has a three-step walk visiting $a_3$. If $a_3$ belongs to the split, exchange the three points individually. Otherwise $b_3$ is forced, then $b_2$, then $b_1$. Here are all cases up to reversal. A subscript lists indices and juxtaposition denotes union. Each successive symmetric difference is connected by Figure 2.
+\begin{center}
+\renewcommand{\arraystretch}{1.09}
+\begin{tabular*}{.85\linewidth}{@{\extracolsep{\fill}}cccc@{}}
+\toprule
+Start & Step 1 & Step 2 & Finish\\\midrule
+$\e$ & $C_2$ & $A_{123}$ & $B_{123}$\\
+$B_2$ & $C_{12}$ & $A_{23}B_1$ & $B_{13}$\\
+$B_3$ & $A_{23}$ & $C_{12}$ & $B_{12}$\\
+$B_{23}$ & $A_{123}$ & $C_2B_1$ & $B_1$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\lead{Saving a step.}Suppose each half has three points. At most one of $a_3,c_4$ belongs to $U$. If one belongs to $X$, put its half first. If one belongs to $Y$, put its half second. Otherwise either order works. Run the first walk up to the last departure of its marked point ($a_3$ or $c_4$) and the second up to the first arrival of the other marked point. Perform these two moves together, then finish both walks. The sole cross-comparison joins the differences and never spoils a state. This costs five moves.
+
+If $b_4\in U$, neither marked point is in $U$. When only one half has three points, use its walk and toggle the other two points individually. In either case, include $b_4$ without an extra step. Keep it initially until the first arrival of a marked point, or insert it on the last departure for a final $b_4$. Those are its only neighbors, so each modified difference remains connected.\qed
+
+\newpage
+\sect{5\quad A 49-element example in the reverse direction}
+Goel also asks whether the 53-element poset $P_4$ is smallest with chain diameter exceeding order diameter by two. We retain its two sets of four targets, but can dispense with four of the lower connectors.
+
+\lead{Construction.}Use a fresh copy of the notation $A=\{a_1,\ldots,a_4\}$ and $B=\{b_1,\ldots,b_4\}$. For each unordered pair $\{i,j\}$ introduce minima $m^A_{ij},m^B_{ij}$, each below the two indicated targets on its side and below a point $h$. For $u=a_i$ or $b_i$ with $i=3,4$, put a lower connector $y_u$ above all three incident minima and below $u,h$. Write $L$ for the minima and these four connectors. For every target $u$ put $w_u$ above both $u$ and $h$. Finally, put $t_{ij}$ above $w_{a_i}$ and $w_{b_j}$ for every ordered pair $(i,j)$. Take the transitive closure. There are $8+12+1+4+8+16=49$ points. The resulting poset $P$ is the induced subposet of \G, Definition 9.1 for $n=4$, obtained by deleting $y_1,y_2,x_1,x_2$ in that paper's notation. All points other than targets are comparable to $h$ or equal to it. Every target has neighbors on both sides of $h$, so $P$ is connected.
+
+\lead{Proposition 3.}We have $(\OD(P),\CD(P))=(2,4)$.
+
+\lead{Proof.}Any ideal containing $h$ is connected, since it contains $L$ and each included target touches an incident minimum. Dually, the complement of any ideal omitting $h$ is connected, using the $w_u$. Two ideals of the same kind can therefore go via $\e$ or $P$ in at most two steps.
+
+Take ideals $I,J$ with $h\in I\setminus J$. We have $L\subset I$, $J\subseteq L\cup A\cup B$. In $I\setminus J$ all points outside the component of $h$ are isolated targets. Let $\Delta$ consist of these targets together with $J\setminus I$. For every $u\in\Delta$, all points below $u$ lie in $J$ and $w_u\notin I$. For $u\in J\setminus I$ this follows by downward closure. For an isolated $u$, any missing lower point or included upper connector would join $u$ to $h$ in $I\setminus J$. If $\Delta$ is empty, the ideals are adjacent.
+
+If $\Delta$ meets both sides, the missing $w_u$ on opposite sides are linked through their common top in $P\setminus I$. Thus one component of $P\setminus I$ contains all missing $w_u$ and all missing targets. Add this component to $I$ to form an ideal $K$ containing $J$. Every target in $K\setminus J$ connects to $h$ through its $w_u$, hence $I,K,J$ is a walk.
+
+Otherwise suppose $\e\ne\Delta\subseteq A$, the other case being symmetric. We need a component $F$ of $J$ containing $J\setminus I$ and touching all isolated targets of $I\setminus J$. If some $u\in\Delta$ belongs to $J$ or has a retained $y_u$, take the component containing $u$ or $y_u$ in $J$. It contains all three minima incident with $u$, which together touch every target on this side. Otherwise $\Delta\subseteq\{a_1,a_2\}$ consists only of isolated targets, so use the component containing $m^A_{12}$.
+
+Now $K=J\setminus F$ is an ideal contained in $I$. In $I\setminus K$, each formerly isolated target connects through $F$ to $h$, as does any target in $I\cap F$ via its incident minima. Since $J\setminus K=F$ is connected, $I,K,J$ is a walk. Incomparable singleton ideals give the matching lower bound of two.
+
+The two sets of targets $A,B$ are at chain distance four in $P_4$ by \G, Theorem 11.5. Deleting points cannot shorten that distance between retained antichains. Theorem 1.5 of \G\ gives $\CD(P)\le4$ from $\OD(P)=2$, proving equality.\qed
+
+\lead{Why two deletions per side?}If a target has lost its lower connector, the argument can still use pair minima. Any two targets on the same side share one. The proof above uses exactly this property when no surviving connector is available. It gives no minimality claim for either reduced example.
+
+\newpage
+\sect{6\quad Finite checks and sources}
+\lead{A direct check for the eight-column middle row.}Here is a short alternative to the even middle-row construction used in Section 3 when $k=8$. Each row below gives a five-move walk. As in Section 4, letters name rows and digits specify indices. The first and last states in each row partition six middle points. The remaining two middle points can be assigned independently to either end.
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccccc@{}}
+\toprule
+Start & Step 1 & Step 2 & Step 3 & Step 4 & Finish\\\midrule
+$\e$&$A_7$&$A_{57}$&$A_{357}$&$C_{2345678}$&$B_{345678}$\\
+$B_{15}$&$B_{15}A_6$&$B_1C_{4567}$&$B_6A_{13478}$&$B_{468}C_{12}$&$B_{2468}$\\
+$B_{125}$&$B_5A_{128}$&$A_{12458}$&$C_{23478}$&$B_8C_{234}$&$B_{348}$\\
+$B_{123}$&$A_{1238}$&$C_{134}$&$A_{245}$&$C_{3456}$&$B_{456}$\\
+$B_{13}$&$B_3A_{18}$&$C_{2378}$&$A_{12467}$&$B_{27}C_{345}$&$B_{2457}$\\
+$B_{1245}$&$B_{12}C_{345}$&$A_{1248}$&$C_{2378}$&$B_8C_{23}$&$B_{38}$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Each omitted middle point has a neighbor in an intermediate state. For an initial point, keep it up to but excluding the first state with a neighbor. For a final point, add it just after the last state with a neighbor. Each changed difference stays connected, as in \G, Lemma 5.5. Accounting for cyclic shifts, reflection and reversal, these choices cover all 18 classes of splits. The accompanying script checks the walks and coverage of all 256 assignments.
+
+\lead{Independent enumeration.}The Python program generates antichains from the cover relations and forms ideals by downward closure. It computes every edge using the graph rules of Section 2, then grows closed balls from every vertex. The entries in the middle columns are counts for each of the two graphs separately.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{.91\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Poset & Vertices & Edges & $\OD$ & $\CD$\\\midrule
+$Q$ (17 points)&972&13,698&7&5\\
+$R_8$ (24 points)&6,562&368,153&8&5\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For $P$ (49 points), a separate program enumerated 249,284 antichains. The closed neighborhoods of $A,B$ contain 148 vertices each. No vertex of one equals or is adjacent to a vertex of the other. The program also checked the ideal cases in Section 5 by grouping ideals according to the relevant incidences.
+
+\lead{Verification boundary.}Lean 4.19.0 checked the two rows of the table by native evaluation of a separate implementation, which trusts the compiler. A second Lean file proves the arithmetic deduction from the repeated-walk inequalities and the maximum-ratio calculation for $k\ge6$. The graph encoding, the general combinatorial proof, and the 49-point argument have not been formally proved in Lean.
+
+\lead{Source.}\hypertarget{goel}{[G]} Dave Goel, \emph{The Lee (2026) conjecture on the diameters of order and chain polytopes fails in both directions, and other miscellanea}, \href{https://hexagonmath.org/pdf/2611.00525v2}{Hexagon 2611.00525v2}, manuscript dated November 24, 2026. The original questions are on pp.~2--3 and 31. All numbered results cited above refer to that version.
+
+{\color{muted}\footnotesize Research draft generated with OpenAI ChatGPT for Anand Kulkarni. No peer review or priority claim.\par}
+\end{document}

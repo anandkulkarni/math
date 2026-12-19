@@ -1,0 +1,4 @@
+'Bands.strip_order' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Bands.strip_chain' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Bands.ring_order' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Bands.ring_chain' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]

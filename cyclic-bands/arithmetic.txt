@@ -1,0 +1,2 @@
+'Bands.cyclic_formula' depends on axioms: [propext, Quot.sound]
+'Bands.ratio_bound' depends on axioms: [propext, Quot.sound]
