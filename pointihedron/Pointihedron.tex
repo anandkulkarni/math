@@ -1,0 +1,612 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\definecolor{ink}{HTML}{18314A}
+\definecolor{teal}{HTML}{006663}
+\makeatletter
+\def\@oddhead{\footnotesize\color{teal}DISCRETE GEOMETRY\hfil\color{ink}Polygon flip distance}
+\makeatother
+\linespread{1.025}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=ink,citecolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\fan}{\mathcal F}
+\title{A single interior point gives unbounded shortcuts\\in polygon flip distance}
+\author{OpenAI ChatGPT\\[3pt]\small Research session initiated by Anand Kulkarni}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Can a shortest flip path between triangulations of a convex polygon
+benefit from inserting a fixed interior point and later deleting it?
+We show that it can. For every strictly convex $N$-gon, $N\ge348$,
+some choice of the point gives a strict shortcut. The additive saving
+can be $\Omega(\sqrt N)$. In the first example the ordinary flip
+distance is exactly $382$, while a single excursion takes $381$ moves.
+We prove in the appendix that $381$ is also optimal.
+This disproves Conjecture~5.6 of the preprint of Parlier and Pournin.
+The argument is combinatorial and requires no computer search.
+\end{abstract}
+
+\section{The two distances}
+
+Fix a strictly convex polygon $P$ and a point $p$ in its interior
+lying on no line through two vertices. Write $d$ for ordinary flip
+distance between triangulations of $P$. Write $D_p$ for distance
+in the pointihedron graph of \cite[Section~2.3]{PP}. Besides exchanging
+the diagonals of a convex quadrilateral, one may insert $p$ by joining
+it to the vertices of its containing triangle, or reverse this operation.
+Each move costs one. Our endpoints always omit $p$.
+
+Parlier and Pournin proved strong convexity for certain placements
+of $p$ and asked whether every shortest path between ordinary
+triangulations stays ordinary \cite[Conjecture~5.6]{PP}. The following
+theorem gives pairs for which every shortest path leaves the ordinary
+graph. This differs from asking whether a specified arc can be kept
+when the puncture is compulsory throughout, as in \cite{PW}.
+
+\begin{theorem}\label{thm:main}
+Let $m\ge12$ and $L\ge3m-9$ be integers. Put $n=m(L+2)$ and
+$M=m(L+1)$. For every strictly convex $n$-gon there are ordinary
+triangulations $U,V$ and a nonempty open set of choices of $p$ with
+\[
+  D_p(U,V)\le M+4m-3,\qquad d(U,V)=M+5m-14.
+\]
+The first bound uses only one insertion and one deletion.
+Under the placement condition of Appendix~\ref{sec:exact} it is an equality.
+\end{theorem}
+
+\begin{corollary}
+Every strictly convex $N$-gon with $N\ge348$ admits such a pair
+with a strict shortcut. As $N$ grows the saving can be at least
+a positive constant times $\sqrt N$.
+\end{corollary}
+\begin{proof}
+Take the largest $m$ with $m(3m-7)\le N$, set $L=3m-9$ and use
+$n=m(3m-7)$ consecutive vertices. Extend both endpoint triangulations
+by the same triangulation of the remaining cap, if any.
+Both walks extend. Contracting the extra vertices onto an endpoint
+of the cap projects ordinary walks back without increasing length,
+as explained below. Avoid the finitely many extra lines when choosing
+$p$. The saving is at least $m-11$.
+\end{proof}
+
+The idea is to arrange a sequence of changes to large fans. Short
+ordinary paths must make these changes in order. A projection turns
+them into forced visits to successive ears of a smaller polygon.
+In contrast, a punctured path can release each fan by removing just
+one spoke.
+
+\section{Visiting ears in order}
+
+Label a convex $m$-gon cyclically from $1$ through $m$.
+A fan at $i$ has every diagonal incident to $i$. An ear at $i$
+has no diagonal incident to $i$, or equivalently contains the segment
+between its two neighbors.
+
+\begin{lemma}\label{lem:ears}
+The minimum length of a flip walk from the fan at $1$ to the fan
+at $m$ that visits ears $1,2,\ldots,m$ in that order is $5(m-3)$.
+Other ear visits are allowed.
+\end{lemma}
+\begin{proof}
+Fix the specified visits. It takes at least $m-3$ flips to lose
+the diagonals of the initial fan before the first visit, and at
+least $m-3$ after the last to acquire those of the final fan.
+
+Between visits $i$ and $i+1$ color vertices $1,\ldots,i$ red
+and the rest blue. Count red endpoints of diagonals with multiplicity.
+This count starts at zero at the first visit and ends at $2(m-3)$
+at the last. Moving the color boundary at a visit changes nothing
+because the vertex being recolored is an ear. A flip increases the
+count by at most one, since a blue-blue diagonal cannot cross a
+red-red diagonal.
+
+For $2\le i\le m-2$, the triangle at the boundary edge $(i,i+1)$
+starts the interval with third vertex $i-1$ and ends it with third
+vertex $i+2$. At some flip the third vertex changes from red $a$
+to blue $b$. This exchanges $(a,i+1)$ and $(i,b)$, both mixed.
+There are thus at least $m-3$ separate zero-gain steps. The middle
+walk costs at least $3(m-3)$, as required.
+
+For equality, switch to the fan at $m$ in $m-3$ moves, giving ear $1$.
+For $i=2,\ldots,m-2$ flip $(i,m)$ and immediately flip back.
+The restored fan already has ear $m-1$. Switch to the fan at $1$
+for ear $m$ and then back to the fan at $m$. This takes $5(m-3)$
+moves in all. Each fan switch adds one missing diagonal of the new
+fan at a time.
+\end{proof}
+
+\paragraph{Contraction.}
+Identifying consecutive boundary vertices projects triangulations
+to triangulations. The contracted side disappears and the other
+two sides of its unique incident triangle coalesce. These are the
+only two sides identified, since the endpoints have just one common
+neighbor. All other triangles survive in cyclic order. A flip projects
+to a flip if its four vertices remain distinct and to a stationary
+step otherwise. In particular every change of the triangle at the
+contracted side is stationary. Iterating gives the same assertions
+for any partition into cyclic intervals. A flip removing or inserting
+an edge that projects to a point or boundary side must be stationary.
+
+\paragraph{Fan transfer.}
+Consider a cap with vertices $a,c_0,\ldots,c_s,b$ in cyclic order
+and closing edge $ab$. Starting with the fan at $b$, perform
+\[
+  bc_j\longrightarrow ac_{j+1},\qquad 0\le j<s
+\]
+in order. The triangle on $ab$ advances its third vertex from $c_j$
+to $c_{j+1}$ at each step, ending with the fan at $a$.
+
+\begin{figure}[ht]
+\centering
+\small\setlength{\unitlength}{1pt}
+\begin{picture}(122,83)
+\qbezier(5,9)(9,23)(13,37)
+\qbezier(13,37)(23,47)(33,57)
+\qbezier(33,57)(47,61)(61,65)
+\qbezier(61,65)(75,61)(89,57)
+\qbezier(89,57)(99,47)(109,37)
+\qbezier(109,37)(113,23)(117,9)
+\qbezier(117,9)(61,9)(5,9)
+\put(5,9){\makebox(0,0){$\bullet$}}\put(-6,9){\makebox(0,0){$a$}}
+\put(13,37){\makebox(0,0){$\bullet$}}\put(3,42){\makebox(0,0){$c_0$}}
+\put(33,57){\makebox(0,0){$\bullet$}}\put(27,67){\makebox(0,0){$c_1$}}
+\put(61,65){\makebox(0,0){$\bullet$}}\put(61,76){\makebox(0,0){$c_2$}}
+\put(89,57){\makebox(0,0){$\bullet$}}\put(94,67){\makebox(0,0){$c_3$}}
+\put(109,37){\makebox(0,0){$\bullet$}}\put(119,42){\makebox(0,0){$c_4$}}
+\put(117,9){\makebox(0,0){$\bullet$}}\put(128,9){\makebox(0,0){$b$}}
+\qbezier(117,9)(75,33)(33,57)
+\qbezier(117,9)(89,37)(61,65)
+\qbezier(117,9)(103,33)(89,57)
+\linethickness{1.1pt}
+\qbezier(5,9)(9,23)(13,37)
+\qbezier(13,37)(65,23)(117,9)
+\end{picture}\hfill
+\begin{picture}(122,83)
+\qbezier(5,9)(9,23)(13,37)
+\qbezier(13,37)(23,47)(33,57)
+\qbezier(33,57)(47,61)(61,65)
+\qbezier(61,65)(75,61)(89,57)
+\qbezier(89,57)(99,47)(109,37)
+\qbezier(109,37)(113,23)(117,9)
+\qbezier(117,9)(61,9)(5,9)
+\put(5,9){\makebox(0,0){$\bullet$}}\put(-6,9){\makebox(0,0){$a$}}
+\put(13,37){\makebox(0,0){$\bullet$}}\put(3,42){\makebox(0,0){$c_0$}}
+\put(33,57){\makebox(0,0){$\bullet$}}\put(27,67){\makebox(0,0){$c_1$}}
+\put(61,65){\makebox(0,0){$\bullet$}}\put(61,76){\makebox(0,0){$c_2$}}
+\put(89,57){\makebox(0,0){$\bullet$}}\put(94,67){\makebox(0,0){$c_3$}}
+\put(109,37){\makebox(0,0){$\bullet$}}\put(119,42){\makebox(0,0){$c_4$}}
+\put(117,9){\makebox(0,0){$\bullet$}}\put(128,9){\makebox(0,0){$b$}}
+\qbezier(5,9)(19,33)(33,57)
+\qbezier(117,9)(103,33)(89,57)
+\linethickness{1.1pt}
+\qbezier(5,9)(33,37)(61,65)
+\qbezier(61,65)(89,37)(117,9)
+\end{picture}\hfill
+\begin{picture}(122,83)
+\qbezier(5,9)(9,23)(13,37)
+\qbezier(13,37)(23,47)(33,57)
+\qbezier(33,57)(47,61)(61,65)
+\qbezier(61,65)(75,61)(89,57)
+\qbezier(89,57)(99,47)(109,37)
+\qbezier(109,37)(113,23)(117,9)
+\qbezier(117,9)(61,9)(5,9)
+\put(5,9){\makebox(0,0){$\bullet$}}\put(-6,9){\makebox(0,0){$a$}}
+\put(13,37){\makebox(0,0){$\bullet$}}\put(3,42){\makebox(0,0){$c_0$}}
+\put(33,57){\makebox(0,0){$\bullet$}}\put(27,67){\makebox(0,0){$c_1$}}
+\put(61,65){\makebox(0,0){$\bullet$}}\put(61,76){\makebox(0,0){$c_2$}}
+\put(89,57){\makebox(0,0){$\bullet$}}\put(94,67){\makebox(0,0){$c_3$}}
+\put(109,37){\makebox(0,0){$\bullet$}}\put(119,42){\makebox(0,0){$c_4$}}
+\put(117,9){\makebox(0,0){$\bullet$}}\put(128,9){\makebox(0,0){$b$}}
+\qbezier(5,9)(19,33)(33,57)
+\qbezier(5,9)(33,37)(61,65)
+\qbezier(5,9)(47,33)(89,57)
+\linethickness{1.1pt}
+\qbezier(5,9)(57,23)(109,37)
+\qbezier(109,37)(113,23)(117,9)
+\end{picture}
+\caption{A fan transfer after zero, two and four flips. The bold
+sides meet at the current third vertex of the triangle on $ab$.}
+\end{figure}
+
+\section{The endpoints}
+
+For $i=1,\ldots,m$ take two vertices $x_i,y_i$ and a list $Z_i$
+of $L$ further vertices, all distinct. Use the cyclic order
+\[
+ \underbrace{x_m,x_1,Z_1,Z_m,y_m,y_1}_{\text{special block}},
+ \qquad
+ \underbrace{x_2,Z_2,y_2}_{\text{block 2}},\ \ldots,\
+ \underbrace{x_{m-1},Z_{m-1},y_{m-1}}_{\text{block }m-1}.
+\]
+Each list stands for its members in order. Let $q$ be the last
+vertex of $Z_1$. Put
+\[
+ a_1=x_m,\qquad a_i=y_{i-1}\ (i>1),\qquad
+ b_m=y_1,\qquad b_i=x_{i+1}\ (i<m).
+\]
+Write $\fan(v,C)$ for the set of triangles joining $v$ to consecutive
+pairs of the list $C$, concatenating lists inside the second argument.
+
+Start $U$ with the fan at $x_1$ on the polygon of $x$-vertices,
+and $V$ with the fan at $y_m$ on the polygon of $y$-vertices.
+The remaining triangles are given by
+\begin{align*}
+ U:\quad &\fan(b_i,(x_i,Z_i,y_i)) &&(1\le i<m),\\
+         &\fan(y_1,(q,Z_m,y_m)),\\[2pt]
+ V:\quad &\fan(x_m,(x_1,Z_1)),\\
+         &\fan(a_i,(x_i,Z_i,y_i)) &&(2\le i<m),\\
+         &\fan(y_{m-1},(x_m,q,Z_m,y_m)).
+\end{align*}
+In $U$ the fan at $x_2$ skips the gap from $q$ to $y_1$,
+which the fan at $y_1$ fills. In $V$ the fan at $x_m$ fills
+the gap from $x_m$ to $q$ inside the last fan. All other caps
+are disjoint ordinary fans.
+
+\section{One excursion}
+
+Starting with the polygon of $x$-vertices, remove $x_i$ and then
+insert $y_i$ for $i=1,\ldots,m$ in order. At step $i$ the neighbors
+of the site being changed are $a_i,b_i$. We include the smaller
+intermediate polygons between each removal and insertion.
+
+\paragraph{A common interior point.}
+Every intermediate polygon has a representative of every block
+except possibly one. Thus the closed boundary arc cut off by a side
+of such a polygon meets at most three blocks. Of the $m-2$ test
+vertices $x_2,\ldots,x_{m-1}$, at most three fail to be in the
+strictly inward half-plane of this side, counting endpoints as
+failures. Any three of the half-planes have a test vertex in common
+because $m-2>9$. By the planar Helly theorem their intersection
+is nonempty. It is open since the family is finite. Choose $p$
+in it off all lines through vertex pairs.
+
+\paragraph{The walk.}
+Insert $p$ in the central fan of $U$ and expand its star to all
+$x$-vertices. This costs $1+(m-3)$. Each remaining triangle of
+the fan can be absorbed when it meets the current star along a
+side. In the enlarged convex polygon that side cuts off an ear,
+so the line segment from $p$ to the new vertex crosses the side
+in its interior. We will reverse the analogous construction for $V$.
+
+At stage $i$, flip $px_i$ into $a_ib_i$. Behind this side perform
+the fan transfer with the list
+\[
+ C_i=(x_i,Z_i,y_i)\quad(i<m),\qquad C_m=(x_m,q,Z_m,y_m).
+\]
+Flip $a_ib_i$ into $py_i$. Both spoke exchanges are legal because
+$p$ lies in the smaller polygon. All transfer flips take place
+outside it. Importantly the first transfer leaves the triangle
+$x_m q y_1$. It and the fan behind $qy_1$ stay intact until the
+last transfer. After $px_m$ is flipped out these give precisely the
+additional part needed for the transfer with list $C_m$.
+
+The exterior now agrees with $V$. Completing the reverse expansion
+and deleting $p$ gives total length
+\[
+ 2(m-2)+2m+\underbrace{(m-1)(L+1)+(L+2)}_{M+1}=M+4m-3.
+\]
+
+\section{The cost without the point}
+
+Take an arbitrary ordinary walk of length $r$ from $U$ to $V$.
+During the proof the lists may be shortened. For current lengths
+$\ell_i$ set $M'=\sum_i(\ell_i+1)$. The current polygon has $M'+m$
+vertices. A consecutive pair within $Z_i$ has initial third vertex
+$b_i$ and final third vertex $a_i$ in its incident triangle.
+Call the pair a \emph{witness} if this third vertex changes only once.
+
+\subsection{Reducing the lists}
+
+As long as some list of length at least two lacks a witness, contract
+an internal consecutive pair in that list. At least two flips become
+stationary and are dropped. Both endpoint descriptions persist on
+the shortened lists, with $q$ always the current last member of
+$Z_1$. Upon termination every list either has a witness or is a
+singleton. Write $h$ for the number of contractions, so $M'=M-h$.
+
+Suppose $s\ge1$ lists are singletons. Then $h\ge s(L-1)$.
+The reduced endpoints have no common internal diagonal. In fact
+the initial ones outside the central fan diagonals are exactly
+\[
+ b_i v\quad (v\in\{x_i\}\cup Z_i,\ i<m),
+ \qquad y_1v\quad(v\in\{q\}\cup Z_m).
+\]
+None appears in $V$, nor does any central diagonal $x_1x_j$ with
+$3\le j\le m-1$. Thus $n-h-3$ final diagonals must be inserted.
+In addition, each of the other $m-s$ lists forces the side
+$H_i=a_i b_i$ of its witness quadrilateral. These sides are distinct
+and occur in neither endpoint. They are $x_mx_2$, $y_{m-1}y_1$
+and $y_{i-1}x_{i+1}$ for $2\le i<m$. Counting their insertions
+as well yields
+\[
+ \begin{aligned}
+ r&\ge 2h+(n-h-3)+(m-s)\\
+  &\ge M+2m-3+s(L-2)\\
+  &\ge M+2m+L-5\ge M+5m-14.
+ \end{aligned}
+\]
+
+\subsection{The order of the witnesses}
+
+It remains to consider the case in which every list has a witness.
+Choose one in each and let $t_i$ be its unique change. The segment
+$H_i$ is present immediately before and after that flip.
+
+For $i<m$, take a vertex $u$ of witness $i$ and a vertex $v$
+of witness $i+1$. Their cyclic order with the relevant apices is
+\[
+ u,\ y_i,\ x_{i+1},\ v.
+\]
+This includes $i=m-1$ because $Z_m$ follows $x_m$ in cyclic order.
+The attachment $ux_{i+1}$ before the first change crosses the
+attachment $vy_i$ after the second. Hence the second change cannot
+be earlier. They cannot coincide since they remove distinct
+diagonals. Thus $t_1<t_2<\cdots<t_m$.
+
+\subsection{Projecting to the smaller polygon}
+
+Give each block $(x_i,Z_i,y_i)$ for $2\le i<m$ label $i$.
+On the special block use the following assignments.
+\[
+\begin{array}{c|ccc}
+ &x_m&x_1,Z_1,Z_m,y_m&y_1\\ \hline
+ \text{early}&m&1&1\\
+ \text{late}&m&m&1
+\end{array}
+\]
+Both maps contract cyclic intervals. Use the early assignment through
+flip $t_1$, then switch immediately to the late one. The switch costs
+nothing. At that moment $H_1=x_mx_2$ is present. On its special-block
+side both images are the triangle $m,1,2$, and on the other side
+the assignments coincide vertex by vertex.
+
+The initial image is the fan at $1$ and the final one the fan at $m$.
+At time $t_i$ the side $H_i$ maps to the chord between the two
+neighbors of $i$. Thus, after dropping stationary steps, the projected
+walk meets the hypotheses of Lemma~\ref{lem:ears}. It makes at least
+$5(m-3)$ moves.
+
+\subsection{Counting the stationary steps}
+
+We count another $M'+1$ steps. The split at $t_2$ below ensures that
+a removal for one list and an insertion for its neighbor are never
+charged to the same flip.
+
+\paragraph{List 1.}
+Charge the first removal of each edge from $x_2$ to $\{x_1\}\cup Z_1$.
+Also charge the first removal of $H_1$ after the switch. These
+$\ell_1+2$ flips all strictly precede $t_2$, as $H_2=y_1x_3$
+crosses each edge and is present just before $t_2$.
+
+The charged removals under the early assignment project to the
+boundary. Under the late assignment all charged edges map to the
+single chord $(m,2)$. Only the last of these removals can change
+the projection. Until then another edge awaiting its charged
+removal is still present, so the chord survives. This gives at
+least $\ell_1+1$ stationary steps.
+
+\paragraph{List 2.}
+Write $Z_2=(z_1,\ldots,z_k)$ and let its witness be $z_j,z_{j+1}$.
+Flip $t_2$ removes $x_3z_j$ and introduces $y_1z_{j+1}$. Count
+the first removals from $x_3$ to $x_2,z_1,\ldots,z_j$. They occur
+by $t_2$, since they cross $y_1z_{j+1}$. Count the last insertions
+from $y_1$ to $z_{j+1},\ldots,z_k,y_2$. They occur at or after
+$t_2$, since they cross $x_3z_j$. Their images are boundary edges.
+The overlap is precisely $t_2$, giving
+$(j+1)+(k-j+1)-1=k+1$ stationary steps.
+
+\paragraph{Lists 3 through $m$.}
+For $3\le i<m$ count the last insertions from $y_{i-1}$ to
+$Z_i\cup\{y_i\}$. For $i=m$ count the last insertions from
+$y_{m-1}$ to $\{q\}\cup Z_m\cup\{y_m\}$. Each edge crosses
+$H_{i-1}=y_{i-2}x_i$ and so is last inserted strictly after
+$t_{i-1}$, hence strictly after $t_2$. All project to boundary
+edges under the late assignment. This gives $\ell_i+1$ steps
+for each list and one extra for $q$.
+
+Before $t_2$ we have counted removals of distinct edges, and after
+$t_2$ insertions of distinct edges. The step $t_2$ itself was counted
+once. Restoring the contracted steps gives
+\[
+ r\ge 2h+(M'+1)+5(m-3)=M+5m-14+h.
+\]
+
+\subsection{Attaining the ordinary bound}
+
+Use the sharp walk in Lemma~\ref{lem:ears} on the central polygon,
+with label $i$ initially represented by $x_i$. Pause at each selected
+ear $i$. Its base $a_ib_i$ is present. Perform the same cap transfer
+as in the punctured construction, with no spoke operations.
+The ear now has tip $y_i$ instead of $x_i$. The rest of the central
+triangulation is unchanged, so resume on the same labels.
+The triangle $x_m q y_1$ persists until needed, exactly as before.
+This walk ends at $V$ and costs
+$M+1+5(m-3)=M+5m-14$, proving Theorem~\ref{thm:main}.
+
+\section{Integer example}
+
+For $m=12$, $L=27$ the polygon has $348$ vertices. In the stated
+cyclic order use
+\[
+ v_j=(12j,12j^2)\quad (0\le j<n),\qquad
+ p=(6n,4n^2+1).
+\]
+At the abscissa of $p$ every line through two vertices has ordinate
+divisible by six, unlike $p$. To see the interior property directly,
+normalize to $(t,t^2)$ with $t=j/n$, so $p$ becomes
+$(1/2,1/3+1/(12n^2))$. The special block has twice the size of each other block and at most one block is skipped. In each intermediate polygon the extreme
+abscissae are at most $2/m$ on the left and at least $1-2/m$ on
+the right, and consecutive abscissae in increasing order differ by
+at most $4/m$. At $1/2$ the upper chord therefore has height at least
+$1/4+(1/2-2/m)^2$, whereas the lower chain has height at most
+$1/4+4/m^2$. These bounds bracket the required ordinate strictly.
+The ordinary distance is $382$ and the excursion has length $381$.
+
+\paragraph{Verification.}
+The supplementary checker replays both paths by exact integer
+orientation tests. A Lean~4 proof verifies the lower bound in
+Lemma~\ref{lem:ears} under necessary local conditions on flips.
+The reduction to this lemma and the geometric arguments are
+proved here by hand.
+
+\paragraph{Disclosure.}
+This research note was developed in a research session initiated by Anand Kulkarni.
+OpenAI ChatGPT proposed the construction and proof, drafted the text,
+and generated the verification code. It has not been independently reviewed.
+
+\appendix
+\section{Optimality even with repeated puncture moves}\label{sec:exact}
+
+This appendix is independent of the disproof above. For the same
+construction one can choose $p$ so that
+\[
+                 D_p(U,V)=M+4m-3.
+\]
+Require $p$ to lie outside the convex hull of each run of three
+cyclically consecutive blocks. Use the open half-plane opposite the
+run, bounded by the line through its first and last vertex. These
+conditions can be added to the Helly argument since each excludes
+at most three test vertices. For the integer example each run has at most $4n/m$ vertices.
+In normalized coordinates a nonwrapping run spans at most $1/3$
+horizontally. If it straddles $1/2$, its top chord there is at
+most $1/4+1/36$, below $p$. For a wrapping run the omitted gap
+has endpoints $a<b$ with $b-a\ge 2/3+1/n$. The bottom chord at
+$1/2$ then has height
+\[
+  1/4+(1/2-a)(b-1/2)\ge 1/3+1/(2n),
+\]
+using $a(1-b)\ge0$. Thus $p$ is outside every such hull.
+
+\subsection{A marked-face relaxation}
+
+Erase the spokes at $p$, marking the resulting face. With $p$ absent
+there is no mark. In a combinatorial relaxation, states are dissections
+with at most one marked face and all other faces triangular. Forget
+the condition that the mark contain a fixed point. An ordinary flip
+may exchange a diagonal between unmarked triangles. One may mark or
+unmark a triangle, retaining at most one mark. A marked face may
+absorb an adjacent triangle by losing their common side. The reverse
+cuts off an unmarked ear, leaving at least three marked corners.
+All actual moves are included. An ear visit requires an unmarked ear.
+
+\begin{lemma}\label{lem:marked}
+In this relaxation on an $m$-gon, $m\ge12$, the minimum length from
+the fan at $1$ to the fan at $m$ visiting ears $1$ through $m$ in
+order is $4m-4$.
+\end{lemma}
+\begin{proof}
+Mark one triangle and absorb all others. Cut off each prescribed ear
+in turn and absorb it back. Reverse a full expansion for the target.
+The cost is $2(m-2)+2m$.
+
+For the lower bound use the coloring of Lemma~\ref{lem:ears}. Give
+each internal diagonal weight $1$ if red-red, $-1$ if blue-blue,
+and $0$ otherwise. To the sum add
+\[
+  g(r,b)=\tfrac12\big((r-1)_+-(b-1)_+\big),
+\]
+where $r,b$ are the red and blue marked corner counts (both zero
+without a mark). Denote the result by $\Phi$. The recoloring at a
+selected ear does not change it.
+
+Every move changes $\Phi$ by at most one in absolute value. For an
+ordinary flip this follows by crossing. For marking or unmarking
+use $|g|\le1$ on triangles. Absorption adds a marked corner and
+changes $g$ by at most $1/2$. Adding a red corner while deleting
+a blue-blue side could only add the first red corner, since the gap
+between those two successive blue marked corners contains the entire
+red interval. In that case $g$ does not change. Color symmetry and
+reversal give the other cases.
+
+The deficit of a move is one minus its gain in $\Phi$. For
+$2\le i\le m-2$ the interval from ear $i$ to ear $i+1$ has deficit
+at least one. Track the color of the third vertex on $(i,i+1)$,
+recording a star for a marked face. A direct red-to-blue change has
+zero gain. Otherwise a red-to-star change and a star-to-blue change
+must occur. The former marks a triangle with two red vertices or
+absorbs it across a mixed or red-red side. It gains at most $1/2$.
+The latter satisfies the same bound by reversal and color symmetry.
+
+Let $A$ count moves to the first selected ear and $\Phi_1$ be
+the potential there with just vertex $1$ red. We claim that
+$A-\Phi_1$ plus the first interval's deficit is at least $(3m-1)/2$.
+Without a mark $A\ge m-3$ and $\Phi_1=-(m-3)$. With a mark of size
+$k$, all marked corners are blue, there are $m-k$ ordinary diagonals,
+and $\Phi_1=-m+(k+1)/2$. There must be $m-3$ removals of original
+fan diagonals and a marking, so $A\ge m-2$. If $k\ge4$ then
+$A\ge m-1$. Otherwise all moves except marking would remove original
+fan diagonals. No marked corner could be lost, so the marked triangle
+would avoid $1$. None of its sides would then be an original fan
+diagonal, precluding the first absorption.
+
+For $k=3$ this gives $A-\Phi_1\ge 2m-4$. For $4\le k\le m-2$
+we get $A-\Phi_1\ge2m-(k+3)/2$. Both suffice. For $k=m-1$ the
+latter estimate lacks half a unit. Vertex $2$ starts marked and
+must cease to be marked by its visit. At least one cut is necessary,
+as unmarking requires a triangle. Since only one vertex is red,
+no cut can create a red-red diagonal, so its gain is at most $1/2$.
+
+The reverse estimate with colors interchanged accounts for the
+suffix length plus the final potential and the last interval's
+deficit. Telescoping the middle walk and adding the $m-3$ interior
+deficits gives $2(3m-1)/2+(m-3)=4m-4$.
+\end{proof}
+
+\subsection{Transferring the counting argument}
+
+Contract a boundary side of a dissection, retaining the mark on
+its image if at least three marked vertices remain distinct.
+The unique incident face loses a corner or disappears if triangular.
+Each move becomes a move or a stationary step. For a flip or a
+triangle marking this is immediate. In an absorption, if the
+absorbed triangle collapses the step disappears. If the old marked
+face collapses, the remaining triangle becomes marked. Otherwise
+the absorption persists. Cuts follow by reversal. Thus any change
+of third vertex at a contracted boundary side disappears, treating
+a marked face as a star. In particular when its unmarked triangle
+is absorbed or marked, that triangle collapses.
+
+Apply the list contractions to a walk coming from the actual
+pointihedron. A surviving mark has as corners exactly the distinct
+images of the original marked vertices. A witness must change directly
+between two ordinary third vertices, hence uses an ordinary flip.
+The singleton bound persists since no move inserts more than one
+ordinary diagonal. When there are witnesses in every list, they
+still occur in order. The witness cap behind $H_i$ lies in a run
+of at most three blocks. It cannot contain the mark, since all the
+original marked corners would lie in those blocks and their convex
+hull contains $p$. Thus the assignment switch is free as before
+and the projected ears are unmarked.
+
+One precaution is needed for the stationary steps. An absorption
+removing an edge with distinct endpoint labels might project to
+a triangle marking rather than disappear. This requires the old
+marked face to collapse onto those two labels. But all the charged
+pairs lie in at most three consecutive blocks: they have adjacent
+labels, or the exceptional pair $(m,2)$ from the special block
+and block $2$. The placement condition therefore rules out the
+collapse. Reversal handles a cut. If such an edge maps to a
+boundary side or its image survives elsewhere, an ordinary exchange
+or a genuine absorption removing the image is also impossible.
+Consequently all the stationary charges of the main proof stand.
+
+By Lemma~\ref{lem:marked} the original walk has length at least
+$2h+(M'+1)+4m-4=M+4m-3+h$ in the all-witness case, and at least
+$M+5m-14$ in the singleton case. This proves optimality.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{PP}
+H. Parlier and L. Pournin,
+\emph{Once punctured disks, non-convex polygons, and pointihedra},
+Annals of Combinatorics \textbf{22} (2018), 619--640.
+Numbering follows \href{https://arxiv.org/abs/1602.04576}{arXiv:1602.04576}.
+\bibitem{PW}
+L. Pournin and Z. Wang,
+\emph{Flip-graph non-convexity for once-punctured polygons},
+\href{https://arxiv.org/abs/2609.01412}{arXiv:2609.01412} (2026).
+\end{thebibliography}
+\end{document}
