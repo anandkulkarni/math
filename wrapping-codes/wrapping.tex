@@ -1,0 +1,46 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\pagestyle{empty}
+\begin{document}
+\noindent{\small ANAND KULKARNI \hfill 18 DECEMBER 2026}
+\bigskip
+
+\noindent{\font\titlefont="Times New Roman Bold" at 21pt\titlefont Two cuts for a double-folded ring}
+
+\medskip
+\noindent A shuffled list of tree degrees always has exactly two places to start a valid wrapping code. Choosing one uniformly avoids the premature closures discussed in [2]. This is the cycle lemma in the language of [1]. The count conjectured in [1, Eq.~(18)] is also the known enumeration of corner-rooted plane trees [3, Eq.~(8)].
+
+\par\medskip\noindent{\font\headfont="Times New Roman Bold" at 12pt\headfont The model.}  Fix $N\ge2$ and multiplicities $N_f$ of positive degrees with
+$\sum_f N_f=N$ and $\sum_f fN_f=2N-2$. Start at monomer one and follow the ring in label order. An excursion across a tree edge must finish that entire subtree before returning, since the edge is traversed just twice. Thus each vertex's children are ordered by discovery. Conversely the contour of this ordered tree specifies the wrapping. We count codes with this distinguished start, without spatial embeddings or stored length.
+
+\par\medskip\noindent{\font\headfont="Times New Roman Bold" at 12pt\headfont When does a word work?}  Read the degrees $f_1,\ldots,f_N$ in preorder. The root opens $f_1$ child slots. Each later vertex fills the next depth-first slot and opens $f_i-1$ new ones. This stack rule reconstructs a unique tree provided it never runs out early. Write
+\[
+ S_0=0,\qquad S_i=\sum_{k=1}^i(f_k-2),\qquad S_N=-2.
+\]
+After $i\ge1$ vertices there are $2+S_i$ slots. Hence every proper prefix needs $S_i\ge-1$.
+
+\par\medskip\noindent{\font\headfont="Times New Roman Bold" at 12pt\headfont The two cuts.}  Cut after $j$ letters, $0\le j<N$. Before wrapping past the end, the proper prefix sums are $S_k-S_j$ for $j<k<N$. After crossing the boundary they are $-2+S_k-S_j$ for $0\le k<j$. Thus the cut works exactly when
+\[
+ S_k>S_j\quad(k<j),\qquad S_k\ge S_j-1\quad(j<k<N).
+\]
+Put $m=\min_{0\le k<N}S_k$. The first condition requires a strict record low, counting zero as the initial record. The second leaves only levels $m$ and $m+1$. Both occur since $S_{N-1}\le-1$ and each downward step has size one. Their first occurrences therefore give exactly the two cuts.
+
+\par\medskip\noindent{\font\headfont="Times New Roman Bold" at 12pt\headfont Count and sample.}  Each of the $N!/\prod_f N_f!$ words yields two marked cuts. Each valid output has exactly $N$ preimages, one inverse rotation for each cut index, even for periodic words. Consequently
+\[
+ \boxed{\displaystyle\Omega=\frac{2(N-1)!}{\prod_f N_f!}}.
+\]
+Shuffle uniformly, find the last two strict records in one scan and choose between them by a fair coin. Equal preimage counts prove uniformity in linear time. For $(1,2,1,2)$ the cuts after one and three letters both yield $(2,1,2,1)$, as required.
+
+\medskip\hrule\medskip
+\noindent\small
+{}[1] P.~H.~W. van der Hoek, A. Rosa, E. Ghobadpour and R. Everaers,
+\href{https://arxiv.org/abs/2512.18070}{Configurational entropy of randomly double-folding ring polymers} (2026).\\
+{}[2] Same authors, \href{https://arxiv.org/abs/2605.18355}{Coherent modeling of double-folded ring polymers and their underlying random tree structure} (2026).\\
+{}[3] M. Bousquet-M\'elou and C. Krattenthaler,
+\href{https://www.combinatorics.org/ojs/index.php/eljc/article/download/v33i4p52/pdf}{Cyclic sieving phenomena for rooted plane trees and tree-rooted planar maps} (2026), with $n=N-1$ edges.
+
+\medskip\noindent\small
+Anand Kulkarni directed this project. OpenAI ChatGPT in Codex developed the exposition and code. Exact Python checks through $N=13$ supplement the informal proof. Lean 4.19 checked the two-cut lemma only. No peer review.
+\end{document}
