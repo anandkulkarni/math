@@ -69,3 +69,14 @@ The proof reduces the search to 736 exponent assignments. The [verifier](https:/
 For every order at least eight, the maximum arc count without a 4-strongly connected subdigraph falls one short of Wang and Tian’s prediction exactly when the order is not divisible by three.
 
 *December 18, 2026. Anand Kulkarni initiated the project. OpenAI ChatGPT developed the proof and checks. Lean 4.19.0 verified the counting lemmas. Python checked the seven-vertex equality case. The graph argument remains informal and the note has not been peer reviewed.*
+
+
+## Enumerative combinatorics
+
+| Result | Paper | Source | Verification | Data |
+| --- | --- | --- | --- | --- |
+| [Two cuts for a double-folded ring](wrapping-codes/) | [PDF](wrapping-codes/wrapping.pdf) | [TeX](wrapping-codes/wrapping.tex) | [Lean (partial)](wrapping-codes/Cuts.lean) · [Python](wrapping-codes/wrapping.py) | Generated in script |
+
+Exactly two starting positions in a shuffled tree degree sequence give valid wrapping codes. This cycle lemma argument recovers the known plane-tree count conjectured for polymers in [Eq. (18)](https://arxiv.org/abs/2512.18070) and gives a rejection-free uniform sampler.
+
+*December 18, 2026. Anand Kulkarni directed the project. OpenAI ChatGPT in Codex developed the exposition and code. Lean 4.19.0 verified the two-cut lemma. Python checked all 1,830,270 input words through size 13. The counting and sampling arguments remain informal. The note has not been peer reviewed.*
