@@ -34,6 +34,7 @@ The proof reduces the search to 736 exponent assignments. The [verifier](https:/
 | [An additive Hirsch bound in terms of the second g-number](https://github.com/anandkulkarni/math/tree/main/additive-hirsch) | [PDF](additive-hirsch/additive-hirsch-revised.pdf) | [TeX](additive-hirsch/additive-hirsch-revised.tex) | [Lean (partial)](additive-hirsch/AdditiveHirsch.lean) · [Python](additive-hirsch/check_hirsch.py) | [Checks](additive-hirsch/Verification.md) · [ZIP](additive-hirsch/additive-hirsch-verification.zip) |
 | [Two-neighborly simplicial 0/1-polytopes with 2d vertices](https://github.com/anandkulkarni/math/tree/main/neighborly-cube) | [PDF](neighborly-cube/NeighborlyCube.pdf) | [TeX](neighborly-cube/NeighborlyCube.tex) | [Lean (certificates)](neighborly-cube/VerifyCube.lean) · [Python](neighborly-cube/verify_cube.py) | [d = 10](neighborly-cube/ExtraData.lean) · [d = 12, 13, 15](neighborly-cube/CubeData.lean) |
 | [A join bound for graph associahedra](cograph-diameter/) | [PDF](cograph-diameter/Cograph.pdf) | [TeX](cograph-diameter/Cograph.tex) | [Lean (partial)](cograph-diameter/Cograph.lean) | None |
+| [A single interior point gives unbounded shortcuts in polygon flip distance](pointihedron/) | [PDF](pointihedron/Pointihedron.pdf) | [TeX](pointihedron/Pointihedron.tex) | [Lean (partial)](pointihedron/OrderedEars.lean) · [Replay](pointihedron/verify.js) · [Search](pointihedron/audit.js) | [348-gon](pointihedron/example-348.json) |
 
 **[OEIS A401498](https://oeis.org/A401498).** Every intersection in Scott R. Shannon’s spiral construction is a transverse crossing of exactly two circles. Lean 4.37.0 verified the theorem for every nonzero real algebraic angular step. A separate exact check verifies the determinant identities and reproduces the first 100 terms.
 
@@ -59,6 +60,10 @@ The proof reduces the search to 736 exponent assignments. The [verifier](https:/
 
 *December 18, 2026. Anand Kulkarni directed the investigation. OpenAI ChatGPT in Codex developed the proof and code. Lean 4.19.0 checked the permutation argument and cotree induction. The passage to maximal tubings is proved in the paper. The preprint has not been peer reviewed.*
 
+
+**[Pointihedron shortcuts](pointihedron/).** Two triangulations of a 348-gon are 382 flips apart. Allowing one fixed interior point reduces the distance to 381, including insertion and deletion. The saving grows without bound, contradicting [Conjecture 5.6 of Parlier and Pournin](https://arxiv.org/abs/1602.04576).
+
+*December 18, 2026. Anand Kulkarni initiated the project. OpenAI ChatGPT in Codex developed the proof and code. Lean 4.19.0 verified the abstract ordinary ordered-ear lower bound. Exact replay checked six examples. The geometric reduction and marked-face proof remain outside Lean. The note has not been peer reviewed.*
 
 ## Graph theory
 
