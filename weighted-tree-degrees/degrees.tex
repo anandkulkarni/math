@@ -1,0 +1,47 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries Sampling weighted tree degrees without a quadratic table}\\[7pt]
+Anand Kulkarni \quad December 23, 2026
+\end{center}
+\textbf{Problem.} In the labelled tree ensemble of van der Hoek [1, Appendix A.7], a vertex of functionality $f$ occurs $k=f-1$ times in the Pr\"ufer word. For $N\ge2$ labels put $m=N-2$, $w_k=\exp(\beta\mu_{k+1})/k!$ for allowed degrees and zero otherwise. The following construction works for any nonnegative weights, including gaps and weights depending on $N$. Write
+\[
+ P(z)=\sum_{k=0}^m w_k z^k,\quad C_r(s)=[z^s]P(z)^r,\qquad
+ \Pr(\mathbf k)=\frac{\mathrm{1}_{\{\sum_i k_i=m\}}\prod_i w_{k_i}}{C_N(m)} .
+\]
+If $C_N(m)=0$ the instance is infeasible. Otherwise the desired counts are the histogram of the sampled degrees $k_i+1$. A histogram with entries $n_k$ has $N!/\prod_k n_k!$ distinct labellings, so no extra reweighting is needed.
+
+\textbf{Proposition.} With multiplication cost $M(N)$, a labelled sample requires $O(M(N)\log N)$ setup and $O(N\log N)$ further operations. The model counts arithmetic and discrete uniform draws at unit cost.
+
+\textbf{Construction.} Start at $(r,s)=(N,m)$. At a singleton return $s+1$. Otherwise put $a=\lfloor r/2\rfloor$, $b=r-a$. Choose the subtotal $j$ for the first $a$ labels by
+\[
+ \Pr(j\mid r,s)=\frac{C_a(j) C_b(s-j)}{C_r(s)},\qquad 0\le j\le s.
+\]
+Recurse independently on $(a,j)$ and $(b,s-j)$. Cache the coefficients by block size, computing each row by convolution of its two child rows. Terms above $m$ never contribute.
+
+\textbf{Proof.} The coefficient identity for $P^aP^b=P^r$ normalizes each split. A positive split has positive child masses. Every admissible labelled vector determines its subtotals uniquely. Multiplying the split probabilities cancels each internal mass against its occurrence at the parent. The remaining factors are the leaf weights divided by the root mass, as required.
+
+At depth $h$ each surviving block has size $\lfloor N/2^h\rfloor$ or $\lceil N/2^h\rceil$, by repeated halving. Thus at most two different rows of length at most $m+1$ are computed per level. The cache holds $O(N\log N)$ coefficients. A linear scan at each node examines at most $s+1$ entries. The subtotals at any level sum to at most $m$ and there are at most $N$ blocks. Summing over levels proves the bounds. \hfill$\square$
+\newpage
+\textbf{Which method to use}
+\textbf{Arbitrary support.} FFT multiplication gives $O(N\log^2 N)$ setup in the arithmetic model. With bounded maximum degree, row lengths are $O(r)$, giving $O(N\log N)$ FFT setup and $O(N)$ cached coefficients by geometric summation. For many repeated samples with fixed bounded support, the original table in [1] has a cheaper $O(N)$ draw after its quadratic setup.
+
+\textbf{Exact rational implementation.} Clear a common denominator of the weights. Every vector acquires the same scale factor raised to $N$. The supplied implementation uses integer Karatsuba multiplication, giving $O(N^{\log_2 3}\log N)$ setup in arithmetic operations. At each split it draws a uniform integer below $C_r(s)$ and partitions the range into intervals of the indicated integer masses. Large integers increase bit costs. Floating-point FFT may lose small probabilities and is not used in the code.
+
+\textbf{Fixed finite weights, counts only.} Adapt Devroye's multinomial method [2]. Use the full fixed polynomial, including terms above $m$. Assume $w_0>0$ and some $w_k>0$ for $k>1$. Choose $t>0$ so $tP'(t)/P(t)=1$. This mean varies continuously from zero to the maximum index, with derivative in $\log t$ equal to the positive variance. Draw counts from a multinomial with $N$ trials and probabilities $p_k=w_kt^k/P(t)$. Keep the counts precisely when $\sum k n_k=N-2$. The tilt factor $t^{N-2}/P(t)^N$ is constant on this event, so any positive tilt preserves the conditional law.
+
+Check feasibility first. Along feasible sizes, the lattice local central limit theorem gives acceptance probability asymptotic to $h/(\sigma\sqrt{2\pi N})$, since the target is two below the mean. Here $h$ is the gcd of positive supported indices and $\sigma$ the tilted standard deviation. With precomputed critical tilt and constant expected time binomial draws this gives expected $O(\sqrt N)$ work for counts and $O(N)$ including a uniform shuffle. Constants depend on the weights. For support within $\{0,1\}$ feasible counts are deterministic.
+
+\textbf{Checks and credit.} Anand Kulkarni directed this investigation. OpenAI ChatGPT in Codex developed the argument, text and code. Lean 4.19 checked the cross-multiplied cancellation identity only. Python checked 2,321 labelled probabilities exactly for $2\le N\le8$ and Cayley normalization at $N=35,64,101$. No peer review or priority claim. See [3] for related convolution trees.
+
+{\normalsize
+[1] P. H. W. van der Hoek, \emph{Coherent statistics of branched polymers and double-folded rings}, PhD thesis, Appendix A.7, (A.1)--(A.10).
+
+[2] L. Devroye, \href{https://luc.devroye.org/gw-simulation.pdf}{Simulating size-constrained Galton--Watson trees}.
+
+[3] P. Kreitzberg and O. Serang, \href{https://www.jmlr.org/papers/volume22/17-474/17-474.pdf}{JMLR 22 (2021)}, discussion of probabilistic convolution trees.}
+\end{document}
