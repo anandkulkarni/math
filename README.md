@@ -99,3 +99,9 @@ For every order at least eight, the maximum arc count without a 4-strongly conne
 Exactly two starting positions in a shuffled tree degree sequence give valid wrapping codes. This cycle lemma argument recovers the known plane-tree count conjectured for polymers in [Eq. (18)](https://arxiv.org/abs/2512.18070) and gives a rejection-free uniform sampler.
 
 *December 18, 2026. Anand Kulkarni directed the project. OpenAI ChatGPT in Codex developed the exposition and code. Lean 4.19.0 verified the two-cut lemma. Python checked all 1,830,270 input words through size 13. The counting and sampling arguments remain informal. The note has not been peer reviewed.*
+
+**[Sampling weighted tree degrees without a quadratic table](weighted-tree-degrees/)** · [PDF](weighted-tree-degrees/degrees.pdf) · [TeX](weighted-tree-degrees/degrees.tex) · [Lean (partial)](weighted-tree-degrees/Split.lean) · [Python](weighted-tree-degrees/tree_sampler.py)
+
+A balanced recursion samples the weighted degrees needed before the wrapping step. Sharing coefficient rows gives $O(N\log^2 N)$ setup with FFT multiplication and $O(N\log N)$ arithmetic operations per draw. The exact rational implementation uses Karatsuba multiplication.
+
+*December 23, 2026. Anand Kulkarni directed the investigation. OpenAI ChatGPT in Codex developed the argument and code. Lean 4.19.0 checked the cancellation identity. Python checked 2,321 labelled probabilities exactly. The complexity analysis remains informal. The note has not been peer reviewed.*
