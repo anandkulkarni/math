@@ -84,11 +84,16 @@ The proof reduces the search to 736 exponent assignments. The [verifier](https:/
 | Result | Paper | Source | Verification | Data |
 | --- | --- | --- | --- | --- |
 | [The missing arc in the Wang–Tian problem](wang-tian-four/) | [PDF](wang-tian-four/note.pdf) | [TeX](wang-tian-four/note.tex) | [Lean (partial)](wang-tian-four/Counts.lean) · [Python](wang-tian-four/check.py) | None |
+| [A hypercube test for ultra NT-balance](nt-balance/) | [PDF](nt-balance/NTBalance.pdf) | [TeX](nt-balance/NTBalance.tex) | [Lean](nt-balance/NTBalance.lean) · [Python](nt-balance/verify_tang.py) | None |
 
 For every order at least eight, the maximum arc count without a 4-strongly connected subdigraph falls one short of Wang and Tian’s prediction exactly when the order is not divisible by three.
 
 *December 18, 2026. Anand Kulkarni initiated the project. OpenAI ChatGPT developed the proof and checks. Lean 4.19.0 verified the counting lemmas. Python checked the seven-vertex equality case. The graph argument remains informal and the note has not been peer reviewed.*
 
+
+**[Ultra NT-balance](nt-balance/).** For a connected graph of diameter $D$, ordinary NT-balance of its Cartesian product with a hypercube of dimension $\max(0,D-3)$ is equivalent to ultra NT-balance of the original graph. The two properties coincide through diameter three. [Luke Michael Ayre’s example](https://github.com/LuminaBench/solved-conjectures/blob/44e0407f07d250ee82c6bd9a2bf503223c9ff0b0/solves/nt-distance-balance/paper.tex) shows the bound is sharp.
+
+*December 30, 2026. Anand Kulkarni directed the project. OpenAI ChatGPT developed the proof and checks. Lean 4.19.0 verified the theorem and sharpness. Python independently checked the graph. This note has not been peer reviewed.*
 
 ## Enumerative combinatorics
 
