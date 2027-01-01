@@ -79,6 +79,15 @@ The proof reduces the search to 736 exponent assignments. The [verifier](https:/
 
 *December 18, 2026. Anand Kulkarni initiated the project. OpenAI ChatGPT in Codex developed the proof and code. Lean 4.19.0 verified the abstract ordinary ordered-ear lower bound. Exact replay checked six examples. The geometric reduction and marked-face proof remain outside Lean. The note has not been peer reviewed.*
 
+### Minimum maximal polyomino packings
+
+| Paper | Result | Text | Verification |
+| --- | --- | --- | --- |
+| [Minimum maximal packings of L polyominoes](clumsy-l/) | All arm lengths, with two thresholds and at most four copies. | [PDF](clumsy-l/LClumsyPacking.pdf) · [TeX](clumsy-l/LClumsyPacking.tex) | [Lean (partial)](clumsy-l/LClumsyPacking.lean) · [Python](clumsy-l/verify.py) · [Checks](clumsy-l/checks.txt) |
+| [Minimum maximal packings of symmetric T polyominoes](clumsy-t/) | Two ranges of stem lengths admit two copies, separated for crossbars of at least five cells. | [PDF](clumsy-t/TClumsyPacking.pdf) · [TeX](clumsy-t/TClumsyPacking.tex) | [Lean (partial)](clumsy-t/TClumsyPacking.lean) · [Python](clumsy-t/verify.py) · [Checks](clumsy-t/checks.txt) |
+
+*31 December 2026. Anand Kulkarni directed the research. OpenAI ChatGPT in Codex developed the proofs and code. Lean 4.19.0 checked parameter coverage and seven boards. Python verified the symbolic certificates and 80 finite boards. These preprints have not been peer reviewed.*
+
 ## Graph theory
 
 | Result | Paper | Source | Verification | Data |
@@ -100,6 +109,17 @@ For every order at least eight, the maximum arc count without a 4-strongly conne
 
 *December 31, 2026. Anand Kulkarni directed the investigation. OpenAI ChatGPT in Codex developed the proofs and code. Lean 4.19.0 verified the recurrence inequalities. Python checked all 7,174,449 words from 4 through 16 hexagons for the phenylene maximum. The paper proves the graph correspondence and equality cases. This preprint has not been peer reviewed.*
 
+### Domination, resistance and matching energy
+
+| Paper | Result | Text | Verification |
+| --- | --- | --- | --- |
+| [A boundary correction for domination in benzenoids](benzenoid-boundary/) | Sharp boundary matching bound and the edge–face corollary. Priority for the corollary remains uncertain. | [PDF](benzenoid-boundary/BenzenoidBoundary.pdf) · [TeX](benzenoid-boundary/BenzenoidBoundary.tex) | [Lean (partial)](benzenoid-boundary/BenzenoidBoundary.lean) · [Python](benzenoid-boundary/verify.py) · [Checks](benzenoid-boundary/checks.txt) |
+| [An unbounded domination gap in hexagonal chains](hexagonal-gap/) | Eight-cell windows have zero gap while the full chain has gap r. | [PDF](hexagonal-gap/HexagonalGap.pdf) · [TeX](hexagonal-gap/HexagonalGap.tex) | [Lean (partial)](hexagonal-gap/HexagonalGap.lean) · [Python](hexagonal-gap/verify.py) · [Checks](hexagonal-gap/checks.txt) |
+| [Comparing two degree–Kirchhoff lower bounds](kirchhoff-bounds/) | The Palacios comparison and the sharp limiting gain ratio 15/56. | [PDF](kirchhoff-bounds/KirchhoffBounds.pdf) · [TeX](kirchhoff-bounds/KirchhoffBounds.tex) | [Lean (partial)](kirchhoff-bounds/KirchhoffBounds.lean) · [Python](kirchhoff-bounds/verify.py) · [Checks](kirchhoff-bounds/checks.txt) |
+| [The first matching energies of odd unicyclic graphs](matching-energy/) | Initial ranking for odd order and odd girth, with exact integral estimates. | [PDF](matching-energy/MatchingEnergy.pdf) · [TeX](matching-energy/MatchingEnergy.tex) | [Lean (partial)](matching-energy/MatchingEnergy.lean) · [Python](matching-energy/verify.py) · [Graphs](matching-energy/graphs.py) · [Checks](matching-energy/checks.txt) |
+
+*31 December 2026. Anand Kulkarni directed the research. OpenAI ChatGPT in Codex developed the proofs and code. Lean 4.19.0 checked local and algebraic lemmas, the chain recurrence for all lengths and the matching-energy certificates. Independent Python checks passed. These preprints have not been peer reviewed.*
+
 ## Enumerative combinatorics
 
 | Result | Paper | Source | Verification | Data |
@@ -115,3 +135,14 @@ Exactly two starting positions in a shuffled tree degree sequence give valid wra
 A balanced recursion samples the weighted degrees needed before the wrapping step. Sharing coefficient rows gives $O(N\log^2 N)$ setup with FFT multiplication and $O(N\log N)$ arithmetic operations per draw. The exact rational implementation uses Karatsuba multiplication.
 
 *December 23, 2026. Anand Kulkarni directed the investigation. OpenAI ChatGPT in Codex developed the argument and code. Lean 4.19.0 checked the cancellation identity. Python checked 2,321 labelled probabilities exactly. The complexity analysis remains informal. The note has not been peer reviewed.*
+
+### Nonnesting double words
+
+| Paper | Result | Text | Verification |
+| --- | --- | --- | --- |
+| [Closing schedules for three forbidden patterns](closing-schedules/) | A quadratic count for avoiding 1123, 2113 and 2311. | [PDF](closing-schedules/ClosingSchedules.pdf) · [TeX](closing-schedules/ClosingSchedules.tex) | [Lean (partial)](closing-schedules/ClosingSchedules.lean) · [Python](closing-schedules/verify.py) · [Checks](closing-schedules/checks.txt) |
+| [Two enumerations by the extreme letter](extreme-letters/) | Catalan generating functions for two four-pattern classes. | [PDF](extreme-letters/ExtremeLetters.pdf) · [TeX](extreme-letters/ExtremeLetters.tex) | [Lean (partial)](extreme-letters/ExtremeLetters.lean) · [Python](extreme-letters/verify.py) · [Checks](extreme-letters/checks.txt) |
+| [From nonnesting words to consecutive triples](consecutive-triples/) | A component formula for 16 sets containing 1231 and 3213. | [PDF](consecutive-triples/ConsecutiveTriples.pdf) · [TeX](consecutive-triples/ConsecutiveTriples.tex) | [Lean (partial)](consecutive-triples/ConsecutiveTriples.lean) · [Python](consecutive-triples/verify.py) · [Checks](consecutive-triples/checks.txt) |
+| [A schedule-preserving bijection for double words](block-bijection/) | A bijection preserving every opening and closing, with a third class separating at six. | [PDF](block-bijection/BlockBijection.pdf) · [TeX](block-bijection/BlockBijection.tex) | [Lean (partial)](block-bijection/BlockBijection.lean) · [Python](block-bijection/verify.py) · [Checks](block-bijection/checks.txt) |
+
+*31 December 2026. Anand Kulkarni directed the research. OpenAI ChatGPT in Codex developed the proofs and code. The questions come from Luo’s 2024 thesis. Lean 4.19.0 checked occurrence tests and finite enumerations. The general combinatorial proofs are in the papers. Python checked the decompositions and counts. These preprints have not been peer reviewed.*
