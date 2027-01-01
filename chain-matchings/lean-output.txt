@@ -1,0 +1,4 @@
+'Chains.heliceneMin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chains.witness' does not depend on any axioms
+'Chains.arbitrarySuffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chains.counterFamily' depends on axioms: [propext, Classical.choice, Quot.sound]

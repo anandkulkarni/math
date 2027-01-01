@@ -1,0 +1,40 @@
+P published recurrence equivalent, joint reachable dimension 8
+P A nodes, depth, min leaf entry, min closing margin: 155 3 3 1
+P C nodes, depth, min leaf entry, min closing margin: 156 2 50 54
+P BCx nodes, depth, min leaf entry, min closing margin: 27 2 9 54
+straight extension 0 gap 9237803024 row (-9553966837, 62417915924, -55454051569, 29794554924, 22123312079, -39543239005, 29960129070, -23773545886)
+straight extension 1 gap 78757835500 row (9237803024, 104235093598, -75303424979, -6733305676, -85960903131, 85644739318, 134741945160, -98530248373)
+straight extension 2 gap 633853419149 row (78757835500, 68416521161, 60483645033, 11426136559, -162407536793, 250403175317, 155520632975, -85684436686)
+straight extension 3 gap 5358568637616 row (633853419149, 322966598799, 727844434781, 256937446083, 231736654430, 480874600219, 151713589402, 315386355723)
+P AABAABAABAABAA 434700017131123
+P AAAAAAAAAAAAAA 434690779328099
+P BBBBBBBBBBBBBB 384364326503829
+P CABCCABBCB 80109110616
+P CBABACCBCB 80169248905
+P BBBCCC 15386089
+P BBBBCC 15388106
+h 4 max 3099 winners ['AA']
+h 5 max 26311 winners ['AAA']
+h 6 max 223383 winners ['AAAA']
+h 7 max 1896545 winners ['AAAAA']
+h 8 max 16101865 winners ['AAAAAA']
+h 9 max 136706515 winners ['AAAAAAA']
+h 10 max 1160652585 winners ['AAAAAAAA']
+h 11 max 9854061623 winners ['AAAAAAAAA']
+h 12 max 83662011979 winners ['AAAAAAAAAA']
+h 13 max 710299216319 winners ['AAAAAAAAAAA']
+h 14 max 6030514504361 winners ['AAAAAAAAAAAA']
+h 15 max 51199697749597 winners ['AAAAAAAAAAAAA']
+h 16 max 434700017131123 winners ['AABAABAABAABAA', 'AACAACAACAACAA']
+H published recurrence equivalent, joint reachable dimension 9
+H A nodes, depth, min leaf entry, min closing margin: 659 7 1 4
+H C nodes, depth, min leaf entry, min closing margin: 459 4 3 11
+H BCx nodes, depth, min leaf entry, min closing margin: 99 4 2 11
+H AABAABAABAABAA 3931114906
+H AAAAAAAAAAAAAA 5633759855
+H BBBBBBBBBBBBBB 2692945820
+H CABCCABBCB 13736199
+H CBABACCBCB 13740407
+H BBBCCC 61033
+H BBBBCC 61332
+All checks passed.

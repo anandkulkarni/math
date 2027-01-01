@@ -1,0 +1,185 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.94in,right=0.94in,top=0.85in,bottom=0.91in]{geometry}
+% Standard fonts by default. See the README for the optional XeTeX build.
+\ifdefined\UseLocalFonts
+\DeclareFontFamily{TU}{notes}{}
+\DeclareFontShape{TU}{notes}{m}{n}{<->"TimesNewRomanPSMT:mapping=tex-text"}{}
+\DeclareFontShape{TU}{notes}{m}{it}{<->"TimesNewRomanPS-ItalicMT:mapping=tex-text"}{}
+\DeclareFontShape{TU}{notes}{b}{n}{<->"TimesNewRomanPS-BoldMT:mapping=tex-text"}{}
+\DeclareFontShape{TU}{notes}{bx}{n}{<->"TimesNewRomanPS-BoldMT:mapping=tex-text"}{}
+\DeclareFontFamily{TU}{mono}{}
+\DeclareFontShape{TU}{mono}{m}{n}{<->"Menlo"}{}
+\renewcommand{\rmdefault}{notes}
+\renewcommand{\ttdefault}{mono}
+\fi
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor}
+\definecolor{teal}{HTML}{006962}
+\definecolor{ink}{HTML}{132F40}
+\usepackage[colorlinks=true,urlcolor=teal,pdftitle={Extremal maximal matchings in hexagonal chains},pdfauthor={Anand Kulkarni}]{hyperref}
+\setlength\parindent{0pt}
+\setlength\parskip{7pt}
+\ifdefined\UseLocalFonts\linespread{1.04}\else\linespread{0.97}\fi
+\setlength\abovedisplayskip{6pt}
+\setlength\belowdisplayskip{6pt}
+\setlength\abovedisplayshortskip{4pt}
+\setlength\belowdisplayshortskip{4pt}
+\newcommand{\head}[2]{{\color{teal}\bfseries\small #1\hfill #2}\par\vspace{5pt}{\color{teal}\hrule}\vspace{11pt}}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\large\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\key}[1]{{\bfseries\color{teal}#1}}
+\newcommand{\z}{\zeta}
+\newcommand{\word}[1]{\mathrm{#1}}
+\newcommand{\bx}{\word{B}}
+\newcommand{\ax}{\word{A}}
+\newcommand{\cx}{\word{C}}
+\newcommand{\ZP}{\z_{\mathrm P}}
+\newcommand{\ZH}{\z_{\mathrm H}}
+\newcommand{\proofend}{\hfill\(\square\)}
+\begin{document}
+\head{ANAND KULKARNI}{31 DECEMBER 2026}
+{\color{ink}\LARGE\bfseries Extremal maximal matchings in hexagonal chains\par}
+\vspace{1pt}
+A matching is \emph{maximal} if no edge can be added to it. We count all such matchings, of every size. Two conjectures ask how the count changes when a chain of hexagons bends. For both families considered here, always turning the same way minimizes the count. For phenylenes, a chain with four turns beats the straight chain starting at length 16.
+
+\sect{The two chain models}
+A phenylene chain joins consecutive disjoint hexagons by two edges to form a square. A benzenoid chain fuses consecutive hexagons along a common edge. In either case the incoming and outgoing edges of an interior hexagon are disjoint. We use the abstract chains of [1,2], gluing a fresh ring at each step with no other identifications. A drawing with regular polygons need not stay in a single layer.
+
+Write $\ZP(w)$ and $\ZH(w)$ for the two counts. The $h-2$ letters of $w$ specify the interior hexagons in order, with $\ax$ straight, $\bx$ left, and $\cx$ right ($\alpha,\beta,\gamma$ in [2]). The word $\bx^{h-2}$ describes a helicene. Reflection exchanges $\bx$ and $\cx$.
+
+\key{Theorem 1.} For either family and $n=h-2\ge0$, every length-$n$ word satisfies
+\[
+             \z(\bx^n)\le \z(w).
+\]
+The one-ring case is trivial. For $n\ge1$ the only minimizing words are $\bx^n$ and $\cx^n$, with one exception. In the benzenoid case at $n=2$, $\word{BC}$ and $\word{CB}$ also attain the minimum of $288$. Do\v{s}li\'c and Short already recorded this tie in [1, preprint, Corollary 4.5].
+
+\key{Theorem 2.} Put $W=(\word{AAB})^4\word{AA}$. For every $m\ge0$,
+\[
+             \ZP(W\ax^m)>\ZP(\ax^{14+m}).
+\]
+The straight chain is the unique maximizer for $4\le h\le15$. At $h=16$ the maximizers are $W$ and its reflection. These finite extremum statements use exact enumeration.
+
+\vspace{3pt}
+\begin{minipage}[c]{0.40\linewidth}
+\IfFileExists{chain.pdf}{\includegraphics[width=0.96\linewidth]{chain.pdf}}{%
+\centering\key{Attachment word}\\[5pt]
+$\word{AAB\,AAB\,AAB\,AAB\,AA}$\\[6pt]
+Each letter specifies the turn at one of the fourteen internal hexagons.}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.565\linewidth}
+\key{The first failure.} Turn left at hexagons 4, 7, 10 and 13. The graph has 96 vertices and 126 edges.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Chain & Maximal matchings\\ \midrule
+Four turns & $434\,700\,017\,131\,123$\\
+Straight & $434\,690\,779\,328\,099$\\ \midrule
+Difference & $9\,237\,803\,024$\\ \bottomrule
+\end{tabular}
+\end{center}
+Theorem 1 proves the Do\v{s}li\'c--Short conjecture [1] and the minimum claims of [2, Conjectures 5.1 and 5.2]. Theorem 2 disproves the maximum claim of [2, Conjecture 5.1].
+\end{minipage}
+\newpage
+\head{EXTREMAL MAXIMAL MATCHINGS}{THE COUNTING RULE}
+{\color{ink}\LARGE\bfseries Eight states at a cut\par}
+A matching is maximal exactly when its unmatched vertices form an independent set. Shi and Deng [4] counted benzenoid matchings by matrix products. Chen and Zhang [2, Theorems 3.2 and 4.2] gave formulas for both families. We use a common eight-state rule to compare chains.
+
+In [1] no three hexagons meet, and two share at most one edge. An interior vertex would violate the first condition or, at degree two, the second. The graph is therefore a polygon with noncrossing chords. Face adjacency gives a tree on the hexagons, a path by the chain condition. Each fusion can be drawn in the outer face.
+
+\sect{States and ring weights}
+Number a hexagon cyclically from 0 to 5. Its incoming ordered pair is $(0,1)$, and its outgoing pair is $(j+1,j)$ for $j=3,2,4$ on $\ax,\bx,\cx$ respectively. The reversed order lets us join corresponding entries across the cut. For instance, take vertex 0 at lower left and vertex 1 at upper left, numbering clockwise.
+
+At either pair, label each vertex $M$ if matched by a private ring edge, $E$ if matched elsewhere, and $U$ if unmatched. The private edges are all six edges in a phenylene. For a benzenoid omit the shared edges, whose selection will be handled at the cuts. Adjacent vertices cannot both be unmatched, leaving the ordered state list
+\[
+           MM,\ MU,\ UM,\ EE,\ ME,\ EM,\ EU,\ UE.
+\]
+Let $T_x(a,b)$ count the private edge sets realizing states $a,b$ for letter $x$. Start with load 1 on $E$ vertices and 0 elsewhere. Add 1 to both endpoints of each chosen edge. Accept exactly when
+\begin{itemize}\setlength\itemsep{0pt}\setlength\parskip{1pt}
+\item all six loads are at most 1, and on the pairs a load is 0 exactly at $U$,
+\item no two cyclically consecutive loads are 0.
+\end{itemize}
+A terminal ring has just one pair. Its analogous count is the column $f$. Reflection makes the order at the first terminal immaterial. Each entry needs at most $2^6$ trials.
+
+\sect{Gluing the rings}
+Let $K(a,b)$ be 1 for a compatible cut and 0 otherwise. In a phenylene each corresponding pair of labels across the cut must be one of $MM,MU,UM,EE$. The last case selects the joining edge. In a benzenoid the allowed pairs are $ME,EM,UU$ when the shared edge is absent. Selecting that edge gives the additional case $a=b=EE$.
+
+These rules select each nonprivate edge uniquely. Gluing accepted choices gives a matching and leaves no adjacent vertices unmatched, including across a square. Conversely a maximal matching determines every label and local choice. Thus with $M_x=T_xK$, $v=f^{\top}K$ and $M_w$ the ordered product (empty product $I$), we obtain
+\[
+               \boxed{\ \z(w)=vM_wf\ }\qquad
+\begin{array}{c|cc}
+ &v& f^{\top}\\ \hline
+\mathrm P &(5,4,4,2,3,3,2,2)&(3,1,1,2,2,2,1,1)\\
+\mathrm H &(2,1,1,3,2,2,1,1)&(1,1,1,2,2,2,1,1).
+\end{array}
+\]
+Let $J$ reverse the labels in each state, and let $\bar w$ reflect each letter of $w$ without reversing their order. Reflection gives $vJ=v$, $Jf=f$ and $JM_w=M_{\bar w}J$.
+\newpage
+\head{EXTREMAL MAXIMAL MATCHINGS}{PROOF OF THE MINIMUM}
+{\color{ink}\LARGE\bfseries Extending the first run of turns\par}
+Suppose a chain starts with $p$ left turns. We can lengthen that run while reducing the count, provided we sometimes reflect the entire remaining chain. This freedom is important. For example, $\ZP(\word{BBBCCC})=15\,386\,089$. Changing the fourth letter alone gives $\ZP(\word{BBBBCC})=15\,388\,106$, an increase. Reflecting the tail as well gives $\ZP(\bx^6)=15\,336\,152$.
+
+\key{Comparison lemma.} In both models, for any suffix $u$ the following inequalities hold.
+\begin{align*}
+\z(\bx^p\ax u)&>\z(\bx^{p+1}u) &&(p\ge0), \tag{I}\\
+\z(\bx^p\cx u)&>\z(\bx^{p+1}\bar u) &&(p\ge2), \tag{II}\\
+\z(\word{BC}x u)&>\z(\bx^3u) &&(x=\ax,\bx), \tag{IIIa}\\
+\z(\word{BCC}u)&>\z(\cx^3u). && \tag{IIIb}
+\end{align*}
+
+\key{Proof of Theorem 1 from the lemma.} Take a minimizing word. Rule I excludes an initial straight step, so by reflection a nonempty word starts with $\bx$. Consider its maximal initial run $\bx^p$. If it ends before the word does, I excludes $\ax$ and II excludes $\cx$ for $p\ge2$. This leaves only a word beginning with $\word{BC}$. Rule III rules out every third letter. Finally $\ZP(\word{BC})-\ZP(\word{BB})=3065-3064=1$ and $\ZH(\word{BC})=\ZH(\word{BB})=288$. Both uniform words have equal count by reflection. \proofend
+
+\sect{A finite certificate for the lemma}
+For a row $d$, we want $dM_uf>0$ for \emph{every} suffix. Use the following test, where $d>0$ means strictly positive in every coordinate.
+\[
+ F(d,t)=
+ \begin{cases}
+ \mathrm{true} & d>0,\\
+ \mathrm{false} & t=0\ \text{or}\ df\le0\quad\text{(if the first case fails)},\\
+ \displaystyle\bigwedge_{x\in\{\ax,\bx,\cx\}}F(dM_x,t-1) &\text{otherwise}.
+ \end{cases}
+\]
+All matrices have nonnegative entries and no zero row, and $f>0$. Hence a positive row works for any suffix. Otherwise the test checks the empty suffix and branches on its first letter. Induction on $t$ proves sufficiency, with no restriction on the length of $u$.
+
+Write $A,B,C$ for the three matrices. For I test $d=r(A-B)$ with $r=vB^p$ for $0\le p<6$. For II test $d=r(C-BJ)$ for $2\le p<6$ with the same $r$. In both cases also take $r$ to be each row of $B^6$. This suffices for $p\ge6$ since $vB^p=(vB^{p-6})B^6$ is a nonzero nonnegative combination of these rows. For III test the three rows
+\[
+        v(BCA-B^3),\qquad v(BCB-B^3),\qquad v(BCC-C^3).
+\]
+The next page gives the complete bounds for these finite tests. In II the factor $J$ changes the suffix to $\bar u$ since $JM_uf=M_{\bar u}f$.
+\newpage
+\head{EXTREMAL MAXIMAL MATCHINGS}{CERTIFICATES AND REFERENCES}
+{\color{ink}\LARGE\bfseries Exact checks and the first counterexample\par}
+Here are the results of $F$ on the indicated rows. The two margins are the least entry at a successful leaf and the least $df$ across all nodes, including the leaves. Every test succeeds, proving the comparison lemma. The recursion and the ring rule on page 2 suffice to reproduce the table.
+\begin{center}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Model & Rule & Rows & Depth & Nodes & Leaf margin & Closing margin\\ \midrule
+Phenylene & I &14&3&155&3&1\\
+& II &12&2&156&50&54\\
+& III &3&2&27&9&54\\
+Benzenoid & I &14&7&659&1&4\\
+& II &12&4&459&3&11\\
+& III &3&4&99&2&11\\ \bottomrule
+\end{tabular}
+\end{center}
+
+\sect{Proof of Theorem 2}
+In the phenylene system let $d=v(M_W-A^{14})$. For $m=0,1,2$ the values of $dA^mf$ are respectively $9\,237\,803\,024$, $78\,757\,835\,500$ and $633\,853\,419\,149$. Three straight steps make every coordinate positive.
+\[
+\begin{aligned}
+ dA^3=(&633853419149,\ 322966598799,\ 727844434781,\ 256937446083,\\
+       &231736654430,\ 480874600219,\ 151713589402,\ 315386355723).
+\end{aligned}
+\]
+Consequently even an arbitrary common continuation $u$ satisfies
+$\ZP(W\ax^3 u)>\ZP(\ax^{17}u)$. In particular, the claim holds for every $m\ge3$.
+
+For the threshold, split each length-$n$ word as $ab$ with $|a|=\lfloor n/2\rfloor$. Form all rows $vM_a$ and columns $M_b f$ and compare every dot product. For $2\le n\le14$ this gives $\sum_{n=2}^{14}3^n=7\,174\,449$ comparisons. Through $n=13$ the sole maximizing word is $\ax^n$. At $n=14$ only $W$ and $\bar W$ maximize. This finite part is reproduced by \texttt{threshold} in the accompanying verifier. \proofend
+
+\sect{Verification and prior work}
+\texttt{Chains.lean} proves both minimum inequalities and the infinite counterexample family from the recurrences. This note proves the graph correspondence and equality cases. \texttt{verify.py} checks the coefficients, comparison table and finite extrema. The maximizers for $h>16$ remain unclassified here.
+
+{\small Anand Kulkarni directed the investigation. OpenAI ChatGPT in Codex developed the proofs and code and prepared the note. This preprint has not been peer reviewed.\par}
+{\small
+[1] T. Do\v{s}li\'c and T. Short, \href{https://doi.org/10.2298/AADM161106003D}{Maximal matchings in polyspiro and benzenoid chains}, \emph{Appl. Anal. Discrete Math.} \textbf{15} (2021), 179--200, Conjecture 5.19. See also \href{https://arxiv.org/abs/1511.00590}{arXiv:1511.00590} (2015), Conjecture 5.1.\par
+[2] H. Chen and Y. Zhang, \href{https://doi.org/10.2298/FIL2533981C}{Maximal matching polynomials of phenylene and benzenoid chains}, \emph{Filomat} \textbf{39} (2025), 11981--11996, Conjectures 5.1 and 5.2.\par
+[3] K. Deng, Y. Zhao and X. Li, \href{https://doi.org/10.46793/match.96-3.33925}{Minimum maximal matchings in phenylene chains}, \emph{MATCH} \textbf{96} (2026), 997--1014. This counts only maximal matchings of minimum size.\par
+[4] L. Shi and K. Deng, \href{https://doi.org/10.1016/j.amc.2023.127922}{Counting the maximal and perfect matchings in benzenoid chains}, \emph{Appl. Math. Comput.} \textbf{447} (2023), 127922, Theorem 2.6.\par}
+\end{document}
