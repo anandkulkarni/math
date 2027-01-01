@@ -1,0 +1,5 @@
+'boundary' depends on axioms: [propext, Quot.sound]
+'closed_star' does not depend on any axioms
+'face' does not depend on any axioms
+'same_missing' depends on axioms: [propext]
+'corrected' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,7 @@
+1 1
+2 3
+3 11
+4 44
+5 186
+6 813
+Sharpness witness: six disjoint closed neighbourhoods
