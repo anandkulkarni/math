@@ -1,0 +1,92 @@
+\def\Topic{Independent domination}
+\documentclass[11pt]{article}
+\ifdefined\UseLocalFonts
+\DeclareFontFamily{TU}{tnr}{}
+\DeclareFontShape{TU}{tnr}{m}{n}{<-> "TimesNewRomanPSMT:mapping=tex-text"}{}
+\DeclareFontShape{TU}{tnr}{bx}{n}{<-> "TimesNewRomanPS-BoldMT:mapping=tex-text"}{}
+\DeclareFontShape{TU}{tnr}{m}{it}{<-> "TimesNewRomanPS-ItalicMT:mapping=tex-text"}{}
+\DeclareFontShape{TU}{tnr}{m}{sl}{<->ssub*tnr/m/it}{}
+\DeclareFontShape{TU}{tnr}{m}{sc}{<->ssub*tnr/m/n}{}
+\renewcommand{\rmdefault}{tnr}
+\fi
+\usepackage[letterpaper,margin=1in,top=0.85in,bottom=0.83in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{164F56}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink}
+\pagestyle{myheadings}
+\markright{\small\color{ink}Mathematical notes\quad\textbar\quad\Topic}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{3pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\newcommand{\heading}[2]{\noindent{\color{ink}\bfseries\Large #1\par}\vspace{3pt}\noindent{\small Anand Kulkarni\quad\textbar\quad 31 December 2026\par}\vspace{6pt}\noindent\textit{#2}\par\medskip}
+\newcommand{\sub}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\quad}
+\newcommand{\sources}{\par\bigskip\noindent{\color{ink}\bfseries References}\par\small\setlength{\parindent}{0pt}}
+\newcommand{\N}{\mathbb N}
+\raggedbottom
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{9}{9}{6}{6}
+\DeclareMathSizes{14.4}{10.95}{8}{6}
+\begin{document}
+
+\heading{An unbounded domination gap in hexagonal chains}{We disprove Conjecture 2 of Almalki and Kaemawichanurat. Even if every eight consecutive cells have equal domination and independent domination numbers, the difference for the whole chain can be arbitrarily large.}
+A dominating set meets every closed vertex neighbourhood. Write $\gamma$ for its minimum size and $i$ for the minimum with the extra requirement of independence. In [1] the proposed obstructions are two eight-cell chains $H_1,H_2$ with $(\gamma,i)=(10,11)$ and a branched eight-cell system $B(8)$.
+
+\begin{thm}For each $r\ge1$ there is a catacondensed chain of $18r+2$ hexagons containing none of the three obstructions, even as subgraphs, with
+\[
+                    \gamma=21r+3,\qquad i=22r+3 .
+\]
+\end{thm}
+
+\sub{Construction.} Start with two adjacent cells. At each further step turn the direction of the line of centres by the indicated multiple of $60^\circ$ before adding the next cell. Use $2r$ copies of
+\[
+                  w=(-1,0,-1,0,0,1,-1,1,1).
+\]
+The headings relative to the initial direction are $0,-1,-2$ in these units. Every step projects at least half a step onto heading $-1$. Thus cells three or more steps apart cannot touch. Two successive steps differ by at most $60^\circ$, so cells two steps apart cannot touch either. This gives a chain with no triple vertices.
+
+\sub{Transfer rule.} For a shared edge keep a vector of minimum costs. Its two endpoint digits record undominated (0), dominated but unselected (1), or selected (2). Charge for each vertex when first encountered. In cyclic order number the incoming edge $0,1$ and the four new vertices $2,3,4,5$. The outgoing edge in the order for the next cell is $(k+1,k)$, where $k=3+$ the turn, choosing the cyclic convention accordingly. For each input state and each subset of the four new vertices, perform the following steps.
+\begin{enumerate}
+\item Mark the two old selections and the new ones. In the independent calculation reject adjacent selections on the six-cycle.
+\item A vertex is now dominated if it was already dominated, is selected, or has a selected cycle neighbour. Reject undominated vertices off the outgoing edge.
+\item Minimize the input cost plus the size of the subset for each output state.
+\end{enumerate}
+Only the outgoing edge can interact with future cells. Thus restriction and extension of partial solutions prove this rule by induction. To start, give states $00,12,21,22$ costs $0,1,1,2$ on a bare edge, deleting $22$ for independence. Process one straight cell, the specified turns, and one final straight cell, then minimize over states without a zero digit.
+\newpage
+\sub{Periodic calculation.} The following intermediate costs are after the initial straight cell and $j$ copies of $w$, before the final cell. A blank is impossible. The columns exhaust the feasible states because an endpoint adjacent to a selection is dominated.
+\[
+\begin{array}{cc|rrrrrrr|r}
+ &j&00&01&10&11&12&21&22&\text{after final cell}\\\hline
+\gamma&1&12&12&13&13&13&13&14&14\\
+&2&23&23&23&23&23&23&24&24\\
+&3&33&33&34&34&34&34&35&35\\\hline
+i&1&13&13&13&13&13&13&&14\\
+&2&24&24&24&24&24&24&&25\\
+&3&35&35&35&35&35&35&&36
+\end{array}
+\]
+For reproducibility, the following pseudocode specifies the inner update. Arithmetic on vertex indices in the neighbour test is modulo six. Here $s$ is the state, $U$ is the new subset and $M$ the input vector.
+\begin{quote}\small
+Initialize all entries of $M'$ to infinity. For each $s,U$ put
+\[
+q_j=\begin{cases}[s_j=2]&j<2,\\ [j\in U]&j\ge2.\end{cases}
+\]
+Skip if independence is required and some $q_jq_{j+1}=1$. Set
+\[
+d_j=\begin{cases}
+2&q_j=1,\\
+1&q_{j-1}+q_{j+1}>0\text{ or }(j<2\text{ and }s_j=1),\\
+0&\text{otherwise}.
+\end{cases}
+\]
+If all digits outside $k,k+1$ are positive, put $v=(d_{k+1},d_k)$ and update $M'(v)$ to $\min(M'(v), M(s)+|U|)$.
+\end{quote}
+Adding a constant to the finite entries commutes with each update. The third row for each problem is the first plus $21$ or $22$, respectively. Hence the even rows follow from row two by the same increments every two blocks. This proves the formulas.
+
+\sub{Excluding the obstructions.} Every six-cycle in the lattice is a cell. Indeed, the net turn requires six turns of the same sign. An unchosen cell cannot have all six edges present, since all six neighbours would then be chosen, forming a cycle in the path of centres. Thus a copy of a system of edge-sharing hexagons sends its cells to distinct cells preserving shared edges. A branch is impossible, and eight cells in a path must be consecutive. For each of the nine starting offsets in $ww$, the six-turn factor gives $(10,10)$ by the same transfer rule. This excludes $H_1$ and $H_2$ by their invariant values, independently of drawing conventions.
+
+The prefix of seven turns alone already gives $(11,12)$ on nine cells, with the same exclusion argument. The periodic construction shows why forbidding those particular local patterns cannot even bound the error.
+
+\par\medskip\noindent{\small\emph{Contributions.} Anand Kulkarni directed the investigation. OpenAI ChatGPT in Codex developed the argument, wrote the verification code and prepared this note. This preprint has not been peer reviewed.\par}
+\sources
+[1] N. Almalki and P. Kaemawichanurat. \href{https://doi.org/10.3390/math10010067}{Domination and Independent Domination in Hexagonal Systems}. \emph{Mathematics} 10 (2022), 67. See Fig.~30 and Conjecture 2.
+\end{document}

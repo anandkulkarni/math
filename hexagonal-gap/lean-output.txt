@@ -1,0 +1,2 @@
+'table' depends on axioms: [propext, Lean.ofReduceBool]
+'gap' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
