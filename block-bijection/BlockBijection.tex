@@ -1,0 +1,67 @@
+\def\Topic{Pattern avoidance}
+\documentclass[11pt]{article}
+\ifdefined\UseLocalFonts
+\DeclareFontFamily{TU}{tnr}{}
+\DeclareFontShape{TU}{tnr}{m}{n}{<-> "TimesNewRomanPSMT:mapping=tex-text"}{}
+\DeclareFontShape{TU}{tnr}{bx}{n}{<-> "TimesNewRomanPS-BoldMT:mapping=tex-text"}{}
+\DeclareFontShape{TU}{tnr}{m}{it}{<-> "TimesNewRomanPS-ItalicMT:mapping=tex-text"}{}
+\DeclareFontShape{TU}{tnr}{m}{sl}{<->ssub*tnr/m/it}{}
+\DeclareFontShape{TU}{tnr}{m}{sc}{<->ssub*tnr/m/n}{}
+\renewcommand{\rmdefault}{tnr}
+\fi
+\usepackage[letterpaper,margin=1in,top=0.85in,bottom=0.83in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{164F56}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink}
+\pagestyle{myheadings}
+\markright{\small\color{ink}Mathematical notes\quad\textbar\quad\Topic}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{3pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\newcommand{\heading}[2]{\noindent{\color{ink}\bfseries\Large #1\par}\vspace{3pt}\noindent{\small Anand Kulkarni\quad\textbar\quad 31 December 2026\par}\vspace{6pt}\noindent\textit{#2}\par\medskip}
+\newcommand{\sub}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\quad}
+\newcommand{\sources}{\par\bigskip\noindent{\color{ink}\bfseries References}\par\small\setlength{\parindent}{0pt}}
+\newcommand{\N}{\mathbb N}
+\raggedbottom
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{9}{9}{6}{6}
+\DeclareMathSizes{14.4}{10.95}{8}{6}
+\begin{document}
+
+
+\heading{A schedule-preserving bijection for double words}{A block transformation gives a bijection between two classes of nonnesting words for each fixed opening and closing schedule. We derive their common generating function and distinguish a third class at six letters.}
+
+A double word on $[n]$ uses each letter twice. It is nonnesting if it has no subsequence $xyyx$ with $x\ne y$. An occurrence of a pattern is a subsequence with the specified relative order, including equalities. We write $c_n(S)$ for the number of nonnesting words avoiding all patterns in $S$ and include the empty word. The question comes from Luo's thesis [1, Table 3]. The corresponding rows were omitted from [2, Table 4]. We make no priority claim for detecting discrepancies at small indices.
+
+In a nonnesting word the first copies (openings) form a permutation $p$ and the second copies (closings) form the same permutation. Conversely one can choose $p$ and any Dyck word and close the letters in first-in, first-out order. The height at a cut is the number of letters still open. If a repeated letter in an avoidance pattern occupies consecutive positions, any occurrence of the collapsed pattern in $p$ lifts to the word by taking openings to its left and closings to its right. For a repeated middle letter in $xyyz$ the converse holds too. These opening-order observations are the content of [2, Lemmas 3.1 and 3.4]. Let $C=C(z)$ be the ordinary generating function of Dyck words by number of openings. Decomposition at the first return gives $C=1+zC^2$ with $C(0)=1$.
+
+\begin{thm}
+The sets $\{1123,1322\}$ and $\{1322,2113\}$ have the same ordinary generating function
+\[
+ F=\frac{1-zUC}{1-2zUC},\qquad U=1+zU(2U-1),\qquad U(0)=1.
+\]
+The bijection preserves the entire opening and closing schedule.
+\end{thm}
+\begin{proof}
+In the first class $p$ avoids $123,132$. Each entry is therefore the largest or second largest remaining. Split just after each choice of the largest. This gives blocks ordered from higher to lower alphabets, with each block of length $b$ standardized as $(b-1,\ldots,1,b)$. This also rules out $1123$ since at most one larger letter follows each entry. In the second class $p$ avoids $132,213$. Splitting at the largest, the entries preceding it increase and all exceed the suffix. Recursing gives blocks on the same kind of alphabets, each increasing. This suffices to rule out $2113$.
+
+In either case a $1322$ requires that its 1 and 2 come from the same block. Its 3 must precede its 1 in $p$ since $p$ avoids $132$. Hence it is a closing between the openings of 1 and 2. It comes from an earlier block, since in the first block type the only larger successor of 1 is the block maximum, and in the second type earlier letters of this block are smaller. Conversely any earlier-block closing strictly between the first and last openings of a block realizes the pattern using those two openings and the last letter's closing. Thus the same block lengths and schedule work for both classes.
+
+\newpage
+\sub{Counting the schedules.} Cut the schedule just before the first opening of each block. This attaches a run of closing steps to the block of the preceding opening. The letters being closed still follow first-in, first-out order. Let $G(u)$ count schedules of whole blocks allowed to end at height $h\ge0$, weighted by $u^h$ and $z$ per opening. Then $F=G(0)$. From height zero a nonempty block has series $C/(1-zuC)-1$, by factoring a Dyck prefix at unmatched openings. From positive height $h$, the first closing would be from an earlier block. Thus all $b$ openings of the next block must be consecutive, after which any final height from 0 to $h+b$ is possible. Summing $1+u+\cdots+u^{h+b}$ over these choices and writing $R(u)=zu/(1-zu)$ gives
+\[
+ G(u)=1+F\left(\frac{C}{1-zuC}-1\right)
+     +\frac{uR(u)(G(u)-F)-R(1)(G(1)-F)}{u-1}.
+\]
+At zero, $R(1)(G(1)-F)=(2-C)F-1$. Multiply by $u-1$ and substitute $u=U$, where $U-1=UR(U)$, cancelling $G(U)$. This substitution is valid coefficientwise since each coefficient is a polynomial in $u$. Simplification with $C(1-zC)=1$ gives the formula.
+\end{proof}
+Both counts at six are $2047$. The third set grouped with them in [1], $\{1132,3112\}$, gives $2044$ by direct enumeration. We make no all-order assertion for that third set.
+
+\par\medskip\noindent{\small\emph{Contributions.} Anand Kulkarni directed the investigation. OpenAI ChatGPT in Codex developed the argument, wrote the verification code and prepared this note. This preprint has not been peer reviewed.\par}
+\sources
+[1] A. Luo. \href{https://math.dartmouth.edu/theses/undergrad/2024/Luo-thesis.pdf}{Pattern Avoidance in Nonnesting Permutations}. Dartmouth College, 2024, Table 3.
+
+[2] S. Elizalde and A. Luo. \href{https://arxiv.org/abs/2412.00336}{Pattern avoidance in nonnesting permutations}. \emph{DMTCS} 27:1 (2025).
+
+\end{document}
