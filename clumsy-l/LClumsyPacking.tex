@@ -1,0 +1,111 @@
+\def\Topic{Clumsy packing}
+\documentclass[11pt]{article}
+\ifdefined\UseLocalFonts
+\DeclareFontFamily{TU}{tnr}{}
+\DeclareFontShape{TU}{tnr}{m}{n}{<-> "TimesNewRomanPSMT:mapping=tex-text"}{}
+\DeclareFontShape{TU}{tnr}{bx}{n}{<-> "TimesNewRomanPS-BoldMT:mapping=tex-text"}{}
+\DeclareFontShape{TU}{tnr}{m}{it}{<-> "TimesNewRomanPS-ItalicMT:mapping=tex-text"}{}
+\DeclareFontShape{TU}{tnr}{m}{sl}{<->ssub*tnr/m/it}{}
+\DeclareFontShape{TU}{tnr}{m}{sc}{<->ssub*tnr/m/n}{}
+\renewcommand{\rmdefault}{tnr}
+\fi
+\usepackage[letterpaper,margin=1in,top=0.85in,bottom=0.83in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{164F56}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink}
+\pagestyle{myheadings}
+\markright{\small\color{ink}Mathematical notes\quad\textbar\quad\Topic}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{3pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\newcommand{\heading}[2]{\noindent{\color{ink}\bfseries\Large #1\par}\vspace{3pt}\noindent{\small Anand Kulkarni\quad\textbar\quad 31 December 2026\par}\vspace{6pt}\noindent\textit{#2}\par\medskip}
+\newcommand{\sub}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\quad}
+\newcommand{\sources}{\par\bigskip\noindent{\color{ink}\bfseries References}\par\small\setlength{\parindent}{0pt}}
+\newcommand{\N}{\mathbb N}
+\raggedbottom
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{9}{9}{6}{6}
+\DeclareMathSizes{14.4}{10.95}{8}{6}
+\begin{document}
+
+\heading{Minimum maximal packings of L polyominoes}{We determine the free clumsy packing number of every L polyomino, answering Question 4.3 of Miller, O'Connor and Shank. Four copies always suffice. The two thresholds for the longer arm each increase by one when the shorter arm has just two cells.}
+
+Let $1\le a\le b$ be integers. On the integer lattice put
+\[
+ L_{a,b}=([0,a]\times\{0\})\cup(\{0\}\times[0,b]),\qquad N=a+b.
+\]
+The tile has $N+1$ cells. The board is $\{0,\ldots,N\}^2$, with the second coordinate increasing downward. A packing consists of disjoint translates of quarter-turns of the tile. Reflections are excluded. Write $c$ for the minimum number of copies in a packing to which no further copy can be added. Transposing the entire board exchanges the arms and conjugates rotations to rotations, so ordering the arms loses no cases.
+
+Miller, O'Connor and Shank [1, Theorems 3.10 and 3.11] proved that $2\le c(L_{a,b})\le5$ and that equality at the lower end holds for $a=b$. They asked which parameters give each possible value.
+
+\begin{thm}
+Let $\epsilon=1$ for $a=1$ and $\epsilon=0$ otherwise. Then
+\[
+ c(L_{a,b})=\begin{cases}2& b\le a+1+\epsilon,\\
+ 3& a+1+\epsilon<b\le2a+2+\epsilon,\\
+ 4& b>2a+2+\epsilon.\end{cases}
+\]
+\end{thm}
+In particular $c(L_{3,6})=3$ and $c(L_{2,7})=4$, confirming the two conjectures following Theorem 3.11 in [2]. The proof uses a finite computation with symbolic inequalities.
+
+\sub{Constructions.} Write $(t,x,y)$ for a clockwise rotation by $t$ quarter-turns about the tile origin followed by translation to $(x,y)$. Write $S(x,y)$ for $(0,x,y)$ together with its other three rotations about the board centre. The first row is the equal-arm construction of [1].
+\[
+\begin{array}{ll}
+\text{condition}&\text{placements}\\\hline
+b=a &(0,a,a),(0,a-1,0)\\
+b=a+1 &(0,0,a),(0,a+1,a)\\
+a=1,\ b=3 &(0,1,0),(2,3,4)\\
+a=1,\ b=4,5 &(0,0,0),(1,b+1,b-3),(3,1,b)\\
+a\ge2,\ a+2\le b\le2a+1 &(0,0,a-1),(0,b-a-1,a),(0,b,a)\\
+a\ge2,\ b=2a+2 &(0,0,a),(0,a+1,a),(0,b,a)\\
+a\ge2,\ b\ge2a+3&S(a-1,0)\\
+a=1,\ b\ge6&S(0,1)
+\end{array}
+\]
+
+\newpage
+\sub{How the verification works.} We split the constructions and the lower bounds into families indexed by arbitrary integers $u,v\ge0$. Endpoints and displacements are affine forms $c+su+tv$. Comparing the three coefficients componentwise gives a sufficient test for one form to bound another throughout a family.
+
+Each placement consists of two segments. Fixing the orientations of two tiles, one tile forbids a union of four rectangles of anchors for the other, one for each pair of segments.
+
+\sub{Checking a construction.} Treat a segment as a rectangle of zero width or height. In one coordinate, $[l,h]$ meets a translate of $[d,e]$ exactly at displacements in $[l-e,h-d]$. Apply this in both coordinates to each pair of segments. Check containment and disjointness of the displayed placements. For each orientation of an extra copy, its lexicographically first legal anchor, if one exists, has each coordinate at a board lower limit or one above a forbidden rectangle's upper limit. Indeed, decreasing that coordinate by one must violate a board limit or enter a rectangle, since otherwise we have an earlier legal anchor. Test the Cartesian product of these candidate coordinates. For each candidate impose the board conditions and branch on which of the four inequalities of each forbidden rectangle fails. Strict failure has integer margin at least one.
+
+Write each inequality as $f\ge0$, including $u,v\ge0$. In each branch eliminate $u,v$ by taking positive combinations of inequalities with opposite coefficients, retaining inequalities with zero coefficient. A negative constant, or a form bounded above by $-1$ on the nonnegative quadrant yet required to be nonnegative, closes a branch. This argument only uses necessary conditions, so real elimination is sound for the integer problem.
+
+\sub{Excluding smaller packings.} For one, two and three copies, up to permutation and simultaneous rotation, the orientation lists are respectively
+\[
+ 0,\qquad 00,01,02,\qquad 000,001,002,003,012 .
+\]
+The program checks this list by generating every orbit. For each representative, impose board containment and separation for each pair of segments. To test maximality, fix an extra orientation. Relative to each existing anchor choose one exterior half-plane for each of its four forbidden rectangles. Their intersection is a box of displacements sufficient to avoid that tile. It is safe to discard boxes, since we need only necessary conditions on a maximal packing. The verifier keeps one-sided bounds per axis, discarding intersections with incomparable bounds when necessary.
+
+For each choice of one retained box per tile, translate the boxes by the respective anchors and intersect with the board limits for the new anchor. This intersection must be empty. Since endpoints are integral, on some axis some lower bound exceeds some upper bound. For instance $X_i+l>X_j+h$ gives $X_j-X_i\le l-h-1$, with coordinate zero used for the board. This yields a disjunction of inequalities $X_i-X_j\le f(u,v)$ in existing coordinates, as do the separation tests. Compose inequalities by path addition. An upper bound implies all componentwise weaker affine bounds. Delete impossible alternatives and impose forced ones. Otherwise branch on a literal and its complement $X_j-X_i\le -1-f(u,v)$. A cycle with sum at most $-1$ or empty disjunction proves contradiction. The program aborts on an unresolved leaf.
+
+\newpage
+\sub{Lower-bound certificate.} The table gives the complete families for excluding maximal packings of size $k$ and the numbers of terminal contradictions in the orientation order above.
+\[
+\begin{array}{cll}
+k&(a,b)&\text{leaves}\\\hline
+1&(1+u,1+u+v)&1\\
+2&(2+u,4+u+v)&2,3,5\\
+2&(1,4+v)&2,3,3\\
+3&(2+u,7+2u+v)&13,8,19,7,10\\
+3&(1,6+v)&12,2,14,2,4
+\end{array}
+\]
+The first row covers all $1\le a\le b$. For $a\ge2$, the rows for two and three tiles start at $b=a+2$ and $b=2a+3$ respectively. For $a=1$ the corresponding starting points are $4$ and $6$. In each case $v$ is the excess over the starting point.
+
+\sub{Coverage of the constructions.} For $b=a$ and $b=a+1$ take $a=1+u$. The cases $a=1$ and $3\le b\le5$ are tested individually. For $a\ge2$ and $a+2\le b\le2a+1$ take
+\[
+ a=2+u+v,\qquad b=a+2+u\quad\text{or}\quad b=a+3+u.
+\]
+For fixed $a$, the choices $0\le u\le a-2$ give the intervals $[a+2,2a]$ and $[a+3,2a+1]$. For $b=2a+2$ and $b\ge2a+3$ take $a=2+u$, using $b=2a+3+v$ in the latter case. The last row uses $a=1$, $b=6+u$. These families provide maximal packings of the stated sizes. The lower-bound computation excludes every positive smaller size, and the empty packing can always be extended. This proves the theorem.
+
+\sub{Reproduction.} Run \textit{python3 verify.py} with Python 3.9 or later. The symbolic checks apply to unbounded parameters. A separate check constructs cell sets for the 40 boards with $1\le a\le5$, $a\le b\le10$. It chooses an available placement and tries each available tile meeting it, since every maximal extension must hit that placement. The Lean file proves coverage of the affine parameter families and independently enumerates the conjectured cases $(3,6)$ and $(2,7)$.
+
+\par\medskip\noindent{\small\emph{Contributions.} Anand Kulkarni directed the investigation. OpenAI ChatGPT in Codex developed the argument, wrote the verification code and prepared this note. This preprint has not been peer reviewed.\par}
+\sources
+[1] E. Miller, M. O'Connor and N. Shank. \href{https://arxiv.org/abs/2203.06675}{Clumsy Packing of Polyominoes in Finite Space}. arXiv:2203.06675 (2022), Definition 3.7, Question 4.3.
+
+[2] E. Miller, M. O'Connor and N. Shank. \href{https://journals.calstate.edu/pump/article/download/3638/3429}{Clumsy Packing of Polyominoes in Finite Space}. \emph{PUMP Journal of Undergraduate Research} 7 (2024), 51--68. See p.~60.
+\end{document}

@@ -1,0 +1,4 @@
+'LClumsyPacking.L36' depends on axioms: [propext, Lean.ofReduceBool]
+'LClumsyPacking.L27' depends on axioms: [propext, Lean.ofReduceBool]
+'LClumsyPacking.upperCoverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LClumsyPacking.lowerCoverage' depends on axioms: [propext, Classical.choice, Quot.sound]
