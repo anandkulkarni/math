@@ -1,0 +1,9 @@
+k = 1 a = (1, 1, 0) b = (1, 0, 1) leaves [2]
+k = 2 a = (3, 3, 1) b = (1, 2, 0) leaves [2, 2, 3]
+k = 2 a = (4, 3, 1) b = (2, 2, 0) leaves [2, 2, 3]
+k = 2 a = (2, 1, 1) b = (6, 3, 2) leaves [10, 5, 13]
+k = 2 a = (1, 1, 0) b = (6, 4, 1) leaves [4, 4, 4]
+k = 3 a = (4, 2, 1) b = (1, 1, 0) leaves [12, 2, 16, 2, 5]
+k = 3 a = (1, 1, 0) b = (9, 6, 1) leaves [16, 14, 26, 14, 24]
+All symbolic lower and upper checks passed
+40 independent finite checks passed

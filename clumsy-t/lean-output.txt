@@ -1,0 +1,7 @@
+'TClumsyPacking.T25' depends on axioms: [propext, Lean.ofReduceBool]
+'TClumsyPacking.T26' depends on axioms: [propext, Lean.ofReduceBool]
+'TClumsyPacking.T27' depends on axioms: [propext, Lean.ofReduceBool]
+'TClumsyPacking.T41' depends on axioms: [propext, Lean.ofReduceBool]
+'TClumsyPacking.T19' depends on axioms: [propext, Lean.ofReduceBool]
+'TClumsyPacking.upperCoverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TClumsyPacking.lowerCoverage' depends on axioms: [propext, Classical.choice, Quot.sound]
