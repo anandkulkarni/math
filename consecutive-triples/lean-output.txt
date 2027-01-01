@@ -1,0 +1,4 @@
+'ConsecutiveTriples.occurs_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConsecutiveTriples.three_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConsecutiveTriples.through_six' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'ConsecutiveTriples.examples' depends on axioms: [propext, Lean.ofReduceBool]

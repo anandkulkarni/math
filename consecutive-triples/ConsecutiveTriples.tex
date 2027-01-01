@@ -1,0 +1,70 @@
+\def\Topic{Pattern avoidance}
+\documentclass[11pt]{article}
+\ifdefined\UseLocalFonts
+\DeclareFontFamily{TU}{tnr}{}
+\DeclareFontShape{TU}{tnr}{m}{n}{<-> "TimesNewRomanPSMT:mapping=tex-text"}{}
+\DeclareFontShape{TU}{tnr}{bx}{n}{<-> "TimesNewRomanPS-BoldMT:mapping=tex-text"}{}
+\DeclareFontShape{TU}{tnr}{m}{it}{<-> "TimesNewRomanPS-ItalicMT:mapping=tex-text"}{}
+\DeclareFontShape{TU}{tnr}{m}{sl}{<->ssub*tnr/m/it}{}
+\DeclareFontShape{TU}{tnr}{m}{sc}{<->ssub*tnr/m/n}{}
+\renewcommand{\rmdefault}{tnr}
+\fi
+\usepackage[letterpaper,margin=1in,top=0.85in,bottom=0.83in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{164F56}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink}
+\pagestyle{myheadings}
+\markright{\small\color{ink}Mathematical notes\quad\textbar\quad\Topic}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{3pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\newcommand{\heading}[2]{\noindent{\color{ink}\bfseries\Large #1\par}\vspace{3pt}\noindent{\small Anand Kulkarni\quad\textbar\quad 31 December 2026\par}\vspace{6pt}\noindent\textit{#2}\par\medskip}
+\newcommand{\sub}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\quad}
+\newcommand{\sources}{\par\bigskip\noindent{\color{ink}\bfseries References}\par\small\setlength{\parindent}{0pt}}
+\newcommand{\N}{\mathbb N}
+\raggedbottom
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{9}{9}{6}{6}
+\DeclareMathSizes{14.4}{10.95}{8}{6}
+\begin{document}
+
+
+\heading{From nonnesting words to consecutive triples}{When $1231$ and $3213$ are forbidden, no more than two letters can be open at once. This turns the enumeration of sixteen sets of forbidden patterns into ordinary permutation problems on consecutive triples.}
+
+A double word on $[n]$ uses each letter twice. It is nonnesting if it has no subsequence $xyyx$ with $x\ne y$. An occurrence of a pattern is a subsequence with the specified relative order, including equalities. We write $c_n(S)$ for the number of nonnesting words avoiding all patterns in $S$ and include the empty word. The question comes from Luo's thesis [1, Table 3]. The corresponding rows were omitted from [2, Table 4]. We make no priority claim for detecting discrepancies at small indices.
+
+In a nonnesting word the first copies (openings) form a permutation $p$ and the second copies (closings) form the same permutation. Conversely one can choose $p$ and any Dyck word and close the letters in first-in, first-out order. The height at a cut is the number of letters still open. These are the usual opening-order observations of [2].
+
+\begin{thm}
+Suppose every pattern in $S$ has the form $xyzx$ with three distinct ranks and that $1231,3213\in S$. Let $b_m$ count ordinary permutations avoiding each $yxz$ as a consecutive triple for $xyzx\in S$. Then
+\[
+            \sum_{n\ge0} c_n(S)\frac{z^n}{n!}
+                 =\left(1-\sum_{m\ge1}b_m\frac{z^m}{m!}\right)^{-1}.
+\]
+\end{thm}
+\begin{proof}
+Three simultaneously open letters would yield $abcabc$ as a subsequence. Starting cyclically at the least letter gives $1231$ if the next letter is the middle one. Otherwise starting at the largest gives $3213$. Each cyclic start is available in the six symbols. Thus the opening height is at most two.
+
+Cut the schedule whenever the height returns to zero. Within each component, height at most two forces all intermediate steps. At height two close the earlier letter. At height one open unless ending the component. Apart from singleton components, consecutive letters in the opening order cross and no others do. An interior letter $x$ has exactly the closing of its predecessor $y$ and the opening of its successor $z$ between its two copies, in that order. End letters have at most one enclosed symbol. So each prohibited subsequence is exactly the indicated consecutive triple in a component. Conversely any ordered list of such labelled components produces an avoider. For prescribed component sizes $m_j$ summing to $n$, distributing labels contributes $n!/\prod_j m_j!$, giving the geometric series.
+\end{proof}
+
+\newpage
+\sub{Two applications.} For all six patterns this recovers [2, Theorem 3.32]. For the base pair the component problem is known [3, Section 3.3, Proposition 3, by reversal]. It forbids $213,231$, so the first member of each consecutive triple must lie outside the interval between the others. For an explicit recurrence let $D_m(i,j)$ count components starting at the two distinct ranks $i,j$. Then $D_2(i,j)=1$ and
+\[
+ D_m(i,j)=\sum_{\substack{k\ne i,j\\ (i-j)(i-k)>0}}
+ D_{m-1}(j-[j>i],k-[k>i])
+\]
+by deleting and standardizing the first entry. Here brackets indicate truth values. Thus $b_1=1$ and summing over $i\ne j$ gives $b_2,\ldots,b_6=2,4,10,30,108$. The count at six is $16448$ versus $16440$ for the proposed trigonometric series.
+
+Adding $3123$ also forbids $132$. There are then no peaks, so a component decreases to 1 and then increases. If both sides occur the left neighbour of 1 exceeds the right one, by avoidance of $213$. For $m\ge2$ either everything decreases or 2 is on the right with every larger entry free to choose its side. Hence $b_m=1+2^{m-2}$ for $m\ge2$. The positive-size component series is $(e^z-1)+\frac14(e^{2z}-1-2z)$. The double-word exponential generating function is $4/(9+2z-4e^z-e^{2z})$, giving $21$ at three instead of the proposed $20$.
+
+\par\medskip\noindent{\small\emph{Contributions.} Anand Kulkarni directed the investigation. OpenAI ChatGPT in Codex developed the argument, wrote the verification code and prepared this note. This preprint has not been peer reviewed.\par}
+\sources
+[1] A. Luo. \href{https://math.dartmouth.edu/theses/undergrad/2024/Luo-thesis.pdf}{Pattern Avoidance in Nonnesting Permutations}. Dartmouth College, 2024, Table 3.
+
+[2] S. Elizalde and A. Luo. \href{https://arxiv.org/abs/2412.00336}{Pattern avoidance in nonnesting permutations}. \emph{DMTCS} 27:1 (2025).
+
+[3] S. Kitaev and T. Mansour. \href{https://arxiv.org/pdf/math/0209340}{On multi-avoidance of generalized patterns}. arXiv:math/0209340 (2002).
+
+\end{document}
