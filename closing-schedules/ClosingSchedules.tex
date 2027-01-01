@@ -1,0 +1,77 @@
+\def\Topic{Pattern avoidance}
+\documentclass[11pt]{article}
+\ifdefined\UseLocalFonts
+\DeclareFontFamily{TU}{tnr}{}
+\DeclareFontShape{TU}{tnr}{m}{n}{<-> "TimesNewRomanPSMT:mapping=tex-text"}{}
+\DeclareFontShape{TU}{tnr}{bx}{n}{<-> "TimesNewRomanPS-BoldMT:mapping=tex-text"}{}
+\DeclareFontShape{TU}{tnr}{m}{it}{<-> "TimesNewRomanPS-ItalicMT:mapping=tex-text"}{}
+\DeclareFontShape{TU}{tnr}{m}{sl}{<->ssub*tnr/m/it}{}
+\DeclareFontShape{TU}{tnr}{m}{sc}{<->ssub*tnr/m/n}{}
+\renewcommand{\rmdefault}{tnr}
+\fi
+\usepackage[letterpaper,margin=1in,top=0.85in,bottom=0.83in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{164F56}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink}
+\pagestyle{myheadings}
+\markright{\small\color{ink}Mathematical notes\quad\textbar\quad\Topic}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{3pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\newcommand{\heading}[2]{\noindent{\color{ink}\bfseries\Large #1\par}\vspace{3pt}\noindent{\small Anand Kulkarni\quad\textbar\quad 31 December 2026\par}\vspace{6pt}\noindent\textit{#2}\par\medskip}
+\newcommand{\sub}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\quad}
+\newcommand{\sources}{\par\bigskip\noindent{\color{ink}\bfseries References}\par\small\setlength{\parindent}{0pt}}
+\newcommand{\N}{\mathbb N}
+\raggedbottom
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{9}{9}{6}{6}
+\DeclareMathSizes{14.4}{10.95}{8}{6}
+\begin{document}
+
+
+\heading{Closing schedules for three forbidden patterns}{For nonnesting double words avoiding $1123$, $2113$ and $2311$, we determine all possible closing schedules. Their number, summed over opening orders, is $(n^2+11n-20)/2$ for $n\ge3$.}
+
+A double word on $[n]$ uses each letter twice. It is nonnesting if it has no subsequence $xyyx$ with $x\ne y$. An occurrence of a pattern is a subsequence with the specified relative order, including equalities. We write $c_n(S)$ for the number of nonnesting words avoiding all patterns in $S$ and include the empty word. The question comes from Luo's thesis [1, Table 3]. The corresponding rows were omitted from [2, Table 4]. We make no priority claim for detecting discrepancies at small indices.
+
+In a nonnesting word the first copies (openings) form a permutation $p$ and the second copies (closings) form the same permutation. Conversely one can choose $p$ and any Dyck word and close the letters in first-in, first-out order. The height at a cut is the number of letters still open. If a repeated letter in an avoidance pattern occupies consecutive positions, any occurrence of the collapsed pattern in $p$ lifts to the word by taking openings to its left and closings to its right. For a repeated middle letter in $xyyz$ the converse holds too. These opening-order observations are the content of [2, Lemmas 3.1 and 3.4].
+
+\begin{thm}For $S=\{1123,2113,2311\}$ and $n\ge3$,
+\[
+                        c_n(S)=(n^2+11n-20)/2 .
+\]
+\end{thm}
+\begin{proof}
+The opening order avoids $123,213,231$. Thus $p=L\,1\,R$, where both parts decrease and every letter of $L$ exceeds every letter of $R$. Indeed an ascent on the left gives $231$, one on the right gives $123$, and a reversed comparison across the cut gives $213$. Conversely these orders avoid all three. Write $a$ for the position of 1. Let $d_j$ count openings before closing $p_j$. Every weakly increasing list with $j\le d_j\le n$ determines exactly one schedule.
+
+For $2311$, an ascent before the opening of a smaller letter cannot use 1. It must be the opening of $p_l$ followed by the closing of $p_j$ for $j<l\le d_j$ with both indices different from $a$. If $d_j<n$, the final letter $p_n$ in the opening order is smaller than both and completes the pattern with its two copies. Thus for $j\ne a$ we need $d_j\in\{j,n\}$, with the extra possibility $d_{a-1}=a$ when defined.
+
+\newpage
+\sub{The right side.}
+Only 1 has larger letters later in $p$, so only it can be repeated in $1123$. Put $h=d_a$. An ascent after its closing exists precisely when some $j>a$ has $d_j>\max(j,h)$, again using a later opening and an earlier closing. Therefore $d_j=\max(j,h)$ for $j>a$. Together the two tests force $h\in\{a,a+1,n\}\cap[n]$. They suffice because avoidance of $2113$ follows from $p$.
+
+For $h<n$ the left list is the identity with the optional change $d_{a-1}=a$ if $a>1$. For $h=n$ the left list is the identity with an arbitrary suffix replaced by $n$'s, or just the extra change $d_{a-1}=a$ when $1<a<n$. The possibilities split as follows. A column records zero when that value of $h$ is either impossible or already counted as $n$.
+\[
+\begin{array}{c|ccc|c}
+a& h=a<n & h=a+1<n & h=n &\text{total}\\\hline
+1&1&1&1&3\\
+2\le a\le n-2&2&2&a+1&a+5\\
+n-1&2&0&n&n+2\\
+n&0&0&n&n
+\end{array}
+\]
+Since $a$ fixes the opening permutation, summing the last column gives
+\[
+3+\sum_{a=2}^{n-2}(a+5)+(n+2)+n=(n^2+11n-20)/2.
+\]
+The sum is empty for $n=3$.
+\end{proof}
+For example $c_8=66$, whereas the logarithmic expression in [1] gives $64$.
+
+\par\medskip\noindent{\small\emph{Contributions.} Anand Kulkarni directed the investigation. OpenAI ChatGPT in Codex developed the argument, wrote the verification code and prepared this note. This preprint has not been peer reviewed.\par}
+\sources
+[1] A. Luo. \href{https://math.dartmouth.edu/theses/undergrad/2024/Luo-thesis.pdf}{Pattern Avoidance in Nonnesting Permutations}. Dartmouth College, 2024, Table 3.
+
+[2] S. Elizalde and A. Luo. \href{https://arxiv.org/abs/2412.00336}{Pattern avoidance in nonnesting permutations}. \emph{DMTCS} 27:1 (2025).
+
+\end{document}
