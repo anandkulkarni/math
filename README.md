@@ -85,6 +85,7 @@ The proof reduces the search to 736 exponent assignments. The [verifier](https:/
 | --- | --- | --- | --- | --- |
 | [The missing arc in the Wang–Tian problem](wang-tian-four/) | [PDF](wang-tian-four/note.pdf) | [TeX](wang-tian-four/note.tex) | [Lean (partial)](wang-tian-four/Counts.lean) · [Python](wang-tian-four/check.py) | None |
 | [A hypercube test for ultra NT-balance](nt-balance/) | [PDF](nt-balance/NTBalance.pdf) | [TeX](nt-balance/NTBalance.tex) | [Lean](nt-balance/NTBalance.lean) · [Python](nt-balance/verify_tang.py) | None |
+| [Extremal maximal matchings in hexagonal chains](chain-matchings/) | [PDF](chain-matchings/Chain-Matchings.pdf) | [TeX](chain-matchings/Chain-Matchings.tex) | [Lean (partial)](chain-matchings/Chains.lean) · [Python](chain-matchings/verify.py) | [Counts](chain-matchings/checks.txt) |
 
 For every order at least eight, the maximum arc count without a 4-strongly connected subdigraph falls one short of Wang and Tian’s prediction exactly when the order is not divisible by three.
 
@@ -94,6 +95,10 @@ For every order at least eight, the maximum arc count without a 4-strongly conne
 **[Ultra NT-balance](nt-balance/).** For a connected graph of diameter $D$, ordinary NT-balance of its Cartesian product with a hypercube of dimension $\max(0,D-3)$ is equivalent to ultra NT-balance of the original graph. The two properties coincide through diameter three. [Luke Michael Ayre’s example](https://github.com/LuminaBench/solved-conjectures/blob/44e0407f07d250ee82c6bd9a2bf503223c9ff0b0/solves/nt-distance-balance/paper.tex) shows the bound is sharp.
 
 *December 30, 2026. Anand Kulkarni directed the project. OpenAI ChatGPT developed the proof and checks. Lean 4.19.0 verified the theorem and sharpness. Python independently checked the graph. This note has not been peer reviewed.*
+
+**[Hexagonal chains](chain-matchings/).** Helicenes minimize the number of maximal matchings in both benzenoid and phenylene chains. Došlić and Short recorded the four-ring benzenoid tie. The straight phenylene chain first loses at 16 hexagons. Turning left at hexagons 4, 7, 10 and 13 and going straight elsewhere beats it at every length from 16 onward.
+
+*December 31, 2026. Anand Kulkarni directed the investigation. OpenAI ChatGPT in Codex developed the proofs and code. Lean 4.19.0 verified the recurrence inequalities. Python checked all 7,174,449 words from 4 through 16 hexagons for the phenylene maximum. The paper proves the graph correspondence and equality cases. This preprint has not been peer reviewed.*
 
 ## Enumerative combinatorics
 
