@@ -1,0 +1,120 @@
+\def\Topic{Matching energy}
+\documentclass[11pt]{article}
+\ifdefined\UseLocalFonts
+\DeclareFontFamily{TU}{tnr}{}
+\DeclareFontShape{TU}{tnr}{m}{n}{<-> "TimesNewRomanPSMT:mapping=tex-text"}{}
+\DeclareFontShape{TU}{tnr}{bx}{n}{<-> "TimesNewRomanPS-BoldMT:mapping=tex-text"}{}
+\DeclareFontShape{TU}{tnr}{m}{it}{<-> "TimesNewRomanPS-ItalicMT:mapping=tex-text"}{}
+\DeclareFontShape{TU}{tnr}{m}{sl}{<->ssub*tnr/m/it}{}
+\DeclareFontShape{TU}{tnr}{m}{sc}{<->ssub*tnr/m/n}{}
+\renewcommand{\rmdefault}{tnr}
+\fi
+\usepackage[letterpaper,margin=1in,top=0.85in,bottom=0.83in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{164F56}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink}
+\pagestyle{myheadings}
+\markright{\small\color{ink}Mathematical notes\quad\textbar\quad\Topic}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{3pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\newcommand{\heading}[2]{\noindent{\color{ink}\bfseries\Large #1\par}\vspace{3pt}\noindent{\small Anand Kulkarni\quad\textbar\quad 31 December 2026\par}\vspace{6pt}\noindent\textit{#2}\par\medskip}
+\newcommand{\sub}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\quad}
+\newcommand{\sources}{\par\bigskip\noindent{\color{ink}\bfseries References}\par\small\setlength{\parindent}{0pt}}
+\newcommand{\N}{\mathbb N}
+\raggedbottom
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{9}{9}{6}{6}
+\DeclareMathSizes{14.4}{10.95}{8}{6}
+\begin{document}
+
+\heading{The first matching energies of odd unicyclic graphs}{For odd order and odd girth we determine the initial ranking proposed by Chen, Liu and Shi. A common polynomial bound for branched competitors reduces the proof to nine rational interval estimates.}
+
+All graphs here are simple. Write $M_G(t)=\sum_k m_k(G)t^k$ for the generating polynomial of matchings by size. Matching energy is the sum of absolute values of the roots of $\sum_k(-1)^k m_k(G)x^{n-2k}$. We use the Coulson formula [1, Section 2], after a change of variable,
+\[
+ \operatorname{ME}(G)=\frac{2}{\pi}\int_0^\infty \log M_G(1/x^2)\,dx .
+\]
+Write $\preceq$ for coefficientwise comparison. A strict comparison of polynomials implies a strict energy comparison.
+
+\begin{thm}Among connected unicyclic graphs of odd order $n\ge7$ and odd girth, the first $1+\lfloor(n+1)/4\rfloor$ graphs in strictly decreasing order of matching energy are the cycle followed by the cycles of lengths $n-2,n-4,\ldots,2\lfloor n/4\rfloor+1$, each with the remaining vertices attached as a single path.
+\end{thm}
+This covers the odd girths asked for in [1, Section 5] and includes the odd girth just below $n/2$ when $n\equiv3\bmod4$. We give the list explicitly because the final rank as printed can be fractional. Orders three and five follow from the cycle and fixed-girth comparisons in [1]. Chen and Liu [2] study the bipartite version. Their adjacent-attachment reductions motivate the comparison below.
+
+\sub{Path comparisons.} Put $F_j=M_{P_j}$, where $P_j$ has $j$ vertices. Then $F_{-1}=0$, $F_0=F_1=1$, $F_j=F_{j-1}+tF_{j-2}$ for $j\ge2$. Every forest on $j$ vertices is bounded by $F_j$ by deletion at a leaf, separating the cases where its incident edge is absent or present. Isolated vertices can simply be removed. We also use
+\[
+ F_iF_j\preceq F_2 F_{i+j-2}\quad (i,j\ge1,\ i+j\ge3)
+\]
+from [1, Lemma 2.4]. Let $T_h$ denote the polynomial of the cycle of length $h$ with one path of $p=n-h$ extra vertices. Deleting a cycle edge incident to the attachment gives
+\[
+ T_h=F_n+tF_pF_{h-2}.
+\]
+This includes $p=0$. By [1, Lemma 3.1] these polynomials strictly decrease as $p$ increases in steps of two. It remains to exclude non-path attachments from the claimed segment.
+
+\newpage
+\begin{lem}Every graph in the theorem outside this cycle-with-path family satisfies
+\[
+                 M_G\preceq H:=F_n+tF_2^2F_{n-6}.
+\]
+\end{lem}
+\begin{proof}
+First suppose at least two edges leave the cycle, possibly at the same vertex. Cut one such edge, detaching a tree on $s$ vertices. Matchings omitting the edge have polynomial bounded by $F_s$ times the cycle-with-path polynomial of order $n-s$ and girth $h$, by the coefficient version of [1, Lemma 2.3]. Matchings using it contribute at most $tF_{s-1}F_{n-s-1}$, since deleting its endpoints destroys the cycle. Both bounds are attained together if paths of lengths $s,p-s$ are attached at adjacent cycle vertices and the first path is cut. Conditioning instead on the cycle edge between those vertices gives
+\[
+ M_G\preceq F_n+tF_sF_{p-s}F_{h-2}.
+\]
+The three positive indices sum to $n-2\ge5$. Some pair sums to at least four. Apply the two-path inequality to that pair and then to the residual index and the third index, whose sum is $n-4\ge3$.
+
+Otherwise follow the unique edge out to the first fork, at distance $d\ge1$ from the cycle. Choose one child subtree of order $b$, and let $c$ be the total order of the others. Both are positive. Replace the children by two paths of orders $b,c$. This can only increase the polynomial. Indeed, with the incoming edge absent the rooted part including the fork is bounded by $F_{b+c+1}$, and with the edge present the part excluding the fork is bounded by $F_b F_c$. Both are attained by the replacement.
+
+For the resulting forked graph $Y$, condition on the edge entering the fork and compare with a single tail. The difference for matchings omitting this edge vanishes. For those using it apply $F_{b+c}-F_bF_c=tF_{b-1}F_{c-1}$ to obtain, with $p=b+c+d$,
+\[
+ T_h-M_Y=t^2 F_{b-1}F_{c-1}(F_{h+d-2}+tF_{h-2}F_{d-2}).
+\]
+For $d=1$ the remaining cycle part is just $P_{h-1}$. Consequently $(H-M_Y)/t$ equals
+\[
+ F_2^2F_{n-6}-F_p F_{h-2}
+ +t F_{b-1}F_{c-1}(F_{h+d-2}+tF_{h-2}F_{d-2}).
+\]
+It satisfies the path recurrence separately in each of $b,c,d,h$, since each variable occurs in only one factor per product. For $h=3,5,6$ and $b,c,d\in\{1,2\}$ the 24 bases have nonnegative coefficients. Check them by replacing $F_j$ by $\sum_{k=0}^{\lfloor j/2\rfloor}\binom{j-k}{k}t^k$ and $F_{-1}$ by zero, as in the accompanying checker. Induct first in $b,c,d$, then in $h$ starting at $5,6$. The $h=3$ bases cover the remaining girth.
+\end{proof}
+\newpage
+\sub{Comparing the envelope.} Take $h=2\lfloor n/4\rfloor+1$ and $p=n-h$. Set $z=u^2$ and $x=(1-z)/u$ for $0<u<1$. Write $S_j=1+z+\dots+z^{j-1}$ and $f=(1-z+z^2)^2$. By the path recurrence,
+\[
+ F_j(1/x^2)=\frac{1-(-z)^{j+1}}{(1-z)^j(1+z)}.
+\]
+Hence $T_h/H=(A+zB)/(A+zC)$ at $t=1/x^2$, where
+\[
+ A=(1+z)S_{n+1},\qquad B=(1+z^{p+1})S_{h-1},\qquad C=f(1+z)S_{n-5}.
+\]
+For $n\ge23$ a lower bound for this ratio is given by the $n=23$ data with $C$ replaced by $fA$. Indeed $C/A\le f$ and
+\[
+ \frac B{S_{n+1}}=1-\frac{(1-z)z^n+z^{h-1}-z^{p+1}}{1-z^{n+1}}.
+\]
+Here $h-1\ge10$ and $p+1\le h-1+3$, so the last difference in the numerator is at most $z^{10}(1-z^3)$, its value at $23$. The denominator increases. This proves the lower comparison.
+
+Since $|dx/du|=(1+z)/z$ and $\log v\ge1-1/v$, it suffices in each of nine cases to prove
+\[
+        \int_0^1 \frac{(1+z)(B-C)}{A+zB}\,du>0.
+\]
+Here $C=f(1+z)S_j$ with $j=n-5$ except that $j=24$ at $n=23$. On interval $[i/1024,(i+1)/1024]$ let $a,b$ be the squares of its endpoints. Set $D=A+zB$ and
+\[
+ R=B(a)-\max(f(a),f(b))(1+b)S_j(b),\quad
+ L_i=\begin{cases}R(1+a)/D(b)&R\ge0,\\R(1+b)/D(a)&R<0.\end{cases}
+\]
+Convexity of $f$ and monotonicity of $B,S_j,D$ give a lower bound $L_i$ for the integrand throughout. Integer summation gives the following values of $\sum_{i=0}^{1023}\lfloor10^6 L_i\rfloor$.
+\[
+\begin{array}{cr@{\qquad}cr@{\qquad}cr}
+n&\text{sum}&n&\text{sum}&n&\text{sum}\\\hline
+7&71674587&13&42731229&19&17600476\\
+9&78261402&15&31056147&21&25602735\\
+11&25795687&17&19579053&23&3592243
+\end{array}
+\]
+All nine sums are positive, completing the proof. The two supplied implementations use rational evaluation and homogeneous integer polynomials respectively.
+
+\par\medskip\noindent{\small\emph{Contributions.} Anand Kulkarni directed the investigation. OpenAI ChatGPT in Codex developed the argument, wrote the verification code and prepared this note. This preprint has not been peer reviewed.\par}
+\sources
+[1] L. Chen, J. Liu and Y. Shi. \href{https://match.pmf.kg.ac.rs/electronic_versions/Match75/n2/match75n2_315-330.pdf}{Bounds on the Matching Energy of Unicyclic Odd-Cycle Graphs}. \emph{MATCH} 75 (2016), 315--330.
+
+[2] L. Chen and J. Liu. \href{https://doi.org/10.1016/j.amc.2015.06.115}{The bipartite unicyclic graphs with the first $\lfloor(n-3)/4\rfloor$ largest matching energies}. \emph{Appl. Math. Comput.} 268 (2015), 644--656.
+\end{document}

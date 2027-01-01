@@ -1,0 +1,2 @@
+'forkCases' does not depend on any axioms
+'intervals' depends on axioms: [Lean.ofReduceBool]

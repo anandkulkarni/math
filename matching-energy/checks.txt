@@ -1,0 +1,14 @@
+24 coefficient bases passed
+7 3 71674587
+9 5 78261402
+11 5 25795687
+13 7 42731229
+15 7 19579053
+17 9 31056147
+19 9 17600476
+21 11 25602735
+23 11 3592243
+7 23 odd-unicyclic isomorphism classes
+9 155 odd-unicyclic isomorphism classes
+11 1116 odd-unicyclic isomorphism classes
+13 8417 odd-unicyclic isomorphism classes
