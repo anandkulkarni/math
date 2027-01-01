@@ -1,0 +1,80 @@
+\def\Topic{Pattern avoidance}
+\documentclass[11pt]{article}
+\ifdefined\UseLocalFonts
+\DeclareFontFamily{TU}{tnr}{}
+\DeclareFontShape{TU}{tnr}{m}{n}{<-> "TimesNewRomanPSMT:mapping=tex-text"}{}
+\DeclareFontShape{TU}{tnr}{bx}{n}{<-> "TimesNewRomanPS-BoldMT:mapping=tex-text"}{}
+\DeclareFontShape{TU}{tnr}{m}{it}{<-> "TimesNewRomanPS-ItalicMT:mapping=tex-text"}{}
+\DeclareFontShape{TU}{tnr}{m}{sl}{<->ssub*tnr/m/it}{}
+\DeclareFontShape{TU}{tnr}{m}{sc}{<->ssub*tnr/m/n}{}
+\renewcommand{\rmdefault}{tnr}
+\fi
+\usepackage[letterpaper,margin=1in,top=0.85in,bottom=0.83in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{164F56}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink}
+\pagestyle{myheadings}
+\markright{\small\color{ink}Mathematical notes\quad\textbar\quad\Topic}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{3pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\newcommand{\heading}[2]{\noindent{\color{ink}\bfseries\Large #1\par}\vspace{3pt}\noindent{\small Anand Kulkarni\quad\textbar\quad 31 December 2026\par}\vspace{6pt}\noindent\textit{#2}\par\medskip}
+\newcommand{\sub}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\quad}
+\newcommand{\sources}{\par\bigskip\noindent{\color{ink}\bfseries References}\par\small\setlength{\parindent}{0pt}}
+\newcommand{\N}{\mathbb N}
+\raggedbottom
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{9}{9}{6}{6}
+\DeclareMathSizes{14.4}{10.95}{8}{6}
+\begin{document}
+
+
+\heading{Two enumerations by the extreme letter}{Splitting a nonnesting double word at its largest or smallest letter leads to two different generating functions in the Catalan series. Both give exact counts for four-pattern classes proposed in 2024.}
+
+A double word on $[n]$ uses each letter twice. It is nonnesting if it has no subsequence $xyyx$ with $x\ne y$. An occurrence of a pattern is a subsequence with the specified relative order, including equalities. We write $c_n(S)$ for the number of nonnesting words avoiding all patterns in $S$ and include the empty word. The question comes from Luo's thesis [1, Table 3]. The corresponding rows were omitted from [2, Table 4]. We make no priority claim for detecting discrepancies at small indices.
+
+In a nonnesting word the first copies (openings) form a permutation $p$ and the second copies (closings) form the same permutation. Conversely one can choose $p$ and any Dyck word and close the letters in first-in, first-out order. The height at a cut is the number of letters still open. If a repeated letter in an avoidance pattern occupies consecutive positions, any occurrence of the collapsed pattern in $p$ lifts to the word by taking openings to its left and closings to its right. For a repeated middle letter in $xyyz$ the converse holds too. These opening-order observations are the content of [2, Lemmas 3.1 and 3.4].
+
+\sub{Decompositions at an extreme letter.} Put $C=C(z)=1+zC^2$ with constant term one, the ordinary generating function for Catalan numbers. Ordinary permutations avoiding $231$ are counted by $C$ by splitting at their maximum, with all left values below all right values. The analogous split for $213$ is at the minimum. A paired block is a string of consecutive equal pairs.
+
+\begin{thm}
+Let $B,D$ denote the ordinary generating functions for the respective sets
+\[
+ \{1231,1213,2132,2231\},\qquad \{1312,2132,2213,3231\}.
+\]
+Then, with $K=z(1+z)C$,
+\[
+                B=\frac{1-K}{1-2K},\qquad D=\frac{1+z^2 C}{1-K}.
+\]
+\end{thm}
+\begin{proof}
+For $B$, avoidance of $2231$ forces $p=L\,n\,R$ avoiding $231$, with $L<R$. Two letters in $L$ cannot cross (alternate), since their alternating copies contain $xyx$ with $x<y$, followed by the closing $n$, giving $1213$. A letter of $L$ crossing one of $R$ gives the same violation. Thus $L$ is paired, except that its last letter can close after the opening of $n$. In this case it must be the largest of $L$, since an earlier larger pair followed by $n$ and that letter gives $2231$. Deleting this last maximum leaves an arbitrary $231$-avoider, and conversely appending a maximum preserves avoidance.
+
+
+At most one letter of $R$ can open before $n$ closes. Two such openings $u,v$ would give $u\,v\,n\,u$, realizing $1231$ or $2132$. When both sides cross $n$, the last left letter closes before the first right opening. The right word is arbitrary in the class, with two choices for the position of the closing $n$ when nonempty.
+
+To see sufficiency, delete the copies of $n$. No forbidden pattern bridges the separated left and right alphabets. The only candidate is $1213$, which needs a crossing on the paired left. For a pattern involving $n$, the maximum occurs once. In $1231$ or $2132$ it would be third. Yet if a letter straddles a copy of $n$, its opening immediately precedes that copy. At the first $n$ only the last left letter can straddle it, and at the second $n$ only the first right letter can do so. This leaves no room for the second symbol of either pattern. In $313212$, for example, the two copies of 1 enclose both 3 and 2, but 1 opens immediately before the second 3. In $1213$ a crossing would have to precede the maximum, and in $2231$ an earlier larger pair would have to precede the last left letter's closing across $n$. Both are excluded. Thus
+\[
+                  B=1+z(C+zC)(2B-1).
+\]
+
+\newpage
+\sub{Splitting at the minimum.} For $D$, the pattern $2213$ forces $p=L\,1\,R$ avoiding $213$ with $L>R$. Alternation in $L$ gives $xyx$ with $x>y$ followed by the closing 1, hence $3231$. If $R$ is nonempty no left letter $x$ crosses 1, since $1\,x\,1\,y$ with a right letter $y$ taken at its closing gives $1312$. With $R$ empty the optional last left letter crossing 1 must be the least in $L$, by $2213$ using any earlier smaller pair. Appending a minimum preserves $213$-avoidance.
+
+If a right letter crosses 1 it must be the smallest right letter by $1312$, so only one can cross. It cannot cross another right letter $y$, since $2\,1\,y\,2$ would give $2132$. Thus there are three forms. A paired left part precedes $11$ and an arbitrary right word, or precedes $1212$ and an arbitrary residual right word. In the last form the right part is empty and the least left letter crosses 1.
+
+These forms suffice. A paired prefix above all remaining letters creates no crossing. A $2213$ occurrence crossing this cut is impossible because the last symbol would need to exceed the initial pair. The boundary $1212$ permits neither an intermediate value between 1 and 2 for $1312$ nor a value below 1 for $3231$. Neither pair closes before a smaller letter followed by a larger one, and neither encloses two letters for $2132$. The exceptional final crossing likewise uses just 2 and 1. We obtain
+\[
+                  D=1+zCD+z^2 CD+z^2 C .
+\]
+\end{proof}
+For instance, a paired prefix of length $2j$ contributes $[z^j]C$ choices. The letter values are determined by the sizes of the two parts, so no binomial factor occurs in either equation. The first counts at $n=3,4,5,6$ are $15,59,235,946$ for $B$ and $10,30,93,300$ for $D$. The expression indexed by A199210 for $B$ gives $939$ at six.
+
+\par\medskip\noindent{\small\emph{Contributions.} Anand Kulkarni directed the investigation. OpenAI ChatGPT in Codex developed the argument, wrote the verification code and prepared this note. This preprint has not been peer reviewed.\par}
+\sources
+[1] A. Luo. \href{https://math.dartmouth.edu/theses/undergrad/2024/Luo-thesis.pdf}{Pattern Avoidance in Nonnesting Permutations}. Dartmouth College, 2024, Table 3.
+
+[2] S. Elizalde and A. Luo. \href{https://arxiv.org/abs/2412.00336}{Pattern avoidance in nonnesting permutations}. \emph{DMTCS} 27:1 (2025).
+
+\end{document}
