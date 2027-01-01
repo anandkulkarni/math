@@ -1,0 +1,3 @@
+'gain' depends on axioms: [propext, Quot.sound]
+'denom' depends on axioms: [propext, Quot.sound]
+'baseline' depends on axioms: [propext, Quot.sound]

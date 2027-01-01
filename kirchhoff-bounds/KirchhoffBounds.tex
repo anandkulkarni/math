@@ -1,0 +1,100 @@
+\def\Topic{The multiplicative degree--Kirchhoff index}
+\documentclass[11pt]{article}
+\ifdefined\UseLocalFonts
+\DeclareFontFamily{TU}{tnr}{}
+\DeclareFontShape{TU}{tnr}{m}{n}{<-> "TimesNewRomanPSMT:mapping=tex-text"}{}
+\DeclareFontShape{TU}{tnr}{bx}{n}{<-> "TimesNewRomanPS-BoldMT:mapping=tex-text"}{}
+\DeclareFontShape{TU}{tnr}{m}{it}{<-> "TimesNewRomanPS-ItalicMT:mapping=tex-text"}{}
+\DeclareFontShape{TU}{tnr}{m}{sl}{<->ssub*tnr/m/it}{}
+\DeclareFontShape{TU}{tnr}{m}{sc}{<->ssub*tnr/m/n}{}
+\renewcommand{\rmdefault}{tnr}
+\fi
+\usepackage[letterpaper,margin=1in,top=0.85in,bottom=0.83in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{164F56}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink}
+\pagestyle{myheadings}
+\markright{\small\color{ink}Mathematical notes\quad\textbar\quad\Topic}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{3pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\newcommand{\heading}[2]{\noindent{\color{ink}\bfseries\Large #1\par}\vspace{3pt}\noindent{\small Anand Kulkarni\quad\textbar\quad 31 December 2026\par}\vspace{6pt}\noindent\textit{#2}\par\medskip}
+\newcommand{\sub}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\quad}
+\newcommand{\sources}{\par\bigskip\noindent{\color{ink}\bfseries References}\par\small\setlength{\parindent}{0pt}}
+\newcommand{\N}{\mathbb N}
+\raggedbottom
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{9}{9}{6}{6}
+\DeclareMathSizes{14.4}{10.95}{8}{6}
+\begin{document}
+
+\heading{Comparing two degree--Kirchhoff lower bounds}{We answer a comparison question of Palacios and show that the largest relative gain of the majorization bound over the common baseline tends to $15/56$. The lower construction uses a dense core with a vanishing fraction of vertices in pendant trees.}
+
+\sub{The comparison.} For a simple connected graph, the multiplicative degree--Kirchhoff index sums $d_i d_j R_{ij}$ over unordered vertex pairs, where $R_{ij}$ is effective resistance. Write $n\ge3$ for the order, $m$ for the size, $\delta$ for the minimum degree and
+\[
+r=n-1,\quad q=nr-2m,\quad W=\sum_{ij\in E}\frac1{d_i d_j},\quad
+x=\sqrt{\frac{2W}{nr}},\quad y=rx .
+\]
+With the numbering of [1], the three lower bounds under consideration are
+\[
+ B_1=\frac{2mr^2}{n},\qquad
+ B_3=2m\left(\frac1{1+x}+\frac{(n-2)^2}{r-x}\right),\qquad
+ B_6=r+2m(n-2).
+\]
+
+\begin{thm}
+$B_6\ge B_3$, with equality only for complete graphs. For incomplete graphs,
+\[
+ 0\le \rho:=\frac{B_3-B_1}{B_6-B_1}
+ \le \frac{2m}{nr\delta}\frac{y-1}{y+1}<1.
+\]
+\end{thm}
+\begin{proof}
+The sum over edges of $1/d_i+1/d_j$ equals $n$. Since $d_i+d_j\le2r$, we have $2rW\ge n$. Squaring the difference of reciprocal degrees at each edge gives
+\[
+ 2W\le\sum_i\frac1{d_i}=\frac nr+\sum_i\frac{r-d_i}{rd_i}
+ \le\frac nr+\frac q{r\delta}.
+\]
+Thus $1\le y^2\le1+q/(n\delta)$, and $2W\le n$ gives $x\le1$. Bringing the terms to common denominators yields
+\[
+ B_6-B_1=q/n,\qquad B_3-B_1=\frac{2m(y-1)^2}{n(1+x)(r-x)} .
+\]
+The last two factors in the denominator multiply to $r+x(n-2-x)\ge r$. Factor $(y-1)^2=(y^2-1)(y-1)/(y+1)$ to conclude. If $q=0$ both increments vanish.
+\end{proof}
+This answers the conjecture on p.~254 of [1]. The comparison itself only requires positive degrees. The comparisons after (110) and (137) in [3] concern the separate maximum-degree bound (109). We exclude $n=2$ because the printed second term of $B_3$ then has an indeterminate quotient.
+
+\newpage
+\begin{thm}
+For connected noncomplete graphs of order $n$, $\displaystyle\lim_{n\to\infty}\max \rho=15/56$.
+\end{thm}
+\begin{proof}
+Put $c=15/56$. We first localize the bound $W\le c(n+1)$ of Cavers, Fallat and Kirkland [2, Theorem 6]. For any nonempty proper subset $L$ of vertices, the contribution $W_{LL}$ of edges within $L$, using original degrees, satisfies $W_{LL}\le c|L|$. Indeed, take $k$ copies of the induced graph and join a common new hub to one vertex of each component in each copy, choosing a vertex which had an outside neighbour. No copied vertex has increased degree. Hence $kW_{LL}\le c(k|L|+2)$ for large $k$. Let $k$ tend to infinity.
+
+Take $D=\sqrt n$, $L=\{i:d_i\le D\}$ and $\ell=|L|$. If $L$ is empty or full, Theorem 1 gives $\rho=O(1/D)$ by minimum degree or density. Otherwise put $t=\ell/n$. We have
+\[
+ W-\frac n{2r}=\sum_{ij\in E}\frac{(r-d_i)+(r-d_j)}{2rd_i d_j}
+ \le c\ell+\frac{\ell}{D}+\frac{q}{2rD}.
+\]
+Indeed, for internal edges use localization, for crossing edges sum $1/(d_iD)$ at their low endpoints, and for the remaining edges sum the deficit at each endpoint using the opposite degree $>D$.
+Since $(y-1)^2\le y^2-1$,
+\[
+ \rho\le \frac{2m}{nr}\frac{2r}{q}\left(W-\frac n{2r}\right).
+\]
+Counting edges incident with $L$ gives $2m\le(n-\ell)(n-\ell-1)+2\ell D$ and $q\ge\ell(2n-\ell-1-2D)$. Substitution yields uniformly
+\[
+ \rho\le\frac{2c(1-t)^2}{2-t}+O(n^{-1/2})\le c+O(n^{-1/2}).
+\]
+Uniformity follows since the scaled denominator $2-t-(1+2D)/n$ stays bounded away from zero.
+
+For the reverse bound choose $k\to\infty$, $k=o(n)$. Start with $K_{n-7k}$ and attach $k$ disjoint seven-vertex trees, each consisting of three paths of length two from one centre. Add one edge from each centre to the clique. Each tree contributes $3(1/8+1/2)=7c$ on internal edges. The clique contributes $O(1)$ and the joining edges $O(k/n)$. Thus $W=7ck+O(1)$, $q\sim14kn$, $2m\sim n^2$, $y^2\sim14ck$, and $x=o(1)$. The exact increment formulas now give $\rho\to c$.
+\end{proof}
+
+\par\medskip\noindent{\small\emph{Contributions.} Anand Kulkarni directed the investigation. OpenAI ChatGPT in Codex developed the argument, wrote the verification code and prepared this note. This preprint has not been peer reviewed.\par}
+\sources
+[1] J. L. Palacios. \href{https://match.pmf.kg.ac.rs/electronic_versions/Match76/n1/match76n1_251-254.pdf}{A New Lower Bound for the Multiplicative Degree--Kirchhoff Index}. \emph{MATCH} 76 (2016), 251--254.
+
+[2] M. Cavers, S. Fallat and S. Kirkland. \href{https://www.sciencedirect.com/science/article/pii/S0024379510000686}{On the normalized Laplacian energy and general Randi\'c index $R_{-1}$ of graphs}. \emph{Linear Algebra Appl.} 433 (2010), 172--190.
+
+[3] M. Bianchi, G. P. Clemente, A. Cornaro, J. L. Palacios and A. Torriero. \href{https://scidar.kg.ac.rs/bitstream/123456789/17448/1/mcm19_b5.pdf}{New trends in majorization techniques for bounding topological indices} (2017), 3--66.
+\end{document}
